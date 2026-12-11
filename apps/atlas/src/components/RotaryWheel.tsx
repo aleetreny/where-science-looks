@@ -55,20 +55,38 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
   const targetRef = useRef<number>(selectedIndex);
   const lastIntegerRef = useRef<number>(Math.round(selectedIndex));
   const spinningRef = useRef<boolean>(false);
-  const dragRef = useRef<{ active: boolean; startY: number; startPos: number; moved: boolean }>({
+  const wheelSettleTimerRef = useRef<number | null>(null);
+  const itemsRef = useRef<WheelItem[]>(items);
+  itemsRef.current = items;
+  const onSelectRef = useRef(onSelect);
+  onSelectRef.current = onSelect;
+  const lastEmittedIdRef = useRef<string>(selectedId);
+
+  const dragRef = useRef<{
+    active: boolean;
+    pointerId: number | null;
+    startY: number;
+    startPos: number;
+    lastY: number;
+    lastTime: number;
+    velocity: number;
+    moved: boolean;
+  }>({
     active: false,
+    pointerId: null,
     startY: 0,
     startPos: 0,
+    lastY: 0,
+    lastTime: 0,
+    velocity: 0,
     moved: false
   });
-  const wheelAccumRef = useRef<number>(0);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number>(0);
   const lastSpinNonceRef = useRef<number>(spinNonce);
 
   const [renderPos, setRenderPos] = useState<number>(selectedIndex);
 
-  // Measure container dynamically so the SVG arc fits any viewport height cleanly
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -84,6 +102,20 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     return () => observer.disconnect();
   }, []);
 
+  const emitIndexIfChanged = useCallback((intIdx: number, speed: number) => {
+    const currentItems = itemsRef.current;
+    if (currentItems.length === 0) return;
+    if (intIdx !== lastIntegerRef.current) {
+      lastIntegerRef.current = intIdx;
+      detentAudio.playTick(speed);
+      const liveItem = currentItems[wrapIndex(intIdx, currentItems.length)];
+      if (liveItem && liveItem.id !== lastEmittedIdRef.current) {
+        lastEmittedIdRef.current = liveItem.id;
+        onSelectRef.current(liveItem.id);
+      }
+    }
+  }, []);
+
   const ensureLoop = useCallback(() => {
     if (rafRef.current !== null) return;
     lastFrameRef.current = performance.now();
@@ -92,7 +124,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       const dt = Math.min((now - lastFrameRef.current) / 1000, 0.05);
       lastFrameRef.current = now;
 
-      if (count === 0) {
+      if (itemsRef.current.length === 0) {
         rafRef.current = null;
         return;
       }
@@ -103,10 +135,10 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
         return;
       }
 
-      // Critically damped spring when gliding; slightly softer during big spin for tactile ease-out
+      // Critically damped spring: buttery continuous tracking in both directions
       const isSpinning = spinningRef.current;
-      const stiffness = reducedMotion ? 420 : isSpinning ? 68 : 165;
-      const damping = reducedMotion ? 42 : isSpinning ? 16.5 : 25.8;
+      const stiffness = reducedMotion ? 480 : isSpinning ? 64 : 195;
+      const damping = reducedMotion ? 44 : isSpinning ? 16.0 : 27.9;
 
       const next = stepSpring(
         { position: posRef.current, velocity: velRef.current },
@@ -118,15 +150,11 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       posRef.current = next.position;
       velRef.current = next.velocity;
 
-      const currentInt = Math.round(posRef.current);
-      if (currentInt !== lastIntegerRef.current) {
-        lastIntegerRef.current = currentInt;
-        detentAudio.playTick(Math.abs(velRef.current));
-      }
+      emitIndexIfChanged(Math.round(posRef.current), Math.abs(velRef.current));
 
       const settled =
-        Math.abs(posRef.current - targetRef.current) < 0.0025 &&
-        Math.abs(velRef.current) < 0.015;
+        Math.abs(posRef.current - targetRef.current) < 0.002 &&
+        Math.abs(velRef.current) < 0.012;
 
       if (settled) {
         posRef.current = targetRef.current;
@@ -145,20 +173,21 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     };
 
     rafRef.current = requestAnimationFrame(tick);
-  }, [count, onSpinningChange, reducedMotion]);
+  }, [emitIndexIfChanged, onSpinningChange, reducedMotion]);
 
-  // Sync external selectedId changes (map click, arrow keys, criterion reorder, typeahead, mode switch)
+  // Sync external selectedId changes (map click, arrow keys, criterion reorder, search, mode switch)
   const prevCountRef = useRef<number>(count);
   useEffect(() => {
     if (count === 0) return;
     const countChanged = prevCountRef.current !== count;
     prevCountRef.current = count;
+    lastEmittedIdRef.current = selectedId;
+
     const currentWrapped = wrapIndex(Math.round(targetRef.current), count);
     if (countChanged || currentWrapped !== selectedIndex) {
       const delta = shortestCircularDelta(currentWrapped, selectedIndex, count);
       const nextTarget = countChanged ? selectedIndex : Math.round(targetRef.current) + delta;
       targetRef.current = nextTarget;
-      // Snap cleanly on view/filter list-size changes or long programmatic jumps (> 12 slots)
       if (reducedMotion || countChanged || Math.abs(delta) > 12) {
         if (rafRef.current !== null) {
           cancelAnimationFrame(rafRef.current);
@@ -173,7 +202,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
         ensureLoop();
       }
     }
-  }, [selectedIndex, count, reducedMotion, ensureLoop]);
+  }, [selectedId, selectedIndex, count, reducedMotion, ensureLoop]);
 
   // Trigger lively momentum spin when spinNonce increments
   useEffect(() => {
@@ -182,10 +211,9 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     if (count <= 1) return;
 
     detentAudio.unlock();
-    const minSteps = Math.max(8, Math.min(14, count));
-    const extra = Math.floor(Math.random() * Math.max(6, count));
+    const minSteps = Math.max(9, Math.min(15, count));
+    const extra = Math.floor(Math.random() * Math.max(6, Math.min(count, 22)));
     let stepCount = minSteps + extra;
-    // Guarantee we land on a different item than the current one
     if (stepCount % count === 0) stepCount += 1;
 
     const nextTarget = Math.round(posRef.current) + stepCount;
@@ -199,18 +227,61 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       lastIntegerRef.current = nextTarget;
       setRenderPos(nextTarget);
       detentAudio.playTick(2);
-      if (landingItem) onSelect(landingItem.id);
+      if (landingItem) {
+        lastEmittedIdRef.current = landingItem.id;
+        onSelect(landingItem.id);
+      }
       return;
     }
 
     spinningRef.current = true;
     onSpinningChange?.(true);
-    velRef.current = Math.max(velRef.current, 14 + Math.random() * 6);
+    velRef.current = Math.max(velRef.current, 15 + Math.random() * 6);
     ensureLoop();
-    if (landingItem) {
-      onSelect(landingItem.id);
-    }
   }, [spinNonce, count, items, onSelect, onSpinningChange, reducedMotion, ensureLoop]);
+
+  // Attach native non-passive wheel listener for ultra-fluid bi-directional trackpad & mouse-wheel scrolling
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const onWheelNative = (event: WheelEvent) => {
+      if (itemsRef.current.length <= 1) return;
+      event.preventDefault();
+      detentAudio.unlock();
+
+      // Normalize pixel/line/page delta cleanly so both mouse wheels and trackpads glide equally in both directions
+      let dy = event.deltaY;
+      if (event.deltaMode === 1) dy *= 32;
+      else if (event.deltaMode === 2) dy *= 240;
+
+      // Clamp extreme single spikes while preserving fluid velocity
+      const clampedDy = Math.max(-160, Math.min(160, dy));
+      const deltaSlots = clampedDy / 52;
+
+      spinningRef.current = false;
+      targetRef.current += deltaSlots;
+      ensureLoop();
+
+      // Gentle detent settle onto nearest exact slot once scrolling pauses
+      if (wheelSettleTimerRef.current !== null) {
+        window.clearTimeout(wheelSettleTimerRef.current);
+      }
+      wheelSettleTimerRef.current = window.setTimeout(() => {
+        const snapped = Math.round(targetRef.current);
+        targetRef.current = snapped;
+        ensureLoop();
+      }, 130);
+    };
+
+    el.addEventListener('wheel', onWheelNative, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', onWheelNative);
+      if (wheelSettleTimerRef.current !== null) {
+        window.clearTimeout(wheelSettleTimerRef.current);
+      }
+    };
+  }, [ensureLoop]);
 
   useEffect(() => {
     return () => {
@@ -222,10 +293,14 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     (delta: number) => {
       if (count <= 1) return;
       detentAudio.unlock();
+      spinningRef.current = false;
       const nextTarget = Math.round(targetRef.current) + delta;
       targetRef.current = nextTarget;
       const landing = items[wrapIndex(nextTarget, count)];
-      if (landing) onSelect(landing.id);
+      if (landing) {
+        lastEmittedIdRef.current = landing.id;
+        onSelect(landing.id);
+      }
       if (reducedMotion) {
         posRef.current = nextTarget;
         velRef.current = 0;
@@ -239,32 +314,19 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     [count, items, onSelect, reducedMotion, ensureLoop]
   );
 
-  // Mouse wheel scrolling directly rotates the dial smoothly
-  const handleWheel = useCallback(
-    (event: React.WheelEvent<HTMLDivElement>) => {
-      if (count <= 1) return;
-      event.preventDefault();
-      detentAudio.unlock();
-      wheelAccumRef.current += event.deltaY;
-      const threshold = 42;
-      if (Math.abs(wheelAccumRef.current) >= threshold) {
-        const steps = Math.trunc(wheelAccumRef.current / threshold);
-        wheelAccumRef.current -= steps * threshold;
-        stepBy(steps);
-      }
-    },
-    [count, stepBy]
-  );
-
-  // Pointer drag on the wheel stage
+  // Smooth pointer drag with inertial flick in both directions
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (count <= 1 || event.button !== 0) return;
-    // Allow direct button clicks to run smoothly unless dragged > 6px
     detentAudio.unlock();
+    spinningRef.current = false;
     dragRef.current = {
       active: true,
+      pointerId: event.pointerId,
       startY: event.clientY,
       startPos: posRef.current,
+      lastY: event.clientY,
+      lastTime: performance.now(),
+      velocity: 0,
       moved: false
     };
   };
@@ -272,34 +334,50 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current.active || count <= 1) return;
     const dy = event.clientY - dragRef.current.startY;
-    if (Math.abs(dy) > 6) {
+    if (Math.abs(dy) > 5 && !dragRef.current.moved) {
       dragRef.current.moved = true;
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // ignore if pointer capture unavailable
+      }
     }
     if (!dragRef.current.moved) return;
 
-    const nextPos = dragRef.current.startPos - dy / 44;
+    const now = performance.now();
+    const dt = Math.max(0.008, (now - dragRef.current.lastTime) / 1000);
+    const stepDy = event.clientY - dragRef.current.lastY;
+    dragRef.current.velocity = -(stepDy / 42) / dt;
+    dragRef.current.lastY = event.clientY;
+    dragRef.current.lastTime = now;
+
+    const nextPos = dragRef.current.startPos - dy / 42;
     posRef.current = nextPos;
-    targetRef.current = Math.round(nextPos);
-    const currentInt = Math.round(nextPos);
-    if (currentInt !== lastIntegerRef.current) {
-      lastIntegerRef.current = currentInt;
-      detentAudio.playTick(3);
-      const liveItem = items[wrapIndex(currentInt, count)];
-      if (liveItem) onSelect(liveItem.id);
-    }
+    targetRef.current = nextPos;
+    emitIndexIfChanged(Math.round(nextPos), Math.abs(dragRef.current.velocity));
     setRenderPos(nextPos);
   };
 
-  const finishDrag = () => {
+  const finishDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current.active) return;
     const wasDragged = dragRef.current.moved;
+    const releaseVel = Math.max(-18, Math.min(18, dragRef.current.velocity));
+    if (dragRef.current.pointerId !== null) {
+      try {
+        event.currentTarget.releasePointerCapture(dragRef.current.pointerId);
+      } catch {
+        // ignore
+      }
+    }
     dragRef.current.active = false;
+    dragRef.current.pointerId = null;
     dragRef.current.moved = false;
     if (wasDragged && count > 0) {
-      const snapped = Math.round(posRef.current);
+      // Natural inertial projection + snap to clean integer detent
+      const projected = posRef.current + releaseVel * 0.14;
+      const snapped = Math.round(projected);
+      velRef.current = releaseVel * 0.65;
       targetRef.current = snapped;
-      const landing = items[wrapIndex(snapped, count)];
-      if (landing) onSelect(landing.id);
       ensureLoop();
     }
   };
@@ -307,8 +385,10 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
   const handlePillClick = (offsetIndex: number, item: WheelItem) => {
     if (dragRef.current.moved) return;
     detentAudio.unlock();
+    spinningRef.current = false;
     const nextTarget = Math.round(renderPos) + offsetIndex;
     targetRef.current = nextTarget;
+    lastEmittedIdRef.current = item.id;
     onSelect(item.id);
     if (reducedMotion) {
       posRef.current = nextTarget;
@@ -323,11 +403,11 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
 
   const geom = useMemo(() => computeArcGeometry(size.width, size.height), [size.width, size.height]);
 
-  // Visible window of slots around the continuous renderPos
+  // Wide visible window (halfSpan = 12) so slots always fade smoothly from/to opacity 0.000
   const visibleSlots = useMemo(() => {
     if (count === 0) return [];
     const centerInt = Math.round(renderPos);
-    const halfSpan = Math.min(8, Math.max(5, Math.floor(count / 2)));
+    const halfSpan = Math.min(12, Math.max(6, Math.floor(count / 2)));
     const slots: Array<{
       slotKey: string;
       item: WheelItem;
@@ -336,8 +416,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       isCentered: boolean;
     }> = [];
 
-    // Avoid duplicate rendering when filtered list is tiny (< 9 items)
-    if (count <= 9) {
+    if (count <= 13) {
       for (let idx = 0; idx < count; idx++) {
         const delta = shortestCircularDelta(renderPos, idx, count);
         slots.push({
@@ -366,15 +445,15 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     return slots;
   }, [count, items, renderPos]);
 
-  // Hydrographic degree ticks along the wheel rim
+  // Engraved degree ticks along the wheel rim
   const rimTicks = useMemo(() => {
     const ticks: Array<{ x1: number; y1: number; x2: number; y2: number; major: boolean }> = [];
     const fracOffset = renderPos - Math.floor(renderPos);
-    for (let deg = -44; deg <= 44; deg += 2) {
+    for (let deg = -54; deg <= 54; deg += 2) {
       const shiftedDeg = deg - fracOffset * geom.stepDeg;
       const rad = (shiftedDeg * Math.PI) / 180;
       const major = Math.abs(deg) % 10 === 0;
-      const innerR = geom.radius - (major ? 11 : 5);
+      const innerR = geom.radius - (major ? 10 : 4.5);
       const outerR = geom.radius;
       ticks.push({
         x1: geom.cx + innerR * Math.cos(rad),
@@ -406,17 +485,14 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     <div
       ref={containerRef}
       className="rotary-wheel"
-      onWheel={handleWheel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={finishDrag}
       onPointerCancel={finishDrag}
-      onPointerLeave={finishDrag}
       role="listbox"
       aria-label="Atlas rotary selector"
       tabIndex={0}
     >
-      {/* Engraved dial: one rim, fine graduations, a datum hairline and a single accent point */}
       <svg
         className="rotary-svg"
         width={size.width}
@@ -427,7 +503,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
         <circle
           cx={geom.cx}
           cy={geom.cy}
-          r={geom.radius - 26}
+          r={geom.radius - 24}
           fill="none"
           stroke="var(--hairline)"
           strokeWidth="0.6"
@@ -451,7 +527,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
             y2={t.y2}
             stroke={t.major ? 'var(--slate)' : 'var(--ash)'}
             strokeWidth={t.major ? 0.8 : 0.5}
-            opacity={t.major ? 0.7 : 0.55}
+            opacity={t.major ? 0.65 : 0.45}
           />
         ))}
         <line
@@ -470,13 +546,16 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
           stroke="var(--hairline)"
           strokeWidth="0.75"
         />
-        <circle cx={apexX} cy={geom.cy} r="2.75" fill="var(--uguisu)" />
+        <circle cx={apexX} cy={geom.cy} r="3" fill="var(--uguisu)" />
       </svg>
 
       <div className="rotary-pills-layer">
         {visibleSlots.map(({ slotKey, item, offsetFromCenter, integerOffset, isCentered }) => {
           const tr = computeArcSlot(offsetFromCenter, geom);
-          if (!tr.visible) return null;
+          if (!tr.visible || tr.opacity <= 0.005) return null;
+
+          // Smooth continuous visual focus without any font-size or font-family jumps
+          const focusProximity = Math.max(0, 1 - Math.abs(offsetFromCenter) * 0.65);
 
           return (
             <button
@@ -487,16 +566,15 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
               className={`wheel-pill ${isCentered ? 'is-active' : ''} ${item.alertFlag ? 'is-flagged' : ''}`}
               onClick={() => handlePillClick(integerOffset, item)}
               style={{
-                transform: `translate3d(${tr.x + 22}px, ${tr.y}px, 0) translateY(-50%) rotate(${tr.angleDeg.toFixed(
+                transform: `translate3d(${tr.x + 18}px, ${tr.y}px, 0) translateY(-50%) rotate(${tr.angleDeg.toFixed(
                   2
-                )}deg) scale(${tr.scale.toFixed(3)})`,
-                opacity: tr.opacity
+                )}deg)`,
+                opacity: tr.opacity,
+                // Continuous ink darkening toward the horizontal datum line
+                color: focusProximity > 0.5 ? 'var(--graphite)' : 'var(--slate)'
               }}
             >
-              <span className="wheel-pill-main">
-                <span className="wheel-pill-label">{item.label}</span>
-                {isCentered && <span className="wheel-pill-sub">{item.sublabel}</span>}
-              </span>
+              <span className="wheel-pill-label">{item.label}</span>
               <span className="wheel-pill-badge">{item.badge}</span>
             </button>
           );

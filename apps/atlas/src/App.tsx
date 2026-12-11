@@ -89,6 +89,9 @@ export const App: React.FC = () => {
   const [zoomed, setZoomed] = useState<boolean>(false);
   const [showCollab, setShowCollab] = useState<boolean>(true);
   const [showOdArcs, setShowOdArcs] = useState<boolean>(true);
+  const [highlightedPlaceId, setHighlightedPlaceId] = useState<string | null>(null);
+  const [highlightedGroupId, setHighlightedGroupId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [isSpinning, setIsSpinning] = useState<boolean>(false);
   const [spinNonce, setSpinNonce] = useState<number>(0);
@@ -266,10 +269,31 @@ export const App: React.FC = () => {
   const handleResetFilters = useCallback(() => {
     setThemeFilter('all');
     setRegionFilter('all');
+    setSearchQuery('');
   }, []);
+
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchQuery(value);
+      const q = value.trim();
+      if (!q || wheelItems.length === 0) return;
+      const matchIdx = findTypeaheadMatch(
+        wheelItems.map((i) => `${i.label} ${i.sublabel}`),
+        q,
+        activeWheelIndex
+      );
+      if (matchIdx >= 0 && wheelItems[matchIdx]) {
+        detentAudio.unlock();
+        handleWheelSelect(wheelItems[matchIdx].id);
+      }
+    },
+    [wheelItems, activeWheelIndex, handleWheelSelect]
+  );
 
   const handleInspectPlaceFromGroup = useCallback((placeId: string) => {
     setRegionFilter('all');
+    setSearchQuery('');
+    setHighlightedPlaceId(null);
     setSelectedPlaceId(placeId);
     setViewMode('places');
   }, []);
@@ -277,6 +301,8 @@ export const App: React.FC = () => {
   const handleInspectGroupFromPlace = useCallback((groupId: string) => {
     setThemeFilter('all');
     setRegionFilter('all');
+    setSearchQuery('');
+    setHighlightedGroupId(null);
     setSelectedGroupId(groupId);
     setViewMode('groups');
   }, []);
@@ -533,6 +559,44 @@ export const App: React.FC = () => {
           </label>
         </div>
 
+        {/* Subtle inline jump-to search so any visitor can find a lab or country immediately */}
+        <div className="wheel-search-bar">
+          <input
+            type="search"
+            className="wheel-search-input"
+            value={searchQuery}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder={
+              viewMode === 'places'
+                ? locale === 'es'
+                  ? 'Buscar país (ej. España, Yemen, Japón)…'
+                  : 'Jump to country (e.g. Spain, Yemen, Japan)…'
+                : locale === 'es'
+                  ? 'Buscar grupo o ciudad (ej. UCL, Madrid, MIT)…'
+                  : 'Jump to group or city (e.g. UCL, Madrid, MIT)…'
+            }
+            aria-label={
+              viewMode === 'places'
+                ? locale === 'es'
+                  ? 'Buscar país'
+                  : 'Search country'
+                : locale === 'es'
+                  ? 'Buscar grupo'
+                  : 'Search group'
+            }
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              className="wheel-search-clear"
+              onClick={() => setSearchQuery('')}
+              aria-label={t.close}
+            >
+              ×
+            </button>
+          )}
+        </div>
+
         {/* Radial Rotary Wheel Stage */}
         <div className="wheel-stage-wrap">
           <RotaryWheel
@@ -688,6 +752,21 @@ export const App: React.FC = () => {
             </div>
           </header>
 
+          {/* Plain-language 1-line orientation strip for first-time visitors */}
+          <p className="stage-context-bar">
+            {viewMode === 'groups'
+              ? locale === 'es'
+                ? `${data.groups.length} grupos en ciencia urbana, espacial, demografía y movilidad (2018–2026). Gira la rueda o arrastra el mapa; pasa sobre las líneas para ver qué estudia cada grupo.`
+                : `${data.groups.length} research groups in urban, spatial, demographic & mobility science (2018–2026). Spin the dial or drag the map; hover any line to inspect links.`
+              : viewMode === 'places'
+                ? locale === 'es'
+                  ? '¿Dónde mira la ciencia frente a la población o el PIB? Oliva = desiertos epistémicos (poco estudiados); grafito = alta atención. Haz clic en cualquier país.'
+                  : 'Where does science look relative to population or GDP? Olive = epistemic deserts (under-studied); graphite = high attention. Click any country.'
+                : locale === 'es'
+                  ? 'Actividad mensual reciente de los 65 grupos y 25 revistas núcleo, separando artículos revisados por pares de preprints.'
+                  : 'Recent monthly activity across the 65 groups and 25 core journals, separating peer-reviewed articles from preprints.'}
+          </p>
+
           {/* Main Stage Body */}
           <div className="stage-body">
             {viewMode === 'pulse' ? (
@@ -716,14 +795,24 @@ export const App: React.FC = () => {
                 collabEdges={data.collabEdges}
                 selectedGroupId={activeGroup?.id ?? ''}
                 selectedPlaceId={activePlace?.id ?? ''}
+                highlightedPlaceId={highlightedPlaceId}
+                highlightedGroupId={highlightedGroupId}
                 criterion={criterion}
                 denominator={denominator}
                 zoomed={zoomed}
                 showCollab={showCollab}
                 showOdArcs={showOdArcs}
                 reducedMotion={reducedMotion}
-                onSelectGroup={(id) => setSelectedGroupId(id)}
+                onSelectGroup={
+                  viewMode === 'places'
+                    ? handleInspectGroupFromPlace
+                    : (id) => setSelectedGroupId(id)
+                }
                 onSelectPlace={(id) => setSelectedPlaceId(id)}
+                onInspectPlace={handleInspectPlaceFromGroup}
+                onToggleOdArcs={() => setShowOdArcs((v) => !v)}
+                onToggleCollab={() => setShowCollab((v) => !v)}
+                onZoomStateChange={setZoomed}
               />
             )}
           </div>
@@ -742,6 +831,8 @@ export const App: React.FC = () => {
           onOpenDrawer={() => setDrawerOpen(true)}
           onSelectGroup={handleInspectGroupFromPlace}
           onInspectPlace={handleInspectPlaceFromGroup}
+          onHoverPlace={setHighlightedPlaceId}
+          onHoverGroup={setHighlightedGroupId}
         />
       </main>
 

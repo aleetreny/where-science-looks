@@ -58,12 +58,12 @@ export interface ArcGeometry {
 export function computeArcGeometry(containerWidth: number, containerHeight: number): ArcGeometry {
   const safeHeight = Math.max(containerHeight, 360);
   const safeWidth = Math.max(containerWidth, 280);
-  const radius = Math.max(430, Math.min(620, safeHeight * 0.66));
-  // Position arc apex around ~16% of container width so pills fan nicely across the remaining 84%
-  const arcApexX = Math.min(82, Math.max(46, safeWidth * 0.165));
+  const radius = Math.max(460, Math.min(680, safeHeight * 0.72));
+  // Position arc apex around ~13% of container width so full group names fit comfortably with zero clipping
+  const arcApexX = Math.min(68, Math.max(40, safeWidth * 0.13));
   const cx = arcApexX - radius;
   const cy = safeHeight * 0.5;
-  const stepDeg = safeHeight < 560 ? 7.2 : 6.15;
+  const stepDeg = safeHeight < 560 ? 5.6 : 4.85;
   return { cx, cy, radius, stepDeg };
 }
 
@@ -80,13 +80,17 @@ export interface ArcSlotTransform {
 export function computeArcSlot(offsetFromCenter: number, geom: ArcGeometry): ArcSlotTransform {
   const angleDeg = offsetFromCenter * geom.stepDeg;
   const absDeg = Math.abs(angleDeg);
-  const visible = absDeg <= 46;
+  const maxDeg = 54;
+  const visible = absDeg < maxDeg;
   const rad = (angleDeg * Math.PI) / 180;
   const x = geom.cx + geom.radius * Math.cos(rad);
   const y = geom.cy + geom.radius * Math.sin(rad);
   const dist = Math.abs(offsetFromCenter);
-  const scale = Math.max(0.76, 1 - Math.min(dist, 6) * 0.036);
-  const opacity = visible ? Math.max(0.14, 1 - Math.pow(dist / 6.8, 1.35)) : 0;
+  // Constant typography scale (zero jarring expansion/shrinking while spinning)
+  const scale = 1;
+  // Smooth cosine taper all the way down to 0.000 so words never pop in or out abruptly
+  const norm = Math.min(1, absDeg / maxDeg);
+  const opacity = visible ? Number(Math.pow(Math.cos(norm * (Math.PI / 2)), 1.65).toFixed(4)) : 0;
   return { x, y, angleDeg, scale, opacity, dist, visible };
 }
 

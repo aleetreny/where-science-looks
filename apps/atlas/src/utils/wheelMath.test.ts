@@ -38,16 +38,18 @@ describe('wheelMath wrap-around and spring physics', () => {
     expect(Math.abs(state.velocity)).toBeLessThan(0.05);
   });
 
-  it('places centered wheel slot at arc apex with full scale and opacity', () => {
+  it('places centered wheel slot at arc apex with constant typography scale and smooth cosine fade', () => {
     const geom = computeArcGeometry(420, 720);
     const center = computeArcSlot(0, geom);
     const off = computeArcSlot(3, geom);
+    const edge = computeArcSlot(11, geom);
     expect(center.angleDeg).toBe(0);
     expect(center.scale).toBe(1);
+    expect(off.scale).toBe(1);
     expect(center.opacity).toBe(1);
     expect(center.visible).toBe(true);
-    expect(off.scale).toBeLessThan(center.scale);
     expect(off.opacity).toBeLessThan(center.opacity);
+    expect(edge.opacity).toBeLessThan(0.05);
   });
 });
 

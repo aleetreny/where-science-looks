@@ -21,11 +21,14 @@ interface DossierPanelProps {
   onOpenDrawer: () => void;
   onSelectGroup: (id: string) => void;
   onInspectPlace: (id: string) => void;
+  onHoverPlace?: (id: string | null) => void;
+  onHoverGroup?: (id: string | null) => void;
 }
 
 interface CriterionBarRow {
   key: string;
   label: string;
+  hint?: string;
   valueText: string;
   percentile: number;
   barPct: number;
@@ -46,6 +49,7 @@ const GaugeRow: React.FC<{ bar: CriterionBarRow; showPercentile: boolean }> = ({
   return (
     <li
       className={`gauge-row ${bar.highlight ? 'is-focused' : ''} ${bar.flag ? 'is-flagged' : ''}`}
+      title={bar.hint}
     >
       <span className="gauge-label">{bar.label}</span>
       <span className="gauge-track" aria-hidden="true">
@@ -73,7 +77,9 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
   odFlows,
   onOpenDrawer,
   onSelectGroup,
-  onInspectPlace
+  onInspectPlace,
+  onHoverPlace,
+  onHoverGroup
 }) => {
   const t = COPY[locale];
   const showingPlace = mode === 'places';
@@ -132,6 +138,10 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
       {
         key: 'fwci',
         label: GROUP_CRITERIA_LABELS.fwci[locale],
+        hint:
+          locale === 'es'
+            ? 'Impacto de citas normalizado por campo y año (1.0× = media mundial; solo artículos maduros 2018–2025).'
+            : 'Field- and year-normalized citation impact (1.0× = world average; matured 2018–2025 articles only).',
         valueText: `${group.metrics.fwci.toFixed(2)}×`,
         percentile: group.percentiles.fwci,
         barPct: Math.min(100, (group.metrics.fwci / groupMax.fwci) * 100),
@@ -140,6 +150,10 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
       {
         key: 'top10',
         label: GROUP_CRITERIA_LABELS.top10[locale],
+        hint:
+          locale === 'es'
+            ? 'Porcentaje de artículos del grupo en el 10% más citado del corpus (indicador PP top 10% estilo Leiden).'
+            : 'Share of articles in the corpus top 10% by citation impact (Leiden PP top 10%).',
         valueText: `${group.metrics.top10Pct.toFixed(1)}%`,
         percentile: group.percentiles.top10Pct,
         barPct: Math.min(100, (group.metrics.top10Pct / groupMax.top10) * 100),
@@ -148,6 +162,10 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
       {
         key: 'momentum3y',
         label: GROUP_CRITERIA_LABELS.momentum3y[locale],
+        hint:
+          locale === 'es'
+            ? 'Crecimiento anualizado 2024–2026 frente a 2021–2023 (estabilizado por Bayes empírico).'
+            : 'Annualized growth in 2024–2026 vs. 2021–2023 (Empirical Bayes shrunk).',
         valueText: `${group.metrics.momentum3yPct >= 0 ? '+' : ''}${group.metrics.momentum3yPct.toFixed(1)}%`,
         percentile: group.percentiles.momentum3yPct,
         barPct: momNormPct,
@@ -156,6 +174,10 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
       {
         key: 'openScience',
         label: GROUP_CRITERIA_LABELS.openScience[locale],
+        hint:
+          locale === 'es'
+            ? 'Proporción de trabajos publicados en acceso abierto (Open Access).'
+            : 'Share of works published in Open Access.',
         valueText: `${group.metrics.openSciencePct.toFixed(1)}%`,
         percentile: group.percentiles.openSciencePct,
         barPct: Math.min(100, group.metrics.openSciencePct),
@@ -164,6 +186,10 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
       {
         key: 'geoBreadth',
         label: GROUP_CRITERIA_LABELS.geoBreadth[locale],
+        hint:
+          locale === 'es'
+            ? 'Número efectivo de países distintos estudiados por el grupo (diversidad de Hill q=1).'
+            : 'Effective number of distinct countries studied by the group (Hill q=1 diversity).',
         valueText: `${group.metrics.geoBreadth.toFixed(1)}`,
         percentile: group.percentiles.geoBreadth,
         barPct: Math.min(100, (group.metrics.geoBreadth / groupMax.geoBreadth) * 100),
@@ -172,6 +198,10 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
       {
         key: 'perAuthor',
         label: GROUP_CRITERIA_LABELS.perAuthor[locale],
+        hint:
+          locale === 'es'
+            ? 'Producción ponderada por impacto y conteo fraccional dividida entre autores núcleo activos.'
+            : 'Impact-weighted fractional output divided by active core authors.',
         valueText: `${group.metrics.perAuthor.toFixed(2)}`,
         percentile: group.percentiles.perAuthor,
         barPct: Math.min(100, (group.metrics.perAuthor / groupMax.perAuthor) * 100),
@@ -180,6 +210,10 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
       {
         key: 'collabRate',
         label: GROUP_CRITERIA_LABELS.collabRate[locale],
+        hint:
+          locale === 'es'
+            ? 'Porcentaje de otros grupos del atlas con los que coautoriza trabajos.'
+            : 'Share of other atlas groups with which this lab co-authors papers.',
         valueText: `${group.metrics.collabRatePct.toFixed(1)}%`,
         percentile: group.percentiles.collabRatePct,
         barPct: Math.min(100, (group.metrics.collabRatePct / groupMax.collabRate) * 100),
@@ -245,7 +279,19 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
 
           <div className="dossier-context-col">
             <div className="context-section">
-              <h3 className="context-heading">{t.specializations}</h3>
+              <h3
+                className="context-heading"
+                title={
+                  locale === 'es'
+                    ? 'RCA (Ventaja Comparativa Revelada): >1.5 indica que el grupo publica proporcionalmente más en ese tema que la media de la disciplina.'
+                    : 'RCA (Revealed Comparative Advantage): >1.5 means the group specializes disproportionately in that topic relative to the field.'
+                }
+              >
+                {t.specializations}
+                <span className="context-heading-hint">
+                  {locale === 'es' ? ' · RCA >1.5 = especialista' : ' · RCA >1.5 = specialist'}
+                </span>
+              </h3>
               <table className="theme-table">
                 <tbody>
                   {group.themes.slice(0, 4).map((th) => (
@@ -273,7 +319,17 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
                       type="button"
                       className={`flow-link ${flow.isLocal ? 'is-local' : 'is-external'}`}
                       onClick={() => onInspectPlace(targetPlace.id)}
-                      title={flow.isLocal ? t.localStudy : t.externalStudy}
+                      onMouseEnter={() => onHoverPlace?.(targetPlace.id)}
+                      onMouseLeave={() => onHoverPlace?.(null)}
+                      title={
+                        flow.isLocal
+                          ? locale === 'es'
+                            ? 'Estudio local · clic para ver este país en el mapa'
+                            : 'Local study · click to inspect this country'
+                          : locale === 'es'
+                            ? 'Estudio externo · clic para ver este país en el mapa'
+                            : 'External study · click to inspect this country'
+                      }
                     >
                       <span className="flow-link-name">
                         {locale === 'es' ? targetPlace.nameEs : targetPlace.name}
@@ -415,7 +471,17 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
                       type="button"
                       className={`flow-link ${flow.isLocal ? 'is-local' : 'is-external'}`}
                       onClick={() => onSelectGroup(lab.id)}
-                      title={flow.isLocal ? t.localStudy : t.externalStudy}
+                      onMouseEnter={() => onHoverGroup?.(lab.id)}
+                      onMouseLeave={() => onHoverGroup?.(null)}
+                      title={
+                        flow.isLocal
+                          ? locale === 'es'
+                            ? 'Grupo local · clic para abrir su expediente'
+                            : 'Local group · click to open group dossier'
+                          : locale === 'es'
+                            ? 'Grupo extranjero · clic para abrir su expediente'
+                            : 'External group · click to open group dossier'
+                      }
                     >
                       <span className="flow-link-name">{lab.shortName}</span>
                       <span className="num flow-link-count">{flow.papers}</span>
