@@ -1,16 +1,16 @@
-# ScholarPulse — Cartographic Atlas of Spatial Science
+# Where Science Looks — Spatial Science, 2018–2026
 
 An interactive cartographic observatory of **Spatial Data Science, Urban Science, Demography, and Human Mobility** (`2018–2026`). Built around a tactile rotary wheel, an offline Natural Earth world map, multi-criteria research-group profiles, and an empirical atlas of **where science looks** versus where people live.
 
 **[Open the interactive atlas](https://aleetreny.github.io/Scholar-Pulse/)** · **[Empirical Scientific Audit](atlas_pipeline/EMPIRICAL_AUDIT.md)** · **[Corpus Download & Registry Report](atlas_pipeline/DOWNLOAD_REPORT.md)**
 
-> The previous arXiv paper-feed version of ScholarPulse is preserved untouched under the git tag [`legacy-2026-09`](../../tree/legacy-2026-09).
+> The previous arXiv paper-feed version of this repository (formerly ScholarPulse) is preserved untouched under the git tag [`legacy-2026-09`](../../tree/legacy-2026-09).
 
 ---
 
 ## What this atlas measures
 
-Rather than producing an opaque composite university ranking or another generic paper feed, ScholarPulse models the discipline as an auditable spatial graph:
+Rather than producing an opaque composite university ranking or another generic paper feed, this atlas models the discipline as an auditable spatial graph:
 
 $$\text{Research Group } g \text{ (City } A\text{)} \;\xrightarrow{\text{paper } p \text{ in month } t}\; \text{Studied Place } B \text{ (Country / City)}$$
 

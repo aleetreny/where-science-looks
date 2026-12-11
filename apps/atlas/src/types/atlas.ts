@@ -118,6 +118,10 @@ export interface StudiedPlace {
   attentionPerPop: number;
   attentionPerGdp: number;
   attentionPerArea: number;
+  /** Papers this place would receive if attention matched its share of world population / GDP / area */
+  expectedPop?: number;
+  expectedGdp?: number;
+  expectedArea?: number;
   isNewThisMonth?: boolean;
   topThemes: string[];
   yearly: YearlyPoint[];

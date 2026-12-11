@@ -13,6 +13,10 @@ export interface WheelItem {
   label: string;
   sublabel: string;
   badge: string;
+  /** Position in the current ordering ("1", "2"…); omitted for alphabetical lists */
+  rank?: string;
+  /** Plain-language explanation of the badge, read on hover */
+  badgeTitle?: string;
   accentColor: string;
   alertFlag?: boolean;
 }
@@ -61,6 +65,15 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
   const lastEmittedIdRef = useRef<string>(selectedId);
+  /*
+   * Live emission: while the user drags, scrolls or spins, every detent the dial
+   * crosses becomes the selection (the dossier follows along). For discrete moves
+   * (a click on the map, a link, an arrow key, a click on a row) the dial travels
+   * silently to its target, so it can never land on an item it merely passed.
+   */
+  const liveEmitRef = useRef<boolean>(false);
+  /** Ids this dial emitted during the current motion; their echo from the parent is not an external change. */
+  const recentEmittedRef = useRef<string[]>([]);
 
   const dragRef = useRef<{
     active: boolean;
@@ -102,19 +115,26 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     return () => observer.disconnect();
   }, []);
 
-  const emitIndexIfChanged = useCallback((intIdx: number, speed: number) => {
-    const currentItems = itemsRef.current;
-    if (currentItems.length === 0) return;
-    if (intIdx !== lastIntegerRef.current) {
-      lastIntegerRef.current = intIdx;
-      detentAudio.playTick(speed);
-      const liveItem = currentItems[wrapIndex(intIdx, currentItems.length)];
-      if (liveItem && liveItem.id !== lastEmittedIdRef.current) {
-        lastEmittedIdRef.current = liveItem.id;
-        onSelectRef.current(liveItem.id);
-      }
-    }
+  const emitId = useCallback((id: string) => {
+    lastEmittedIdRef.current = id;
+    recentEmittedRef.current = [...recentEmittedRef.current.slice(-2), id];
+    onSelectRef.current(id);
   }, []);
+
+  const emitIndexIfChanged = useCallback(
+    (intIdx: number, speed: number) => {
+      const currentItems = itemsRef.current;
+      if (currentItems.length === 0) return;
+      if (intIdx !== lastIntegerRef.current) {
+        lastIntegerRef.current = intIdx;
+        detentAudio.playTick(speed);
+        if (!liveEmitRef.current) return;
+        const liveItem = currentItems[wrapIndex(intIdx, currentItems.length)];
+        if (liveItem && liveItem.id !== lastEmittedIdRef.current) emitId(liveItem.id);
+      }
+    },
+    [emitId]
+  );
 
   const ensureLoop = useCallback(() => {
     if (rafRef.current !== null) return;
@@ -159,6 +179,13 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       if (settled) {
         posRef.current = targetRef.current;
         velRef.current = 0;
+        // Make sure the item the dial rests on is the selection, then end the motion
+        const restItem = itemsRef.current[wrapIndex(Math.round(posRef.current), itemsRef.current.length)];
+        if (liveEmitRef.current && restItem && restItem.id !== lastEmittedIdRef.current) {
+          emitId(restItem.id);
+        }
+        liveEmitRef.current = false;
+        recentEmittedRef.current = [];
         if (spinningRef.current) {
           spinningRef.current = false;
           onSpinningChange?.(false);
@@ -173,7 +200,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     };
 
     rafRef.current = requestAnimationFrame(tick);
-  }, [emitIndexIfChanged, onSpinningChange, reducedMotion]);
+  }, [emitIndexIfChanged, emitId, onSpinningChange, reducedMotion]);
 
   // Sync external selectedId changes (map click, arrow keys, criterion reorder, search, mode switch)
   const prevCountRef = useRef<number>(count);
@@ -181,10 +208,23 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     if (count === 0) return;
     const countChanged = prevCountRef.current !== count;
     prevCountRef.current = count;
+    // The parent echoing an id this dial just emitted is not an external change
+    const echoIdx = !countChanged ? recentEmittedRef.current.lastIndexOf(selectedId) : -1;
+    const isEcho = echoIdx >= 0;
     lastEmittedIdRef.current = selectedId;
+    if (isEcho) {
+      recentEmittedRef.current = recentEmittedRef.current.slice(echoIdx + 1);
+      return;
+    }
 
     const currentWrapped = wrapIndex(Math.round(targetRef.current), count);
-    if (countChanged || currentWrapped !== selectedIndex) {
+    if (countChanged || currentWrapped !== selectedIndex || spinningRef.current) {
+      liveEmitRef.current = false;
+      recentEmittedRef.current = [];
+      if (spinningRef.current) {
+        spinningRef.current = false;
+        onSpinningChange?.(false);
+      }
       const delta = shortestCircularDelta(currentWrapped, selectedIndex, count);
       const nextTarget = countChanged ? selectedIndex : Math.round(targetRef.current) + delta;
       targetRef.current = nextTarget;
@@ -193,7 +233,6 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
           cancelAnimationFrame(rafRef.current);
           rafRef.current = null;
         }
-        spinningRef.current = false;
         posRef.current = nextTarget;
         velRef.current = 0;
         lastIntegerRef.current = Math.round(nextTarget);
@@ -202,7 +241,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
         ensureLoop();
       }
     }
-  }, [selectedId, selectedIndex, count, reducedMotion, ensureLoop]);
+  }, [selectedId, selectedIndex, count, reducedMotion, ensureLoop, onSpinningChange]);
 
   // Trigger lively momentum spin when spinNonce increments
   useEffect(() => {
@@ -228,17 +267,18 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       setRenderPos(nextTarget);
       detentAudio.playTick(2);
       if (landingItem) {
-        lastEmittedIdRef.current = landingItem.id;
-        onSelect(landingItem.id);
+        recentEmittedRef.current = [landingItem.id];
+        emitId(landingItem.id);
       }
       return;
     }
 
     spinningRef.current = true;
+    liveEmitRef.current = true;
     onSpinningChange?.(true);
     velRef.current = Math.max(velRef.current, 15 + Math.random() * 6);
     ensureLoop();
-  }, [spinNonce, count, items, onSelect, onSpinningChange, reducedMotion, ensureLoop]);
+  }, [spinNonce, count, items, emitId, onSpinningChange, reducedMotion, ensureLoop]);
 
   // Attach native non-passive wheel listener for ultra-fluid bi-directional trackpad & mouse-wheel scrolling
   useEffect(() => {
@@ -260,6 +300,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       const deltaSlots = clampedDy / 52;
 
       spinningRef.current = false;
+      liveEmitRef.current = true;
       targetRef.current += deltaSlots;
       ensureLoop();
 
@@ -294,12 +335,13 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       if (count <= 1) return;
       detentAudio.unlock();
       spinningRef.current = false;
+      liveEmitRef.current = false;
       const nextTarget = Math.round(targetRef.current) + delta;
       targetRef.current = nextTarget;
       const landing = items[wrapIndex(nextTarget, count)];
       if (landing) {
-        lastEmittedIdRef.current = landing.id;
-        onSelect(landing.id);
+        recentEmittedRef.current = [landing.id];
+        emitId(landing.id);
       }
       if (reducedMotion) {
         posRef.current = nextTarget;
@@ -311,7 +353,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
         ensureLoop();
       }
     },
-    [count, items, onSelect, reducedMotion, ensureLoop]
+    [count, items, emitId, reducedMotion, ensureLoop]
   );
 
   // Smooth pointer drag with inertial flick in both directions
@@ -343,6 +385,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       }
     }
     if (!dragRef.current.moved) return;
+    liveEmitRef.current = true;
 
     const now = performance.now();
     const dt = Math.max(0.008, (now - dragRef.current.lastTime) / 1000);
@@ -386,10 +429,11 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
     if (dragRef.current.moved) return;
     detentAudio.unlock();
     spinningRef.current = false;
+    liveEmitRef.current = false;
     const nextTarget = Math.round(renderPos) + offsetIndex;
     targetRef.current = nextTarget;
-    lastEmittedIdRef.current = item.id;
-    onSelect(item.id);
+    recentEmittedRef.current = [item.id];
+    emitId(item.id);
     if (reducedMotion) {
       posRef.current = nextTarget;
       velRef.current = 0;
@@ -530,23 +574,26 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
             opacity={t.major ? 0.65 : 0.45}
           />
         ))}
-        <line
-          x1={apexX + 8}
-          y1={geom.cy}
-          x2={size.width}
-          y2={geom.cy}
-          stroke="var(--hairline)"
-          strokeWidth="0.75"
-        />
+        {/* Datum: a hairline from the left edge up to the index dot, then one short
+            tick between dot and text. Nothing ever crosses the active label. */}
         <line
           x1={0}
           y1={geom.cy}
-          x2={apexX - 8}
+          x2={apexX - 7}
           y2={geom.cy}
           stroke="var(--hairline)"
           strokeWidth="0.75"
         />
         <circle cx={apexX} cy={geom.cy} r="3" fill="var(--uguisu)" />
+        <line
+          x1={apexX + 6}
+          y1={geom.cy}
+          x2={apexX + 12}
+          y2={geom.cy}
+          stroke="var(--uguisu)"
+          strokeWidth="0.9"
+          strokeLinecap="round"
+        />
       </svg>
 
       <div className="rotary-pills-layer">
@@ -574,8 +621,11 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
                 color: focusProximity > 0.5 ? 'var(--graphite)' : 'var(--slate)'
               }}
             >
+              {item.rank && <span className="wheel-pill-rank">{item.rank}</span>}
               <span className="wheel-pill-label">{item.label}</span>
-              <span className="wheel-pill-badge">{item.badge}</span>
+              <span className="wheel-pill-badge" title={item.badgeTitle}>
+                {item.badge}
+              </span>
             </button>
           );
         })}
@@ -596,9 +646,14 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
         >
           <div className="mobile-current-text">
             <strong>{items[selectedIndex]?.label}</strong>
-            <span>{items[selectedIndex]?.sublabel}</span>
+            <span>
+              {items[selectedIndex]?.rank ? `${items[selectedIndex]?.rank} / ${count} · ` : ''}
+              {items[selectedIndex]?.sublabel}
+            </span>
           </div>
-          <span className="wheel-pill-badge">{items[selectedIndex]?.badge}</span>
+          <span className="wheel-pill-badge" title={items[selectedIndex]?.badgeTitle}>
+            {items[selectedIndex]?.badge}
+          </span>
         </div>
         <button
           type="button"

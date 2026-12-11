@@ -1,5 +1,5 @@
 /*
- * ScholarPulse Atlas, set as an architectural plate.
+ * Where Science Looks — set as an architectural plate.
  *
  * Stone and graphite carry everything. One accent, uguisu (a dull warbler
  * olive), marks the selected item and the places science overlooks.
@@ -154,23 +154,26 @@ ul {
 
 .brand-lockup {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
   min-width: 0;
 }
 
 .brand-title {
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 400;
   letter-spacing: -0.012em;
-  line-height: 1;
+  line-height: 1.05;
   white-space: nowrap;
 }
 
 .brand-sub {
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--ash);
+  line-height: 1.1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -309,10 +312,12 @@ ul {
   color: var(--ash);
 }
 
-.pulse-wheel-tag .num {
+.pulse-wheel-tag span + span {
   font-size: 12.5px;
   color: var(--graphite);
   padding: 3px 0 5px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
 }
 
 /* Subtle inline search bar above the rotary dial */
@@ -424,6 +429,17 @@ ul {
   letter-spacing: -0.004em;
   white-space: nowrap;
   transition: color 120ms linear;
+}
+
+.wheel-pill-rank {
+  flex-shrink: 0;
+  min-width: 1.5em;
+  margin-right: -4px;
+  font-size: 10px;
+  color: var(--ash);
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+  opacity: 0.85;
 }
 
 .wheel-pill-badge {
@@ -558,7 +574,7 @@ ul {
 
 .right-column {
   display: grid;
-  grid-template-rows: minmax(0, 61fr) minmax(250px, 39fr);
+  grid-template-rows: minmax(0, 58fr) minmax(280px, 42fr);
   height: 100%;
   min-height: 0;
   min-width: 0;
@@ -620,6 +636,24 @@ ul {
   bottom: -1px;
   height: 1px;
   background: var(--graphite);
+}
+
+.mode-question {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--ash);
+  margin-left: 3px;
+}
+
+.mode-tab.is-active .mode-question {
+  color: var(--slate);
+}
+
+.denom-label {
+  font-size: 11px;
+  color: var(--ash);
+  margin-right: -4px;
 }
 
 .mode-kbd {
@@ -709,14 +743,62 @@ ul {
 }
 
 .stage-context-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   margin: 0;
-  padding: 6px var(--edge);
-  font-size: 11.5px;
-  line-height: 1.35;
-  color: var(--slate);
+  padding: 8px var(--edge) 9px;
   background: var(--sheet);
   border-bottom: 1px solid var(--rule-soft);
   flex-shrink: 0;
+}
+
+.stage-context-text {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--slate);
+  max-width: 118ch;
+}
+
+.stage-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+  font-size: 12px;
+}
+
+.stage-highlights-label {
+  font-size: 11px;
+  color: var(--ash);
+  margin-right: -6px;
+}
+
+.highlight-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--graphite);
+}
+
+.highlight-name {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--hairline);
+  transition: text-decoration-color 160ms var(--ease);
+}
+
+.highlight-link:hover .highlight-name,
+.highlight-link:focus-visible .highlight-name {
+  text-decoration-color: var(--graphite);
+}
+
+.highlight-note {
+  font-size: 11px;
+  color: var(--ash);
 }
 
 .stage-body {
@@ -742,13 +824,27 @@ ul {
   width: 100%;
   height: 100%;
   display: block;
-  cursor: grab;
+  cursor: default;
   touch-action: none;
 }
 
+/* The plate only pans once zoomed in; at 1× every press is a click */
+.atlas-map-wrap.is-pannable .atlas-map-svg {
+  cursor: grab;
+}
+
 .atlas-map-wrap.is-dragging .atlas-map-svg,
-.atlas-map-svg:active {
-  cursor: grabbing;
+.atlas-map-wrap.is-dragging .atlas-map-svg * {
+  cursor: grabbing !important;
+}
+
+.map-pan-hint {
+  position: absolute;
+  top: 14px;
+  right: 54px;
+  font-size: 10.5px;
+  color: var(--ash);
+  pointer-events: none;
 }
 
 .map-arc-interactive {
@@ -808,13 +904,17 @@ ul {
   fill-opacity: 0.85;
 }
 
-.map-country-interactive {
+.map-country.is-interactive,
+.map-hit {
   cursor: pointer;
+}
+
+.map-country {
   transition: opacity 140ms var(--ease);
 }
 
-.map-country-interactive:hover {
-  opacity: 0.78;
+.atlas-map-wrap:not(.is-dragging) .map-country.is-interactive:hover {
+  opacity: 0.82;
 }
 
 .map-pulse-ring {
@@ -880,9 +980,14 @@ ul {
 }
 
 .legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
   pointer-events: auto;
   cursor: pointer;
-  color: var(--slate);
+  padding: 3px 0;
+  color: var(--graphite);
   transition: opacity 150ms var(--ease), color 150ms var(--ease);
 }
 
@@ -890,9 +995,64 @@ ul {
   color: var(--graphite);
 }
 
+/* A drafting checkbox: filled when the layer is drawn, open when hidden */
+.legend-check {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  background: var(--graphite);
+  flex-shrink: 0;
+  transition: background-color 150ms var(--ease);
+}
+
 .legend-btn.is-off {
-  opacity: 0.36;
-  text-decoration: line-through;
+  color: var(--ash);
+}
+
+.legend-btn.is-off .legend-check {
+  background: transparent;
+}
+
+.legend-btn.is-off .legend-line {
+  opacity: 0.4;
+}
+
+.legend-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ash);
+  font-size: 10.5px;
+}
+
+.legend-sample .legend-line {
+  width: 16px;
+}
+
+.legend-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--ash);
+  white-space: nowrap;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--graphite);
+  opacity: 0.45;
+}
+
+.legend-step.is-nodata {
+  margin-left: 8px;
+}
+
+.legend-step.is-nodata .legend-swatch {
+  width: 22px;
+  outline: 1px solid var(--rule-soft);
 }
 
 .legend-line {
@@ -923,6 +1083,9 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding: 6px 8px 4px;
+  margin: -6px -8px -4px;
+  background: color-mix(in srgb, var(--ground) 86%, transparent);
 }
 
 .legend-title {
@@ -988,6 +1151,14 @@ ul {
   margin-top: 6px;
   font-size: 11.5px;
   color: var(--slate);
+}
+
+.map-tooltip-action {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 10.5px;
+  color: var(--uguisu-deep);
 }
 
 /* ============================================================
@@ -1275,7 +1446,7 @@ ul {
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: end;
   gap: 36px;
-  padding: 18px var(--edge) 15px;
+  padding: 14px var(--edge) 13px;
   border-bottom: 1px solid var(--rule-soft);
 }
 
@@ -1323,6 +1494,16 @@ ul {
   height: 5px;
   border-radius: 50%;
   background: var(--uguisu);
+}
+
+.dossier-synthesis {
+  margin-top: 6px;
+  max-width: 76ch;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--slate);
+  text-wrap: pretty;
 }
 
 .dossier-sub {
@@ -1471,6 +1652,15 @@ ul {
   transition: width 420ms var(--ease);
 }
 
+.gauge-mark {
+  position: absolute;
+  top: 1px;
+  width: 1px;
+  height: 7px;
+  margin-left: -0.5px;
+  background: var(--hairline);
+}
+
 .gauge-tick {
   position: absolute;
   top: 0;
@@ -1535,8 +1725,8 @@ ul {
 .dossier-context-col {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 14px var(--edge) 14px;
+  gap: 13px;
+  padding: 12px var(--edge) 16px;
   border-left: 1px solid var(--rule-soft);
   min-height: 0;
   overflow-y: auto;
@@ -1639,6 +1829,33 @@ ul {
 .flow-link-count {
   font-size: 10.5px;
   color: var(--ash);
+}
+
+.cross-link {
+  align-self: flex-start;
+  margin-top: auto;
+  font-size: 12.5px;
+  color: var(--graphite);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--hairline);
+  transition: text-decoration-color 160ms var(--ease);
+}
+
+.cross-link:hover,
+.cross-link:focus-visible {
+  text-decoration-color: var(--graphite);
+}
+
+.theme-col-head {
+  font-size: 10px !important;
+  color: var(--ash) !important;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.theme-table td.theme-rca.is-specialty {
+  color: var(--uguisu-deep);
 }
 
 .plain-list {
@@ -2325,5 +2542,106 @@ ul {
 
   .downloads-grid .download-link:nth-child(odd) {
     margin-right: 0;
+  }
+}
+
+/* ============================================================
+   PULSE: scope + notes
+   ============================================================ */
+
+.pulse-subheading {
+  margin-top: -6px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--ash);
+}
+
+.pulse-scope-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+
+.pulse-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
+.pulse-list-note {
+  margin: 4px 0 0;
+}
+
+.pulse-delta.is-flagged {
+  color: var(--uguisu-deep);
+}
+
+/* ============================================================
+   METHODOLOGY: lede + glossary
+   ============================================================ */
+
+.modal-lede {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--graphite);
+  max-width: 70ch;
+}
+
+.glossary-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.glossary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
+  gap: 18px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.glossary-row dt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.glossary-term {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  color: var(--graphite);
+}
+
+.glossary-example {
+  font-size: 11px;
+  color: var(--ash);
+}
+
+.glossary-row dd {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+@media (max-width: 959px) {
+  .glossary-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .mode-question {
+    display: none;
+  }
+  .map-pan-hint {
+    display: none;
+  }
+  .dossier-synthesis {
+    font-size: 14px;
+  }
+  .stage-highlights {
+    gap: 2px 14px;
   }
 }

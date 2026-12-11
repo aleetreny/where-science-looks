@@ -67,6 +67,11 @@ function num(v: unknown, fallback = 0): number {
   return fallback;
 }
 
+function optionalNum(v: unknown): number | undefined {
+  const n = num(v, Number.NaN);
+  return Number.isFinite(n) ? Number(n.toFixed(2)) : undefined;
+}
+
 function bool(v: unknown, fallback = false): boolean {
   return typeof v === 'boolean' ? v : fallback;
 }
@@ -372,6 +377,9 @@ function normalizePlace(raw: RawObj, idx: number, defaultKind: 'country' | 'city
     attentionPerArea: Number(
       num(raw.attentionPerArea ?? raw.attention_per_area ?? raw.attention_ratio_area, 0).toFixed(2)
     ),
+    expectedPop: optionalNum(raw.expectedPop ?? raw.expected_pop),
+    expectedGdp: optionalNum(raw.expectedGdp ?? raw.expected_gdp),
+    expectedArea: optionalNum(raw.expectedArea ?? raw.expected_area),
     isNewThisMonth: bool(raw.isNewThisMonth ?? raw.is_new_this_month, false),
     topThemes,
     yearly: buildYearlyFromPipeline(raw)

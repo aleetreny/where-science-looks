@@ -255,6 +255,7 @@ export const COUNTRY_NAME_ES: Record<string, string> = {
   PRT: 'Portugal', PRI: 'Puerto Rico', QAT: 'Catar', ROU: 'Rumanía', RUS: 'Rusia',
   RWA: 'Ruanda', SAU: 'Arabia Saudí', SEN: 'Senegal', SRB: 'Serbia', SLE: 'Sierra Leona',
   SGP: 'Singapur', SVK: 'Eslovaquia', SVN: 'Eslovenia', SLB: 'Islas Salomón', SOM: 'Somalia',
+  ESH: 'Sáhara Occidental', FLK: 'Islas Malvinas', ATF: 'Territorios Australes Franceses',
   ZAF: 'Sudáfrica', SSD: 'Sudán del Sur', ESP: 'España', LKA: 'Sri Lanka', SDN: 'Sudán',
   SUR: 'Surinam', SWE: 'Suecia', CHE: 'Suiza', SYR: 'Siria', TWN: 'Taiwán',
   TJK: 'Tayikistán', TZA: 'Tanzania', THA: 'Tailandia', TLS: 'Timor Oriental', TGO: 'Togo',

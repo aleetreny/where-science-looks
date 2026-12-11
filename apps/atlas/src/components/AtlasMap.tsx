@@ -5,11 +5,12 @@ import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import worldAtlasRaw from 'world-atlas/countries-110m.json';
 import {
+  COUNTRY_NAME_ES,
   NATURAL_EARTH_NAME_TO_ISO3,
   normalizeNumericId,
   NUMERIC_TO_ISO3
 } from '../data/countryIso';
-import { COPY, PLACE_DENOMINATOR_LABELS } from '../i18n/translations';
+import { COPY, GROUP_CRITERIA_LABELS, PLACE_DENOMINATOR_LABELS } from '../i18n/translations';
 import { ATTENTION_SCALE, LOCAL_SHARE_SCALE, NO_DATA_FILL, pickStep } from '../styles/palette';
 import type {
   AtlasViewMode,
@@ -22,10 +23,14 @@ import type {
   StudiedPlace
 } from '../types/atlas';
 import {
-  formatGroupCriterionBadge,
-  getGroupCriterionValue,
-  getPlaceDenominatorMetric
-} from '../utils/wheelMath';
+  attentionShort,
+  countryNameFromIso3,
+  criterionValueText,
+  fmtNum,
+  fmtPct,
+  placeName
+} from '../utils/narrative';
+import { getGroupCriterionValue, getPlaceDenominatorMetric } from '../utils/wheelMath';
 
 interface AtlasMapProps {
   mode: Extract<AtlasViewMode, 'groups' | 'places'>;
@@ -36,6 +41,7 @@ interface AtlasMapProps {
   allPlaces: StudiedPlace[];
   odFlows: OdFlow[];
   collabEdges: CollabEdge[];
+  collabCountById: Map<string, number>;
   selectedGroupId: string;
   selectedPlaceId: string;
   highlightedPlaceId?: string | null;
@@ -46,9 +52,12 @@ interface AtlasMapProps {
   showCollab: boolean;
   showOdArcs: boolean;
   reducedMotion: boolean;
+  /** Groups view: select a group in place. Places view: open the group in the Groups view. */
   onSelectGroup: (id: string) => void;
+  /** Places view: select a country in place. */
   onSelectPlace: (id: string) => void;
-  onInspectPlace?: (id: string) => void;
+  /** Groups view: open a country in the Places view. */
+  onInspectPlace: (id: string) => void;
   onToggleOdArcs?: () => void;
   onToggleCollab?: () => void;
   onZoomStateChange?: (zoomed: boolean) => void;
@@ -58,11 +67,24 @@ const VIEW_W = 1000;
 const VIEW_H = 520;
 const MIN_K = 1;
 const MAX_K = 7.5;
+/** Below this zoom the plate is not pannable, so a press is always a click. */
+const PANNABLE_K = 1.01;
+/** A press must travel this far (px) before it becomes a pan; anything shorter is a click. */
+const DRAG_THRESHOLD_PX = 8;
 
 interface CameraState {
   tx: number;
   ty: number;
   k: number;
+}
+
+interface HoverInfo {
+  title: string;
+  subtitle: string;
+  stat: string;
+  action?: string;
+  x: number;
+  y: number;
 }
 
 function clampCamera(cam: CameraState): CameraState {
@@ -99,16 +121,14 @@ function buildCurvedArc(x1: number, y1: number, x2: number, y2: number, lift = 0
 }
 
 function getChoroplethFill(place: StudiedPlace | undefined, denominator: PlaceDenominator): string {
-  if (!place) return NO_DATA_FILL;
+  if (!place || place.papersStudied <= 0) return NO_DATA_FILL;
   if (denominator === 'localShare') return pickStep(LOCAL_SHARE_SCALE, place.localSharePct).fill;
   return pickStep(ATTENTION_SCALE, getPlaceDenominatorMetric(place, denominator)).fill;
 }
 
-function formatCoords(lon: number, lat: number): string {
-  const ns = lat >= 0 ? 'N' : 'S';
-  const ew = lon >= 0 ? 'E' : 'W';
-  return `${Math.abs(lat).toFixed(2)}° ${ns}   ${Math.abs(lon).toFixed(2)}° ${ew}`;
-}
+/** Fill for countries the active group studies, and for the one under the pointer (Groups view). */
+const STUDIED_FILL = '#D2D2C9';
+const HOVER_FILL = '#C9C9BE';
 
 export const AtlasMap: React.FC<AtlasMapProps> = ({
   mode,
@@ -119,6 +139,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
   allPlaces,
   odFlows,
   collabEdges,
+  collabCountById,
   selectedGroupId,
   selectedPlaceId,
   highlightedPlaceId = null,
@@ -137,6 +158,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
   onZoomStateChange
 }) => {
   const t = COPY[locale];
+  const es = locale === 'es';
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -148,6 +170,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
 
   const panRef = useRef<{
     active: boolean;
+    canPan: boolean;
     pointerId: number | null;
     startX: number;
     startY: number;
@@ -156,6 +179,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
     moved: boolean;
   }>({
     active: false,
+    canPan: false,
     pointerId: null,
     startX: 0,
     startY: 0,
@@ -166,13 +190,8 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
   const suppressClickUntilRef = useRef<number>(0);
 
   const [hoveredArcKey, setHoveredArcKey] = useState<string | null>(null);
-  const [hoverInfo, setHoverInfo] = useState<{
-    title: string;
-    subtitle: string;
-    stat: string;
-    x: number;
-    y: number;
-  } | null>(null);
+  const [hoveredIso3, setHoveredIso3] = useState<string | null>(null);
+  const [hoverInfo, setHoverInfo] = useState<HoverInfo | null>(null);
 
   // Build world geometry once from bundled Natural Earth 110m TopoJSON
   const worldGeo = useMemo(() => {
@@ -362,8 +381,9 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
         tx: nextK <= 1.001 ? 0 : cx - (cx - cur.tx) * ratio,
         ty: nextK <= 1.001 ? 0 : cy - (cy - cur.ty) * ratio
       });
+      if (nextK <= 1.001) onZoomStateChange?.(false);
     },
-    [animateCameraTo]
+    [animateCameraTo, onZoomStateChange]
   );
 
   const resetCamera = useCallback(() => {
@@ -371,15 +391,23 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
     onZoomStateChange?.(false);
   }, [animateCameraTo, onZoomStateChange]);
 
-  // Drag-to-pan ANYWHERE on the map (land, ocean, countries — only clicks <= 5px fire selection!)
+  /*
+   * Press / drag / click.
+   * At 1× the plate cannot pan, so a press never turns into a drag and every
+   * click (mouse or trackpad tap, however shaky) reaches the country, arc or
+   * marker underneath. Once zoomed in, a press that travels more than 8px pans
+   * the plate and swallows the click that follows it; shorter presses still click.
+   */
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if (e.button !== 0) return;
-    if (rafRef.current !== null) {
+    const canPan = cameraRef.current.k > PANNABLE_K;
+    if (canPan && rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
     panRef.current = {
       active: true,
+      canPan,
       pointerId: e.pointerId,
       startX: e.clientX,
       startY: e.clientY,
@@ -390,11 +418,12 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!panRef.current.active || !svgRef.current) return;
-    const rawDx = e.clientX - panRef.current.startX;
-    const rawDy = e.clientY - panRef.current.startY;
-    if (!panRef.current.moved && Math.hypot(rawDx, rawDy) > 5) {
-      panRef.current.moved = true;
+    const pan = panRef.current;
+    if (!pan.active || !pan.canPan || !svgRef.current) return;
+    const rawDx = e.clientX - pan.startX;
+    const rawDy = e.clientY - pan.startY;
+    if (!pan.moved && Math.hypot(rawDx, rawDy) > DRAG_THRESHOLD_PX) {
+      pan.moved = true;
       setIsDragging(true);
       setHoverInfo(null);
       try {
@@ -403,16 +432,14 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
         // ignore if unavailable
       }
     }
-    if (!panRef.current.moved) return;
+    if (!pan.moved) return;
 
     const rect = svgRef.current.getBoundingClientRect();
     const scale = Math.min(rect.width / VIEW_W, rect.height / VIEW_H);
-    const dx = rawDx / Math.max(scale, 0.001);
-    const dy = rawDy / Math.max(scale, 0.001);
     const next = clampCamera({
       ...cameraRef.current,
-      tx: panRef.current.baseTx + dx,
-      ty: panRef.current.baseTy + dy
+      tx: pan.baseTx + rawDx / Math.max(scale, 0.001),
+      ty: pan.baseTy + rawDy / Math.max(scale, 0.001)
     });
     cameraRef.current = next;
     targetCameraRef.current = next;
@@ -420,20 +447,19 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
   };
 
   const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!panRef.current.active) return;
-    const wasMoved = panRef.current.moved;
-    if (panRef.current.pointerId !== null && svgRef.current) {
+    const pan = panRef.current;
+    if (!pan.active) return;
+    const wasMoved = pan.moved;
+    if (wasMoved && svgRef.current) {
       try {
         svgRef.current.releasePointerCapture(e.pointerId);
       } catch {
         // ignore
       }
     }
-    panRef.current.active = false;
-    panRef.current.pointerId = null;
-    panRef.current.moved = false;
-    setIsDragging(false);
+    panRef.current = { ...pan, active: false, pointerId: null, moved: false };
     if (wasMoved) {
+      setIsDragging(false);
       suppressClickUntilRef.current = performance.now() + 180;
     }
   };
@@ -452,7 +478,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
 
   const isClickSuppressed = () => performance.now() < suppressClickUntilRef.current;
 
-  // Compute proportional bubble radii for groups based on active criterion
+  // Proportional bubble radii for groups based on active criterion
   const groupRadiusMap = useMemo(() => {
     const vals = allGroups.map((g) => Math.max(0, getGroupCriterionValue(g, criterion)));
     const minVal = Math.min(...vals);
@@ -470,7 +496,17 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
     return map;
   }, [allGroups, criterion]);
 
-  // Active group's outgoing OD flows & partner collaborations
+  // Every country the active group studies (for hover text and the faint tint)
+  const activeGroupFlowByPlace = useMemo(() => {
+    const map = new Map<string, OdFlow>();
+    if (mode !== 'groups' || !activeGroup) return map;
+    for (const f of odFlows) {
+      if (f.groupId === activeGroup.id) map.set(f.placeIso3, f);
+    }
+    return map;
+  }, [mode, activeGroup, odFlows]);
+
+  // Active group's top outgoing flows (drawn as lines) & partner collaborations
   const activeGroupFlows = useMemo(() => {
     if (mode !== 'groups' || !activeGroup) return [];
     return odFlows
@@ -503,10 +539,8 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
   const mapDestinationLabels = useMemo(() => {
     if (mode !== 'groups' || !activeGroup || !showOdArcs) return [];
     const origin = worldGeo.projection([activeGroup.lon, activeGroup.lat]);
-    const placed: Array<{ id: string; x: number; y: number; text: string; isLocal: boolean }> = [];
-    if (origin) {
-      placed.push({ id: '__origin__', x: origin[0], y: origin[1], text: '', isLocal: true });
-    }
+    const placed: Array<{ id: string; x: number; y: number; text: string }> = [];
+    if (origin) placed.push({ id: '__origin__', x: origin[0], y: origin[1], text: '' });
     const minDist = 42 / Math.sqrt(Math.max(camera.k, 1));
     for (const flow of activeGroupFlows.slice(0, 5)) {
       const place = placeById.get(flow.placeId);
@@ -515,55 +549,158 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
       if (!dst) continue;
       const tooClose = placed.some((p) => Math.hypot(p.x - dst[0], p.y - dst[1]) < minDist);
       if (tooClose) continue;
-      const label = locale === 'es' ? place.nameEs : place.name;
       placed.push({
         id: flow.placeId,
         x: dst[0],
         y: dst[1],
-        text: `${label} ${flow.papers}`,
-        isLocal: flow.isLocal
+        text: `${placeName(place, locale)} ${fmtNum(flow.papers, locale)}`
       });
-      if (placed.length >= 5) break;
+      if (placed.length >= 6) break;
     }
     return placed.filter((p) => p.id !== '__origin__');
   }, [mode, activeGroup, showOdArcs, activeGroupFlows, placeById, worldGeo, locale, camera.k]);
 
   const filteredGroupIds = useMemo(() => new Set(groups.map((g) => g.id)), [groups]);
   const invScale = 1 / Math.sqrt(Math.max(camera.k, 1));
+  const isPannable = camera.k > PANNABLE_K;
 
-  const activeCoordsLabel =
-    mode === 'groups' && activeGroup
-      ? { name: activeGroup.shortName, coords: formatCoords(activeGroup.lon, activeGroup.lat) }
-      : activePlace
-        ? {
-            name: locale === 'es' ? activePlace.nameEs : activePlace.name,
-            coords: formatCoords(activePlace.lon, activePlace.lat)
-          }
-        : { name: '', coords: '' };
+  const countryLabel = (iso3: string, fallback: string) => {
+    const place = iso3 ? placeByIso3.get(iso3) : undefined;
+    return place ? placeName(place, locale) : countryNameFromIso3(iso3, fallback, locale, COUNTRY_NAME_ES);
+  };
 
-  const showTooltip = (
-    e: React.MouseEvent,
-    title: string,
-    subtitle: string,
-    stat: string
-  ) => {
-    if (isDragging) return;
+  const groupCountryLabel = (g: ResearchGroup) => countryLabel(g.countryIso3, g.country);
+
+  const showTooltip = (e: React.MouseEvent, info: Omit<HoverInfo, 'x' | 'y'>) => {
+    if (panRef.current.moved) return;
     const wrap = wrapRef.current;
     if (!wrap) return;
     const rect = wrap.getBoundingClientRect();
     setHoverInfo({
-      title,
-      subtitle,
-      stat,
-      x: Math.min(rect.width - 240, Math.max(12, e.clientX - rect.left + 14)),
-      y: Math.min(rect.height - 84, Math.max(12, e.clientY - rect.top - 12))
+      ...info,
+      x: Math.min(rect.width - 244, Math.max(12, e.clientX - rect.left + 14)),
+      y: Math.min(rect.height - 104, Math.max(12, e.clientY - rect.top - 12))
     });
+  };
+
+  const clearHover = () => {
+    setHoverInfo(null);
+    setHoveredArcKey(null);
+    setHoveredIso3(null);
   };
 
   const hasAnyHighlight = Boolean(highlightedPlaceId || highlightedGroupId || hoveredArcKey);
 
+  const criterionLabel = GROUP_CRITERIA_LABELS[criterion][locale];
+  const groupStat = (g: ResearchGroup) =>
+    criterion === 'alpha'
+      ? `${fmtNum(g.articlesCount + g.preprintsCount, locale)} ${es ? 'trabajos' : 'works'}`
+      : `${criterionLabel}: ${criterionValueText(g, criterion, locale, collabCountById.get(g.id) ?? 0)}`;
+
+  const attentionLine = (place: StudiedPlace) => {
+    if (denominator === 'localShare') {
+      return es
+        ? `${fmtPct(place.localSharePct, locale)} firmado por grupos locales`
+        : `${fmtPct(place.localSharePct, locale)} written by local groups`;
+    }
+    const ratio = getPlaceDenominatorMetric(place, denominator);
+    const by = PLACE_DENOMINATOR_LABELS[denominator][locale].toLowerCase();
+    return es
+      ? `Atención ${by}: ${attentionShort(ratio, locale)}`
+      : `Attention ${by}: ${attentionShort(ratio, locale)}`;
+  };
+
+  /* ---------- Country hover & click (both views) ---------- */
+
+  const handleCountryMove = (
+    e: React.MouseEvent,
+    iso3: string,
+    rawName: string,
+    place: StudiedPlace | undefined
+  ) => {
+    const name = countryLabel(iso3, rawName);
+    if (!place || place.papersStudied <= 0) {
+      setHoveredIso3(place ? iso3 : null);
+      setHoveredArcKey(null);
+      showTooltip(e, {
+        title: name,
+        subtitle: es
+          ? 'Sin trabajos geolocalizados en el corpus'
+          : 'No geolocated works in the corpus',
+        stat: '',
+        action: place
+          ? mode === 'places'
+            ? es
+              ? 'Clic para ver el país'
+              : 'Click to view the country'
+            : es
+              ? 'Clic para verlo en Lugares'
+              : 'Click to open in Places'
+          : undefined
+      });
+      return;
+    }
+
+    setHoveredIso3(iso3);
+    const papersText = `${fmtNum(place.papersStudied, locale)} ${es ? 'trabajos' : 'works'} · ${fmtNum(
+      place.activeGroupsCount,
+      locale
+    )} ${es ? 'grupos' : 'groups'}`;
+
+    if (mode === 'places') {
+      setHoveredArcKey(null);
+      const isSelected = activePlace && place.id === activePlace.id;
+      showTooltip(e, {
+        title: name,
+        subtitle: attentionLine(place),
+        stat: papersText,
+        action: isSelected
+          ? es
+            ? 'Seleccionado'
+            : 'Selected'
+          : es
+            ? 'Clic para ver el país'
+            : 'Click to view the country'
+      });
+      return;
+    }
+
+    // Groups view: tie the country to the active group when it studies it
+    const flow = activeGroupFlowByPlace.get(iso3);
+    setHoveredArcKey(flow && showOdArcs ? `od-${flow.placeId}` : null);
+    showTooltip(e, {
+      title: name,
+      subtitle:
+        flow && activeGroup
+          ? es
+            ? `${fmtNum(flow.papers, locale)} trabajos de ${activeGroup.shortName} sobre este país`
+            : `${fmtNum(flow.papers, locale)} works by ${activeGroup.shortName} on this country`
+          : attentionLine({ ...place }),
+      stat: papersText,
+      action: es
+        ? 'Clic para ver el país en Lugares'
+        : 'Click to open the country in Places'
+    });
+  };
+
+  const handleCountryClick = (place: StudiedPlace | undefined) => {
+    if (isClickSuppressed() || !place) return;
+    if (mode === 'places') onSelectPlace(place.id);
+    else onInspectPlace(place.id);
+  };
+
+  /* ---------- Render ---------- */
+
+  const origin =
+    mode === 'groups' && activeGroup ? worldGeo.projection([activeGroup.lon, activeGroup.lat]) : null;
+  const placeTarget =
+    mode === 'places' && activePlace ? worldGeo.projection([activePlace.lon, activePlace.lat]) : null;
+
   return (
-    <div ref={wrapRef} className={`atlas-map-wrap ${isDragging ? 'is-dragging' : ''}`}>
+    <div
+      ref={wrapRef}
+      className={`atlas-map-wrap ${isDragging ? 'is-dragging' : ''} ${isPannable ? 'is-pannable' : ''}`}
+    >
       <svg
         ref={svgRef}
         className="atlas-map-svg"
@@ -574,13 +711,16 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onDoubleClick={handleDoubleClick}
-        onPointerLeave={() => {
-          setHoverInfo(null);
-          setHoveredArcKey(null);
-        }}
+        onPointerLeave={clearHover}
         role="img"
         aria-label={
-          mode === 'groups' ? 'Global research groups map' : 'Epistemic attention choropleth map'
+          mode === 'groups'
+            ? es
+              ? 'Mapa de grupos de investigación y países que estudian'
+              : 'Map of research groups and the countries they study'
+            : es
+              ? 'Mapa de atención científica por país'
+              : 'Map of scientific attention by country'
         }
       >
         <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="var(--ground)" />
@@ -588,68 +728,57 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
         <g
           transform={`translate(${camera.tx.toFixed(2)}, ${camera.ty.toFixed(2)}) scale(${camera.k.toFixed(4)})`}
         >
-          {/* Hydrographic graticule */}
           <path
             d={worldGeo.graticulePath}
             fill="none"
             stroke="var(--grid)"
             strokeWidth={0.5 * invScale}
+            pointerEvents="none"
           />
 
-          {/* Landmasses / Country Choropleth */}
+          {/* Countries: every one answers hover, every one with data answers click, in both views */}
           <g>
             {worldGeo.countryPaths.map((country) => {
               const place = country.iso3 ? placeByIso3.get(country.iso3) : undefined;
+              const isHovered = hoveredIso3 !== null && country.iso3 === hoveredIso3;
               const isSelectedCountry =
                 mode === 'places' && activePlace && country.iso3 === activePlace.countryIso3;
-              const isHighlightedCountry =
+              const studiedFlow =
+                mode === 'groups' ? activeGroupFlowByPlace.get(country.iso3) : undefined;
+              const isLinked =
                 mode === 'groups' &&
                 place &&
                 (highlightedPlaceId === place.id || hoveredArcKey === `od-${place.id}`);
-              const fill =
-                mode === 'places'
-                  ? getChoroplethFill(place, denominator)
-                  : isHighlightedCountry
-                    ? '#D2D2C4'
-                    : 'var(--land)';
 
+              let fill: string;
+              if (mode === 'places') {
+                fill = getChoroplethFill(place, denominator);
+              } else if (isHovered || isLinked) {
+                fill = place ? HOVER_FILL : 'var(--land)';
+              } else if (studiedFlow && showOdArcs) {
+                fill = STUDIED_FILL;
+              } else {
+                fill = 'var(--land)';
+              }
+
+              const strong = isSelectedCountry || isLinked || (mode === 'groups' && isHovered && place);
               return (
                 <path
                   key={country.numId + country.name}
                   d={country.d}
                   fill={fill}
-                  stroke={
-                    isSelectedCountry || isHighlightedCountry ? 'var(--graphite)' : 'var(--coast)'
-                  }
-                  strokeWidth={((isSelectedCountry || isHighlightedCountry) ? 1.0 : 0.4) * invScale}
-                  className={place && mode === 'places' ? 'map-country-interactive' : undefined}
-                  onClick={() => {
-                    if (isClickSuppressed()) return;
-                    if (mode === 'places' && place) {
-                      onSelectPlace(place.id);
-                    }
-                  }}
-                  onMouseMove={(e) => {
-                    if (mode === 'places' && place) {
-                      const ratioText =
-                        denominator === 'localShare'
-                          ? `${place.localSharePct.toFixed(0)}% ${t.localAuthorship.toLowerCase()}`
-                          : `${getPlaceDenominatorMetric(place, denominator).toFixed(2)}× · ${place.papersStudied} docs`;
-                      showTooltip(
-                        e,
-                        locale === 'es' ? place.nameEs : place.name,
-                        `${place.activeGroupsCount} ${t.groupsStudying.toLowerCase()}`,
-                        ratioText
-                      );
-                    }
-                  }}
-                  onMouseLeave={() => setHoverInfo(null)}
+                  stroke={strong ? 'var(--graphite)' : 'var(--coast)'}
+                  strokeWidth={(strong ? 1.0 : 0.4) * invScale}
+                  className={place ? 'map-country is-interactive' : 'map-country'}
+                  data-iso3={country.iso3 || undefined}
+                  onClick={() => handleCountryClick(place)}
+                  onMouseMove={(e) => handleCountryMove(e, country.iso3, country.name, place)}
+                  onMouseLeave={clearHover}
                 />
               );
             })}
           </g>
 
-          {/* Subtle interior borders */}
           <path
             d={worldGeo.bordersPath}
             fill="none"
@@ -659,258 +788,300 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
             pointerEvents="none"
           />
 
-          {/* MODE 1: GROUPS ATLAS OVERLAYS (HOVERABLE & CLICKABLE ARCS!) */}
-          {mode === 'groups' &&
-            activeGroup &&
-            (() => {
-              const origin = worldGeo.projection([activeGroup.lon, activeGroup.lat]);
-              if (!origin) return null;
-
-              return (
-                <g>
-                  {/* Partner collaboration edges */}
-                  {showCollab &&
-                    activeGroupCollabs.map((c) => {
-                      const partner = groupById.get(c.partnerId);
-                      if (!partner) return null;
-                      const dst = worldGeo.projection([partner.lon, partner.lat]);
-                      if (!dst) return null;
-                      const arcKey = `collab-${c.partnerId}`;
-                      const isEmphasized =
-                        hoveredArcKey === arcKey || highlightedGroupId === c.partnerId;
-                      const arcD = buildCurvedArc(origin[0], origin[1], dst[0], dst[1], 0.16);
-
-                      return (
-                        <g key={arcKey} className="map-arc-interactive">
-                          <path
-                            d={arcD}
-                            fill="none"
-                            stroke={isEmphasized ? 'var(--uguisu)' : 'var(--slate)'}
-                            strokeOpacity={
-                              isEmphasized ? 1 : hasAnyHighlight ? 0.22 : 0.72
-                            }
-                            strokeWidth={
-                              (isEmphasized
-                                ? 1.9
-                                : Math.min(1.35, 0.7 + c.sharedPapers * 0.025)) * invScale
-                            }
-                            strokeLinecap="round"
-                            strokeDasharray={`${0.1 * invScale} ${3 * invScale}`}
-                            pointerEvents="none"
-                          />
-                          <path
-                            d={arcD}
-                            fill="none"
-                            stroke="transparent"
-                            strokeWidth={11 * invScale}
-                            onMouseEnter={() => setHoveredArcKey(arcKey)}
-                            onMouseMove={(e) =>
-                              showTooltip(
-                                e,
-                                `${activeGroup.shortName} ↔ ${partner.shortName}`,
-                                locale === 'es'
-                                  ? 'Coautoría entre grupos de investigación'
-                                  : 'Inter-group co-authorship',
-                                locale === 'es'
-                                  ? `${c.sharedPapers} publicaciones conjuntas`
-                                  : `${c.sharedPapers} co-authored papers`
-                              )
-                            }
-                            onMouseLeave={() => {
-                              setHoveredArcKey(null);
-                              setHoverInfo(null);
-                            }}
-                            onClick={() => {
-                              if (isClickSuppressed()) return;
-                              onSelectGroup(partner.id);
-                            }}
-                          />
-                        </g>
-                      );
-                    })}
-
-                  {/* Outgoing OD arcs to top studied places */}
-                  {showOdArcs &&
-                    activeGroupFlows.map((flow) => {
-                      const place = placeById.get(flow.placeId);
-                      if (!place) return null;
-                      const dst = worldGeo.projection([place.lon, place.lat]);
-                      if (!dst) return null;
-                      const arcKey = `od-${flow.placeId}`;
-                      const isEmphasized =
-                        hoveredArcKey === arcKey || highlightedPlaceId === flow.placeId;
-                      const width =
-                        (isEmphasized
-                          ? 2.1
-                          : Math.min(1.65, 0.6 + Math.sqrt(flow.papers) * 0.085)) * invScale;
-                      const arcD = buildCurvedArc(origin[0], origin[1], dst[0], dst[1], 0.24);
-                      const placeLabel = locale === 'es' ? place.nameEs : place.name;
-
-                      return (
-                        <g key={flow.id} className="map-arc-interactive">
-                          <path
-                            d={arcD}
-                            fill="none"
-                            stroke={isEmphasized ? 'var(--uguisu)' : 'var(--graphite)'}
-                            strokeOpacity={
-                              isEmphasized
-                                ? 1
-                                : hasAnyHighlight
-                                  ? 0.18
-                                  : flow.isLocal
-                                    ? 0.9
-                                    : 0.7
-                            }
-                            strokeWidth={width}
-                            strokeDasharray={
-                              flow.isLocal ? undefined : `${4 * invScale} ${2.5 * invScale}`
-                            }
-                            pointerEvents="none"
-                          />
-                          <circle
-                            cx={dst[0]}
-                            cy={dst[1]}
-                            r={(isEmphasized ? 3.2 : 2.1) * invScale}
-                            fill={isEmphasized ? 'var(--uguisu)' : 'var(--graphite)'}
-                            fillOpacity={isEmphasized || !hasAnyHighlight ? 0.95 : 0.28}
-                            pointerEvents="none"
-                          />
-                          <path
-                            d={arcD}
-                            fill="none"
-                            stroke="transparent"
-                            strokeWidth={11 * invScale}
-                            onMouseEnter={() => setHoveredArcKey(arcKey)}
-                            onMouseMove={(e) =>
-                              showTooltip(
-                                e,
-                                `${activeGroup.shortName} → ${placeLabel}`,
-                                flow.isLocal
-                                  ? locale === 'es'
-                                    ? 'Estudia su propio país (investigación local)'
-                                    : 'Studies home country (local research)'
-                                  : locale === 'es'
-                                    ? 'Estudia otro país (investigación externa)'
-                                    : 'Studies foreign country (external research)',
-                                locale === 'es'
-                                  ? `${flow.papers} publicaciones · clic para abrir país`
-                                  : `${flow.papers} papers · click to inspect country`
-                              )
-                            }
-                            onMouseLeave={() => {
-                              setHoveredArcKey(null);
-                              setHoverInfo(null);
-                            }}
-                            onClick={() => {
-                              if (isClickSuppressed()) return;
-                              if (onInspectPlace) onInspectPlace(place.id);
-                              else onSelectPlace(place.id);
-                            }}
-                          />
-                        </g>
-                      );
-                    })}
-                </g>
-              );
-            })()}
-
-          {/* MODE 1: RESEARCH GROUP MARKERS (inactive first, active LAST) */}
-          {mode === 'groups' && (
-            <g>
-              {allGroups
-                .filter((g) => g.id !== activeGroup?.id)
-                .map((group) => {
-                  const pt = worldGeo.projection([group.lon, group.lat]);
-                  if (!pt) return null;
-                  const inFilter = filteredGroupIds.has(group.id);
-                  const baseR = (groupRadiusMap.get(group.id) ?? 5.5) * invScale;
-
-                  return (
-                    <g
-                      key={group.id}
-                      className="map-node"
-                      onClick={() => {
-                        if (isClickSuppressed()) return;
-                        onSelectGroup(group.id);
-                      }}
-                      onMouseMove={(e) =>
-                        showTooltip(
-                          e,
-                          group.shortName,
-                          `${group.city}, ${group.country}`,
-                          `${formatGroupCriterionBadge(group, criterion)} · ${group.articlesCount} art.`
-                        )
-                      }
-                      onMouseLeave={() => setHoverInfo(null)}
-                    >
-                      <circle
-                        cx={pt[0]}
-                        cy={pt[1]}
-                        r={baseR}
-                        fill="var(--graphite)"
-                        fillOpacity={inFilter ? 0.42 : 0.1}
-                        stroke="var(--ground)"
-                        strokeWidth={0.6 * invScale}
-                      />
-                    </g>
-                  );
-                })}
-
-              {activeGroup &&
-                (() => {
-                  const pt = worldGeo.projection([activeGroup.lon, activeGroup.lat]);
-                  if (!pt) return null;
-                  const baseR = (groupRadiusMap.get(activeGroup.id) ?? 5.8) * invScale;
-                  return (
-                    <g
-                      key={`active-${activeGroup.id}`}
-                      className="map-node is-selected-node"
-                      onClick={() => {
-                        if (isClickSuppressed()) return;
-                        onSelectGroup(activeGroup.id);
-                      }}
-                      onMouseMove={(e) =>
-                        showTooltip(
-                          e,
-                          activeGroup.shortName,
-                          `${activeGroup.city}, ${activeGroup.country}`,
-                          `${formatGroupCriterionBadge(activeGroup, criterion)} · ${activeGroup.articlesCount} art.`
-                        )
-                      }
-                      onMouseLeave={() => setHoverInfo(null)}
-                    >
-                      <circle
-                        cx={pt[0]}
-                        cy={pt[1]}
-                        r={baseR + 9 * invScale}
+          {/* ===== GROUPS VIEW ===== */}
+          {mode === 'groups' && activeGroup && origin && (
+            <>
+              {/* 1. Visible lines (never intercept the pointer) */}
+              <g pointerEvents="none">
+                {showCollab &&
+                  activeGroupCollabs.map((c) => {
+                    const partner = groupById.get(c.partnerId);
+                    const dst = partner && worldGeo.projection([partner.lon, partner.lat]);
+                    if (!partner || !dst) return null;
+                    const arcKey = `collab-${c.partnerId}`;
+                    const isEmph = hoveredArcKey === arcKey || highlightedGroupId === c.partnerId;
+                    return (
+                      <path
+                        key={arcKey}
+                        d={buildCurvedArc(origin[0], origin[1], dst[0], dst[1], 0.16)}
                         fill="none"
-                        stroke="var(--uguisu)"
-                        strokeWidth={0.6 * invScale}
-                        className={reducedMotion ? undefined : 'map-pulse-ring'}
+                        stroke={isEmph ? 'var(--uguisu)' : 'var(--slate)'}
+                        strokeOpacity={isEmph ? 1 : hasAnyHighlight ? 0.22 : 0.72}
+                        strokeWidth={
+                          (isEmph ? 1.9 : Math.min(1.35, 0.7 + c.sharedPapers * 0.025)) * invScale
+                        }
+                        strokeLinecap="round"
+                        strokeDasharray={`${0.1 * invScale} ${3 * invScale}`}
                       />
-                      <circle
-                        cx={pt[0]}
-                        cy={pt[1]}
-                        r={baseR + 3.5 * invScale}
-                        fill="var(--ground)"
-                        stroke="var(--graphite)"
-                        strokeWidth={0.75 * invScale}
+                    );
+                  })}
+                {showOdArcs &&
+                  activeGroupFlows.map((flow) => {
+                    const place = placeById.get(flow.placeId);
+                    const dst = place && worldGeo.projection([place.lon, place.lat]);
+                    if (!place || !dst) return null;
+                    const arcKey = `od-${flow.placeId}`;
+                    const isEmph = hoveredArcKey === arcKey || highlightedPlaceId === flow.placeId;
+                    return (
+                      <path
+                        key={flow.id}
+                        d={buildCurvedArc(origin[0], origin[1], dst[0], dst[1], 0.24)}
+                        fill="none"
+                        stroke={isEmph ? 'var(--uguisu)' : 'var(--graphite)'}
+                        strokeOpacity={
+                          isEmph ? 1 : hasAnyHighlight ? 0.18 : flow.isLocal ? 0.9 : 0.7
+                        }
+                        strokeWidth={
+                          (isEmph ? 2.1 : Math.min(1.65, 0.6 + Math.sqrt(flow.papers) * 0.085)) *
+                          invScale
+                        }
+                        strokeDasharray={flow.isLocal ? undefined : `${4 * invScale} ${2.5 * invScale}`}
                       />
-                      <circle
-                        cx={pt[0]}
-                        cy={pt[1]}
-                        r={Math.max(3 * invScale, baseR * 0.8)}
-                        fill="var(--uguisu)"
-                      />
-                    </g>
-                  );
-                })()}
+                    );
+                  })}
+              </g>
 
-              {/* Direct destination labels rendered LAST on top with ground halo for crisp readability */}
+              {/* 2. Generous invisible hit strokes along each line */}
+              <g>
+                {showCollab &&
+                  activeGroupCollabs.map((c) => {
+                    const partner = groupById.get(c.partnerId);
+                    const dst = partner && worldGeo.projection([partner.lon, partner.lat]);
+                    if (!partner || !dst) return null;
+                    const arcKey = `collab-${c.partnerId}`;
+                    return (
+                      <path
+                        key={`hit-${arcKey}`}
+                        data-kind="collab-hit"
+                        data-id={partner.id}
+                        className="map-hit"
+                        d={buildCurvedArc(origin[0], origin[1], dst[0], dst[1], 0.16)}
+                        fill="none"
+                        stroke="transparent"
+                        strokeWidth={14 * invScale}
+                        onMouseEnter={() => setHoveredArcKey(arcKey)}
+                        onMouseMove={(e) => {
+                          setHoveredArcKey(arcKey);
+                          showTooltip(e, {
+                            title: `${activeGroup.shortName} ↔ ${partner.shortName}`,
+                            subtitle: es
+                              ? 'Han firmado trabajos juntos'
+                              : 'They have co-authored works',
+                            stat: es
+                              ? `${fmtNum(c.sharedPapers, locale)} trabajos en común`
+                              : `${fmtNum(c.sharedPapers, locale)} shared works`,
+                            action: es
+                              ? `Clic para abrir ${partner.shortName}`
+                              : `Click to open ${partner.shortName}`
+                          });
+                        }}
+                        onMouseLeave={clearHover}
+                        onClick={() => {
+                          if (isClickSuppressed()) return;
+                          clearHover();
+                          onSelectGroup(partner.id);
+                        }}
+                      />
+                    );
+                  })}
+                {showOdArcs &&
+                  activeGroupFlows.map((flow) => {
+                    const place = placeById.get(flow.placeId);
+                    const dst = place && worldGeo.projection([place.lon, place.lat]);
+                    if (!place || !dst) return null;
+                    const arcKey = `od-${flow.placeId}`;
+                    return (
+                      <path
+                        key={`hit-${flow.id}`}
+                        data-kind="od-hit"
+                        data-id={flow.placeId}
+                        className="map-hit"
+                        d={buildCurvedArc(origin[0], origin[1], dst[0], dst[1], 0.24)}
+                        fill="none"
+                        stroke="transparent"
+                        strokeWidth={14 * invScale}
+                        onMouseEnter={() => setHoveredArcKey(arcKey)}
+                        onMouseMove={(e) => {
+                          setHoveredArcKey(arcKey);
+                          showTooltip(e, {
+                            title: `${activeGroup.shortName} → ${placeName(place, locale)}`,
+                            subtitle: flow.isLocal
+                              ? es
+                                ? 'Estudia su propio país'
+                                : 'Studies its own country'
+                              : es
+                                ? 'Estudia un país extranjero'
+                                : 'Studies a foreign country',
+                            stat: es
+                              ? `${fmtNum(flow.papers, locale)} trabajos sobre ${placeName(place, locale)}`
+                              : `${fmtNum(flow.papers, locale)} works on ${placeName(place, locale)}`,
+                            action: es
+                              ? 'Clic para ver el país en Lugares'
+                              : 'Click to open the country in Places'
+                          });
+                        }}
+                        onMouseLeave={clearHover}
+                        onClick={() => {
+                          if (isClickSuppressed()) return;
+                          clearHover();
+                          onInspectPlace(place.id);
+                        }}
+                      />
+                    );
+                  })}
+              </g>
+
+              {/* 3. All other group markers, each with a transparent hit ring */}
+              <g>
+                {allGroups
+                  .filter((g) => g.id !== activeGroup.id)
+                  .map((group) => {
+                    const pt = worldGeo.projection([group.lon, group.lat]);
+                    if (!pt) return null;
+                    const inFilter = filteredGroupIds.has(group.id);
+                    const baseR = (groupRadiusMap.get(group.id) ?? 5.5) * invScale;
+                    const isEmph =
+                      highlightedGroupId === group.id || hoveredArcKey === `collab-${group.id}`;
+                    return (
+                      <g
+                        key={group.id}
+                        data-kind="group-marker"
+                        data-id={group.id}
+                        className="map-node"
+                        onClick={() => {
+                          if (isClickSuppressed()) return;
+                          clearHover();
+                          onSelectGroup(group.id);
+                        }}
+                        onMouseMove={(e) =>
+                          showTooltip(e, {
+                            title: group.shortName,
+                            subtitle: `${group.city}, ${groupCountryLabel(group)}`,
+                            stat: groupStat(group),
+                            action: es ? 'Clic para seleccionar el grupo' : 'Click to select the group'
+                          })
+                        }
+                        onMouseLeave={clearHover}
+                      >
+                        <circle
+                          cx={pt[0]}
+                          cy={pt[1]}
+                          r={baseR}
+                          fill={isEmph ? 'var(--uguisu)' : 'var(--graphite)'}
+                          fillOpacity={isEmph ? 0.9 : inFilter ? 0.42 : 0.12}
+                          stroke="var(--ground)"
+                          strokeWidth={0.6 * invScale}
+                        />
+                        <circle
+                          cx={pt[0]}
+                          cy={pt[1]}
+                          r={baseR + 4.5 * invScale}
+                          fill="transparent"
+                          className="map-hit"
+                        />
+                      </g>
+                    );
+                  })}
+              </g>
+
+              {/* 4. Destination targets: the end of each line is a clickable point */}
+              {showOdArcs && (
+                <g>
+                  {activeGroupFlows.map((flow) => {
+                    const place = placeById.get(flow.placeId);
+                    const dst = place && worldGeo.projection([place.lon, place.lat]);
+                    if (!place || !dst) return null;
+                    const arcKey = `od-${flow.placeId}`;
+                    const isEmph = hoveredArcKey === arcKey || highlightedPlaceId === flow.placeId;
+                    return (
+                      <g
+                        key={`dst-${flow.id}`}
+                        data-kind="od-target"
+                        data-id={flow.placeId}
+                        className="map-node"
+                        onMouseEnter={() => setHoveredArcKey(arcKey)}
+                        onMouseMove={(e) => {
+                          setHoveredArcKey(arcKey);
+                          showTooltip(e, {
+                            title: placeName(place, locale),
+                            subtitle: es
+                              ? `${fmtNum(flow.papers, locale)} trabajos de ${activeGroup.shortName} sobre este país`
+                              : `${fmtNum(flow.papers, locale)} works by ${activeGroup.shortName} on this country`,
+                            stat: `${fmtNum(place.papersStudied, locale)} ${es ? 'trabajos en total' : 'works in total'}`,
+                            action: es
+                              ? 'Clic para ver el país en Lugares'
+                              : 'Click to open the country in Places'
+                          });
+                        }}
+                        onMouseLeave={clearHover}
+                        onClick={() => {
+                          if (isClickSuppressed()) return;
+                          clearHover();
+                          onInspectPlace(place.id);
+                        }}
+                      >
+                        <circle
+                          cx={dst[0]}
+                          cy={dst[1]}
+                          r={(isEmph ? 3.2 : 2.1) * invScale}
+                          fill={isEmph ? 'var(--uguisu)' : 'var(--graphite)'}
+                          fillOpacity={isEmph || !hasAnyHighlight ? 0.95 : 0.28}
+                        />
+                        <circle cx={dst[0]} cy={dst[1]} r={7 * invScale} fill="transparent" className="map-hit" />
+                      </g>
+                    );
+                  })}
+                </g>
+              )}
+
+              {/* 5. The selected group, on top */}
+              {(() => {
+                const baseR = (groupRadiusMap.get(activeGroup.id) ?? 5.8) * invScale;
+                return (
+                  <g
+                    className="map-node is-selected-node"
+                    onMouseMove={(e) =>
+                      showTooltip(e, {
+                        title: activeGroup.shortName,
+                        subtitle: `${activeGroup.city}, ${groupCountryLabel(activeGroup)}`,
+                        stat: groupStat(activeGroup),
+                        action: es ? 'Grupo seleccionado' : 'Selected group'
+                      })
+                    }
+                    onMouseLeave={clearHover}
+                  >
+                    <circle
+                      cx={origin[0]}
+                      cy={origin[1]}
+                      r={baseR + 9 * invScale}
+                      fill="none"
+                      stroke="var(--uguisu)"
+                      strokeWidth={0.6 * invScale}
+                      className={reducedMotion ? undefined : 'map-pulse-ring'}
+                      pointerEvents="none"
+                    />
+                    <circle
+                      cx={origin[0]}
+                      cy={origin[1]}
+                      r={baseR + 3.5 * invScale}
+                      fill="var(--ground)"
+                      stroke="var(--graphite)"
+                      strokeWidth={0.75 * invScale}
+                    />
+                    <circle
+                      cx={origin[0]}
+                      cy={origin[1]}
+                      r={Math.max(3 * invScale, baseR * 0.8)}
+                      fill="var(--uguisu)"
+                    />
+                  </g>
+                );
+              })()}
+
+              {/* 6. Destination names, last, never intercepting the pointer */}
               {showOdArcs &&
                 mapDestinationLabels.map((lbl) => {
-                  const isEmph =
-                    highlightedPlaceId === lbl.id || hoveredArcKey === `od-${lbl.id}`;
+                  const isEmph = highlightedPlaceId === lbl.id || hoveredArcKey === `od-${lbl.id}`;
                   return (
                     <text
                       key={`lbl-${lbl.id}`}
@@ -918,7 +1089,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                       y={lbl.y + 3 * invScale}
                       fontSize={8.5 * invScale}
                       fontFamily="var(--font-sans)"
-                      fill={isEmph ? 'var(--uguisu)' : 'var(--graphite)'}
+                      fill={isEmph ? 'var(--uguisu-deep)' : 'var(--graphite)'}
                       fillOpacity={isEmph || !hasAnyHighlight ? 0.92 : 0.25}
                       stroke="var(--ground)"
                       strokeWidth={3.2 * invScale}
@@ -930,46 +1101,89 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                     </text>
                   );
                 })}
-            </g>
+            </>
           )}
 
-          {/* MODE 2: WHERE SCIENCE LOOKS — HOVERABLE INCOMING OD ARCS */}
-          {mode === 'places' &&
-            activePlace &&
-            (() => {
-              const dst = worldGeo.projection([activePlace.lon, activePlace.lat]);
-              if (!dst) return null;
-              const placeLabel = locale === 'es' ? activePlace.nameEs : activePlace.name;
+          {/* ===== PLACES VIEW: groups that study the selected country ===== */}
+          {mode === 'places' && activePlace && placeTarget && (
+            <>
+              <g pointerEvents="none">
+                {activePlaceIncomingFlows.map((flow) => {
+                  const g = groupById.get(flow.groupId);
+                  const src = g && worldGeo.projection([g.lon, g.lat]);
+                  if (!g || !src) return null;
+                  const arcKey = `in-${flow.groupId}`;
+                  const isEmph = hoveredArcKey === arcKey || highlightedGroupId === flow.groupId;
+                  return (
+                    <path
+                      key={`in-${flow.id}`}
+                      d={buildCurvedArc(src[0], src[1], placeTarget[0], placeTarget[1], 0.25)}
+                      fill="none"
+                      stroke={isEmph ? 'var(--uguisu)' : 'var(--graphite)'}
+                      strokeOpacity={isEmph ? 1 : hasAnyHighlight ? 0.22 : flow.isLocal ? 0.95 : 0.78}
+                      strokeWidth={
+                        (isEmph ? 2.1 : Math.min(1.8, 0.6 + Math.sqrt(flow.papers) * 0.1)) * invScale
+                      }
+                      strokeDasharray={flow.isLocal ? undefined : `${4 * invScale} ${2.5 * invScale}`}
+                    />
+                  );
+                })}
+              </g>
 
-              return (
-                <g>
-                  {activePlaceIncomingFlows.map((flow) => {
-                    const originGroup = groupById.get(flow.groupId);
-                    if (!originGroup) return null;
-                    const src = worldGeo.projection([originGroup.lon, originGroup.lat]);
-                    if (!src) return null;
-                    const arcKey = `in-${flow.groupId}`;
-                    const isEmph =
-                      hoveredArcKey === arcKey || highlightedGroupId === flow.groupId;
-                    const width =
-                      (isEmph ? 2.1 : Math.min(1.8, 0.6 + Math.sqrt(flow.papers) * 0.1)) * invScale;
-                    const arcD = buildCurvedArc(src[0], src[1], dst[0], dst[1], 0.25);
-
-                    return (
-                      <g key={`in-${flow.id}`} className="map-arc-interactive">
-                        <path
-                          d={arcD}
-                          fill="none"
-                          stroke={isEmph ? 'var(--uguisu)' : 'var(--graphite)'}
-                          strokeOpacity={
-                            isEmph ? 1 : hasAnyHighlight ? 0.22 : flow.isLocal ? 0.95 : 0.78
-                          }
-                          strokeWidth={width}
-                          strokeDasharray={
-                            flow.isLocal ? undefined : `${4 * invScale} ${2.5 * invScale}`
-                          }
-                          pointerEvents="none"
-                        />
+              <g>
+                {activePlaceIncomingFlows.map((flow) => {
+                  const g = groupById.get(flow.groupId);
+                  const src = g && worldGeo.projection([g.lon, g.lat]);
+                  if (!g || !src) return null;
+                  const arcKey = `in-${flow.groupId}`;
+                  const isEmph = hoveredArcKey === arcKey || highlightedGroupId === flow.groupId;
+                  const info = {
+                    title: `${g.shortName} → ${placeName(activePlace, locale)}`,
+                    subtitle: flow.isLocal
+                      ? es
+                        ? 'Grupo del propio país'
+                        : 'A local group'
+                      : es
+                        ? `Grupo de fuera, con sede en ${g.city}`
+                        : `A group from abroad, based in ${g.city}`,
+                    stat: es
+                      ? `${fmtNum(flow.papers, locale)} trabajos sobre ${placeName(activePlace, locale)}`
+                      : `${fmtNum(flow.papers, locale)} works on ${placeName(activePlace, locale)}`,
+                    action: es ? 'Clic para abrir el grupo' : 'Click to open the group'
+                  };
+                  const open = () => {
+                    if (isClickSuppressed()) return;
+                    clearHover();
+                    onSelectGroup(g.id);
+                  };
+                  return (
+                    <g key={`in-hit-${flow.id}`}>
+                      <path
+                        data-kind="in-hit"
+                        data-id={g.id}
+                        className="map-hit"
+                        d={buildCurvedArc(src[0], src[1], placeTarget[0], placeTarget[1], 0.25)}
+                        fill="none"
+                        stroke="transparent"
+                        strokeWidth={14 * invScale}
+                        onMouseEnter={() => setHoveredArcKey(arcKey)}
+                        onMouseMove={(e) => {
+                          setHoveredArcKey(arcKey);
+                          showTooltip(e, info);
+                        }}
+                        onMouseLeave={clearHover}
+                        onClick={open}
+                      />
+                      <g
+                        className="map-node"
+                        onMouseEnter={() => setHoveredArcKey(arcKey)}
+                        onMouseMove={(e) => {
+                          setHoveredArcKey(arcKey);
+                          showTooltip(e, info);
+                        }}
+                        onMouseLeave={clearHover}
+                        onClick={open}
+                      >
                         <circle
                           cx={src[0]}
                           cy={src[1]}
@@ -977,108 +1191,52 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                           fill={isEmph ? 'var(--uguisu)' : 'var(--graphite)'}
                           stroke="var(--ground)"
                           strokeWidth={0.6 * invScale}
-                          pointerEvents="none"
                         />
-                        <path
-                          d={arcD}
-                          fill="none"
-                          stroke="transparent"
-                          strokeWidth={11 * invScale}
-                          onMouseEnter={() => setHoveredArcKey(arcKey)}
-                          onMouseMove={(e) =>
-                            showTooltip(
-                              e,
-                              `${originGroup.shortName} → ${placeLabel}`,
-                              flow.isLocal
-                                ? locale === 'es'
-                                  ? 'Grupo local estudiando su propio país'
-                                  : 'Local group studying home country'
-                                : locale === 'es'
-                                  ? `Grupo extranjero (${originGroup.city})`
-                                  : `External group (${originGroup.city})`,
-                              locale === 'es'
-                                ? `${flow.papers} publicaciones · clic para abrir grupo`
-                                : `${flow.papers} papers · click to inspect group`
-                            )
-                          }
-                          onMouseLeave={() => {
-                            setHoveredArcKey(null);
-                            setHoverInfo(null);
-                          }}
-                          onClick={() => {
-                            if (isClickSuppressed()) return;
-                            onSelectGroup(originGroup.id);
-                          }}
-                        />
+                        <circle cx={src[0]} cy={src[1]} r={7 * invScale} fill="transparent" className="map-hit" />
                       </g>
-                    );
-                  })}
-                </g>
-              );
-            })()}
+                    </g>
+                  );
+                })}
+              </g>
 
-          {/* MODE 2: ACTIVE PLACE TARGET RETICLE */}
-          {mode === 'places' &&
-            activePlace &&
-            (() => {
-              const pt = worldGeo.projection([activePlace.lon, activePlace.lat]);
-              if (!pt) return null;
-              const r =
-                (3.4 + Math.min(2.6, Math.sqrt(activePlace.papersStudied) * 0.1)) * invScale;
-
-              return (
-                <g
-                  key={`active-place-${activePlace.id}`}
-                  className="map-node is-selected-node"
-                  onClick={() => {
-                    if (isClickSuppressed()) return;
-                    onSelectPlace(activePlace.id);
-                  }}
-                  onMouseMove={(e) =>
-                    showTooltip(
-                      e,
-                      locale === 'es' ? activePlace.nameEs : activePlace.name,
-                      `${activePlace.localSharePct.toFixed(0)}% ${t.localAuthorship.toLowerCase()}`,
-                      `${activePlace.papersStudied} docs · ${getPlaceDenominatorMetric(
-                        activePlace,
-                        denominator
-                      ).toFixed(2)}×`
-                    )
-                  }
-                  onMouseLeave={() => setHoverInfo(null)}
-                >
-                  <circle
-                    cx={pt[0]}
-                    cy={pt[1]}
-                    r={r + 8 * invScale}
-                    fill="none"
-                    stroke="var(--graphite)"
-                    strokeWidth={0.6 * invScale}
-                    className={reducedMotion ? undefined : 'map-pulse-ring'}
-                  />
-                  <circle
-                    cx={pt[0]}
-                    cy={pt[1]}
-                    r={r + 2.6 * invScale}
-                    fill="var(--sheet)"
-                    stroke="var(--graphite)"
-                    strokeWidth={0.8 * invScale}
-                  />
-                  <circle cx={pt[0]} cy={pt[1]} r={r * 0.55} fill="var(--graphite)" />
-                </g>
-              );
-            })()}
+              {(() => {
+                const r = (3.4 + Math.min(2.6, Math.sqrt(activePlace.papersStudied) * 0.1)) * invScale;
+                return (
+                  <g className="map-reticle" pointerEvents="none">
+                    <circle
+                      cx={placeTarget[0]}
+                      cy={placeTarget[1]}
+                      r={r + 8 * invScale}
+                      fill="none"
+                      stroke="var(--graphite)"
+                      strokeWidth={0.6 * invScale}
+                      className={reducedMotion ? undefined : 'map-pulse-ring'}
+                    />
+                    <circle
+                      cx={placeTarget[0]}
+                      cy={placeTarget[1]}
+                      r={r + 2.6 * invScale}
+                      fill="var(--sheet)"
+                      stroke="var(--graphite)"
+                      strokeWidth={0.8 * invScale}
+                    />
+                    <circle cx={placeTarget[0]} cy={placeTarget[1]} r={r * 0.55} fill="var(--graphite)" />
+                  </g>
+                );
+              })()}
+            </>
+          )}
         </g>
       </svg>
 
-      {/* Architectural zoom & pan controls (+ / - / 1x) */}
-      <div className="map-zoom-controls" aria-label="Map zoom controls">
+      {/* Zoom: + / − / back to 1× */}
+      <div className="map-zoom-controls" aria-label={es ? 'Zoom del mapa' : 'Map zoom'}>
         <button
           type="button"
           className="map-zoom-btn"
           onClick={() => zoomByStep(1.45)}
-          aria-label={locale === 'es' ? 'Acercar mapa' : 'Zoom in'}
-          title={locale === 'es' ? 'Acercar (o rueda del ratón)' : 'Zoom in (or scroll wheel)'}
+          aria-label={es ? 'Acercar mapa' : 'Zoom in'}
+          title={es ? 'Acercar (también con la rueda o el trackpad)' : 'Zoom in (or scroll / pinch)'}
         >
           +
         </button>
@@ -1086,9 +1244,9 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
           type="button"
           className="map-zoom-btn"
           onClick={() => zoomByStep(1 / 1.45)}
-          disabled={camera.k <= 1.01}
-          aria-label={locale === 'es' ? 'Alejar mapa' : 'Zoom out'}
-          title={locale === 'es' ? 'Alejar' : 'Zoom out'}
+          disabled={camera.k <= PANNABLE_K}
+          aria-label={es ? 'Alejar mapa' : 'Zoom out'}
+          title={es ? 'Alejar' : 'Zoom out'}
         >
           −
         </button>
@@ -1104,87 +1262,110 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
           </button>
         )}
       </div>
+      {isPannable && !isDragging && (
+        <p className="map-pan-hint">{es ? 'Arrastra para mover' : 'Drag to move'}</p>
+      )}
 
-      {/* Coordinates of the selected item + subtle drag hint */}
+      {/* Caption: what is selected */}
       <div className="map-coord-plate" aria-live="polite">
-        <span className="map-coord-name">{activeCoordsLabel.name}</span>
-        <span className="num">{activeCoordsLabel.coords}</span>
+        <span className="map-coord-name">
+          {mode === 'groups' ? activeGroup?.shortName : activePlace ? placeName(activePlace, locale) : ''}
+        </span>
       </div>
 
-      {/* Plain-language interactive legend */}
+      {/* Legend: every line type is a labelled on/off switch */}
       <div className="map-legend-plate">
         {mode === 'groups' ? (
           <>
             <button
               type="button"
-              className={`legend-item legend-btn ${showOdArcs ? '' : 'is-off'}`}
+              className={`legend-btn ${showOdArcs ? 'is-on' : 'is-off'}`}
               onClick={onToggleOdArcs}
+              aria-pressed={showOdArcs}
               title={
-                locale === 'es'
-                  ? 'Mostrar u ocultar qué países estudia este grupo'
-                  : 'Toggle countries studied by this group'
+                es
+                  ? 'Mostrar u ocultar las líneas hacia los países que estudia el grupo'
+                  : 'Show or hide the lines to the countries this group studies'
               }
             >
-              <svg className="legend-line" viewBox="0 0 24 4" aria-hidden="true">
-                <line x1="0" y1="2" x2="24" y2="2" />
-              </svg>
-              {locale === 'es' ? 'Estudia su país' : 'Studies home country'}
+              <span className="legend-check" aria-hidden="true" />
+              <span>{es ? 'Países que estudia' : 'Countries it studies'}</span>
+              <span className="legend-sample">
+                <svg className="legend-line" viewBox="0 0 18 4" aria-hidden="true">
+                  <line x1="0" y1="2" x2="18" y2="2" />
+                </svg>
+                {es ? 'el suyo' : 'own'}
+              </span>
+              <span className="legend-sample">
+                <svg className="legend-line" viewBox="0 0 18 4" aria-hidden="true">
+                  <line x1="0" y1="2" x2="18" y2="2" strokeDasharray="4 2.5" />
+                </svg>
+                {es ? 'otros' : 'others'}
+              </span>
             </button>
             <button
               type="button"
-              className={`legend-item legend-btn ${showOdArcs ? '' : 'is-off'}`}
-              onClick={onToggleOdArcs}
-            >
-              <svg className="legend-line" viewBox="0 0 24 4" aria-hidden="true">
-                <line x1="0" y1="2" x2="24" y2="2" strokeDasharray="4 2.5" />
-              </svg>
-              {locale === 'es' ? 'Estudia otro país' : 'Studies foreign country'}
-            </button>
-            <button
-              type="button"
-              className={`legend-item legend-btn ${showCollab ? '' : 'is-off'}`}
+              className={`legend-btn ${showCollab ? 'is-on' : 'is-off'}`}
               onClick={onToggleCollab}
+              aria-pressed={showCollab}
               title={
-                locale === 'es'
-                  ? 'Mostrar u ocultar coautorías con otros grupos'
-                  : 'Toggle co-authorships with partner labs'
+                es
+                  ? 'Mostrar u ocultar las líneas hacia los grupos con los que coescribe'
+                  : 'Show or hide the lines to groups it co-authors with'
               }
             >
-              <svg className="legend-line is-dotted" viewBox="0 0 24 4" aria-hidden="true">
-                <line x1="1" y1="2" x2="24" y2="2" strokeDasharray="0.1 3" />
+              <span className="legend-check" aria-hidden="true" />
+              <span>{es ? 'Coautorías' : 'Co-authors'}</span>
+              <svg className="legend-line is-dotted" viewBox="0 0 18 4" aria-hidden="true">
+                <line x1="1" y1="2" x2="18" y2="2" strokeDasharray="0.1 3" />
               </svg>
-              {locale === 'es' ? 'Coautoría con otro grupo' : 'Co-authorship with lab'}
             </button>
+            {criterion !== 'alpha' && (
+              <span className="legend-note">
+                <span className="legend-dot" aria-hidden="true" />
+                {es ? `tamaño = ${criterionLabel.toLowerCase()}` : `size = ${criterionLabel.toLowerCase()}`}
+              </span>
+            )}
           </>
         ) : (
           (() => {
             const scale = denominator === 'localShare' ? LOCAL_SHARE_SCALE : ATTENTION_SCALE;
             return (
               <div className="legend-scale">
-                <span className="legend-title">{PLACE_DENOMINATOR_LABELS[denominator][locale]}</span>
+                <span className="legend-title">
+                  {denominator === 'localShare'
+                    ? es
+                      ? 'Firmado por grupos del propio país'
+                      : 'Written by groups from the country itself'
+                    : es
+                      ? `Atención ${PLACE_DENOMINATOR_LABELS[denominator][locale].toLowerCase()} · 1× = lo que le corresponde`
+                      : `Attention ${PLACE_DENOMINATOR_LABELS[denominator][locale].toLowerCase()} · 1× = fair share`}
+                </span>
                 <div className="legend-steps">
                   {scale.map((step) => (
                     <span key={step.fill + step.max} className="legend-step">
                       <span className="legend-swatch" style={{ background: step.fill }} />
-                      <span className="legend-step-label num">
-                        {locale === 'es' ? step.labelEs : step.labelEn}
-                      </span>
+                      <span className="legend-step-label num">{es ? step.labelEs : step.labelEn}</span>
                     </span>
                   ))}
+                  <span className="legend-step is-nodata">
+                    <span className="legend-swatch" style={{ background: NO_DATA_FILL }} />
+                    <span className="legend-step-label">{es ? 'sin datos' : 'no data'}</span>
+                  </span>
                 </div>
                 <div className="legend-ends">
                   <span>
                     {denominator === 'localShare'
-                      ? locale === 'es'
-                        ? 'Paracaídas (externa)'
-                        : 'Parachute (external)'
+                      ? es
+                        ? 'Estudiado desde fuera'
+                        : 'Studied from abroad'
                       : t.epistemicDesert}
                   </span>
                   <span>
                     {denominator === 'localShare'
-                      ? locale === 'es'
-                        ? 'Autoría local'
-                        : 'Local authorship'
+                      ? es
+                        ? 'Estudiado desde dentro'
+                        : 'Studied from within'
                       : t.overRepresented}
                   </span>
                 </div>
@@ -1194,7 +1375,6 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
         )}
       </div>
 
-      {/* Hover Tooltip */}
       {hoverInfo && (
         <div
           className="map-tooltip"
@@ -1203,7 +1383,8 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
         >
           <div className="map-tooltip-title">{hoverInfo.title}</div>
           <div className="map-tooltip-sub">{hoverInfo.subtitle}</div>
-          <div className="map-tooltip-stat num">{hoverInfo.stat}</div>
+          {hoverInfo.stat && <div className="map-tooltip-stat num">{hoverInfo.stat}</div>}
+          {hoverInfo.action && <div className="map-tooltip-action">{hoverInfo.action}</div>}
         </div>
       )}
     </div>

@@ -6,10 +6,22 @@ import type {
   Locale,
   OdFlow,
   PaperRecord,
+  PlaceDenominator,
   ResearchGroup,
   StudiedPlace,
   YearlyPoint
 } from '../types/atlas';
+import {
+  fmtNum,
+  fmtPct,
+  fmtRatio,
+  groupGeography,
+  groupSynthesis,
+  placeName,
+  placeSynthesis,
+  regionLabel,
+  themeLabel
+} from '../utils/narrative';
 
 interface FullDossierDrawerProps {
   open: boolean;
@@ -17,6 +29,8 @@ interface FullDossierDrawerProps {
   locale: Locale;
   group: ResearchGroup | undefined;
   place: StudiedPlace | undefined;
+  denominator: PlaceDenominator;
+  atlasMedianFwci: number;
   allGroups: ResearchGroup[];
   allPlaces: StudiedPlace[];
   odFlows: OdFlow[];
@@ -141,6 +155,8 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
   locale,
   group,
   place,
+  denominator,
+  atlasMedianFwci,
   allGroups,
   allPlaces,
   odFlows,
@@ -213,17 +229,25 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
         <div className="drawer-head">
           <div>
             <h2 className="drawer-title">
-              {showingPlace && place
-                ? locale === 'es'
-                  ? place.nameEs
-                  : place.name
-                : group?.name}
+              {showingPlace && place ? placeName(place, locale) : group?.name}
             </h2>
             <p className="drawer-subtitle">
               {showingPlace && place
-                ? `${place.region} / ${place.countryIso3}`
+                ? regionLabel(place.region, locale)
                 : group
-                  ? `${group.institution} / ${group.city}, ${group.country}`
+                  ? [
+                      group.institution !== group.name ? group.institution : '',
+                      group.city,
+                      group.attribution === 'ROR'
+                        ? locale === 'es'
+                          ? 'institución verificada en ROR'
+                          : 'ROR-verified institution'
+                        : locale === 'es'
+                          ? 'atribuido por afiliación e investigadores principales'
+                          : 'attributed by affiliation and lead researchers'
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')
                   : ''}
             </p>
           </div>
@@ -236,8 +260,22 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
           {!showingPlace && group && (
             <>
               <p className="drawer-summary">
-                {locale === 'es' ? group.summaryEs : group.summaryEn}
+                {groupSynthesis(group, groupGeography(group.id, odFlows), placeMap, atlasMedianFwci, locale)}
               </p>
+              <dl className="audit-grid drawer-place-kpis">
+                <div className="audit-cell">
+                  <dt>{t.articles}</dt>
+                  <dd className="num">{fmtNum(group.articlesCount, locale)}</dd>
+                </div>
+                <div className="audit-cell">
+                  <dt>{t.preprints}</dt>
+                  <dd className="num">{fmtNum(group.preprintsCount, locale)}</dd>
+                </div>
+                <div className="audit-cell">
+                  <dt>{locale === 'es' ? 'Estudian su propio país' : 'Study their own country'}</dt>
+                  <dd className="num">{fmtPct(groupGeography(group.id, odFlows).domesticSharePct, locale)}</dd>
+                </div>
+              </dl>
 
               {group.yearly.length > 0 && (
                 <div className="drawer-section">
@@ -279,8 +317,8 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                           onClose();
                         }}
                       >
-                        <span className="flow-link-name">{locale === 'es' ? target.nameEs : target.name}</span>
-                        <span className="num flow-link-count">{flow.papers}</span>
+                        <span className="flow-link-name">{placeName(target, locale)}</span>
+                        <span className="num flow-link-count">{fmtNum(flow.papers, locale)}</span>
                       </button>
                     );
                   })}
@@ -311,7 +349,10 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                         key={partner.id}
                         type="button"
                         className="flow-link is-partner"
-                        onClick={() => onSelectGroup(partner.id)}
+                        onClick={() => {
+                          onSelectGroup(partner.id);
+                          onClose();
+                        }}
                       >
                         <span className="flow-link-name">{partner.shortName}</span>
                         <span className="num flow-link-count">{sharedPapers}</span>
@@ -340,12 +381,21 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                   <em className="drawer-h-aside">{PILLAR_LABELS[group.dominantPillar][locale]}</em>
                 </h3>
                 <table className="theme-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" />
+                      <td className="theme-col-head">{locale === 'es' ? 'de sus trabajos' : 'of its works'}</td>
+                      <td className="theme-col-head">{locale === 'es' ? 'frente a la media' : 'vs. atlas average'}</td>
+                    </tr>
+                  </thead>
                   <tbody>
                     {group.themes.map((th) => (
                       <tr key={th.id}>
                         <th scope="row">{locale === 'es' ? th.labelEs : th.labelEn}</th>
-                        <td className="num">{th.sharePct}%</td>
-                        <td className="num theme-rca">RCA {th.rca.toFixed(1)}</td>
+                        <td className="num">{fmtPct(th.sharePct, locale)}</td>
+                        <td className={`num theme-rca ${th.rca >= 1.5 ? 'is-specialty' : ''}`}>
+                          {fmtRatio(th.rca, locale)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -356,18 +406,19 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
 
           {showingPlace && place && (
             <>
+              <p className="drawer-summary">{placeSynthesis(place, denominator, locale)}</p>
               <dl className="audit-grid drawer-place-kpis">
                 <div className="audit-cell">
                   <dt>{t.attentionVsPop}</dt>
-                  <dd className="num">{place.attentionPerPop.toFixed(2)}×</dd>
+                  <dd className="num">{place.papersStudied > 0 ? fmtRatio(place.attentionPerPop, locale) : '—'}</dd>
                 </div>
                 <div className="audit-cell">
                   <dt>{t.attentionVsGdp}</dt>
-                  <dd className="num">{place.attentionPerGdp.toFixed(2)}×</dd>
+                  <dd className="num">{place.papersStudied > 0 ? fmtRatio(place.attentionPerGdp, locale) : '—'}</dd>
                 </div>
                 <div className="audit-cell">
                   <dt>{t.localAuthorship}</dt>
-                  <dd className="num">{place.localSharePct.toFixed(1)}%</dd>
+                  <dd className="num">{place.papersStudied > 0 ? fmtPct(place.localSharePct, locale) : '—'}</dd>
                 </div>
               </dl>
 
@@ -381,7 +432,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
               {place.topThemes.length > 0 && (
                 <div className="drawer-section">
                   <h3>{t.specializations}</h3>
-                  <p className="plain-list">{place.topThemes.join(', ')}</p>
+                  <p className="plain-list">{place.topThemes.map((th) => themeLabel(th, locale)).join(', ')}</p>
                 </div>
               )}
 
@@ -405,7 +456,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                         }}
                       >
                         <span className="flow-link-name">{lab.shortName}</span>
-                        <span className="num flow-link-count">{flow.papers}</span>
+                        <span className="num flow-link-count">{fmtNum(flow.papers, locale)}</span>
                       </button>
                     );
                   })}
@@ -435,34 +486,38 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
             {relevantPapers.length === 0 ? (
               <p className="drawer-muted">
                 {locale === 'es'
-                  ? 'Sin publicaciones recientes indexadas en la ventana actual.'
-                  : 'No recent papers indexed in the current monthly window.'}
+                  ? 'Ninguno de los trabajos seleccionados (los más recientes y más citados de cada grupo) trata este lugar.'
+                  : 'None of the selected works (each group’s most recent and most cited) covers this place.'}
               </p>
             ) : (
               <div className="drawer-papers-list">
                 {relevantPapers.map((paper) => (
                   <article key={paper.id} className="paper-row">
                     <div className="paper-row-top">
+                      <span className="paper-date num">{paper.date}</span>
                       <span className={`kind-badge is-${paper.kind}`}>
-                        {paper.kind === 'preprint'
-                          ? 'Preprint'
-                          : locale === 'es'
-                            ? 'Artículo'
-                            : 'Journal'}
+                        {paper.kind === 'preprint' ? 'Preprint' : locale === 'es' ? 'Artículo' : 'Article'}
                       </span>
                       <span className="paper-authors">{paper.authorsLabel}</span>
-                      <span className="paper-date num">{paper.date}</span>
                     </div>
                     <h4 className="paper-title">{paper.title}</h4>
                     <div className="paper-row-foot">
                       <span className="paper-venue">{paper.venue}</span>
                       <div className="paper-badges">
                         {paper.kind === 'article' && paper.fwci > 0 && (
-                          <span className="metric-chip num">
-                            FWCI {paper.fwci.toFixed(2)}
+                          <span
+                            className="metric-chip num"
+                            title={locale === 'es' ? 'Citas frente a la media mundial de su campo' : 'Citations versus the world average for its field'}
+                          >
+                            {locale === 'es' ? 'citas ' : 'cited '}
+                            {fmtRatio(paper.fwci, locale)}
                           </span>
                         )}
-                        {paper.isOpenAccess && <span className="metric-chip is-oa">OA</span>}
+                        {paper.isOpenAccess && (
+                          <span className="metric-chip is-oa" title={t.openAccess}>
+                            {locale === 'es' ? 'abierto' : 'open'}
+                          </span>
+                        )}
                         {paper.hasCode && (
                           <span className="metric-chip is-code">{t.openCode}</span>
                         )}
