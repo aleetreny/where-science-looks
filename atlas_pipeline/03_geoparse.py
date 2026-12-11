@@ -777,7 +777,7 @@ def run_geoparsing_pipeline(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Precision-first geoparsing of ScholarPulse corpus.")
+    ap = argparse.ArgumentParser(description="Precision-first geoparsing of the Where Science Looks corpus.")
     ap.add_argument("--input", type=Path, default=DATA_DIR / "works_raw.jsonl.gz")
     ap.add_argument("--output", type=Path, default=DATA_DIR / "works_geoparsed.jsonl.gz")
     ap.add_argument("--geo-ref", type=Path, default=GEO_REF_DIR)

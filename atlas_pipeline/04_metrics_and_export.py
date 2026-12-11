@@ -2050,7 +2050,7 @@ def _export_downloads_csvs(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Compute ScholarPulse Atlas metrics and export JSON/CSV.")
+    ap = argparse.ArgumentParser(description="Compute Where Science Looks metrics and export JSON/CSV.")
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     args = ap.parse_args()
     meta = run_metrics_and_export(args.data_dir)

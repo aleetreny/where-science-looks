@@ -1,78 +1,82 @@
-# Where Science Looks — Spatial Science, 2018–2026
+# Where Science Looks
 
-An interactive cartographic observatory of **Spatial Data Science, Urban Science, Demography, and Human Mobility** (`2018–2026`). Built around a tactile rotary wheel, an offline Natural Earth world map, multi-criteria research-group profiles, and an empirical atlas of **where science looks** versus where people live.
+**Dónde mira la ciencia** · Spatial science, 2018–2026
 
-**[Open the interactive atlas](https://aleetreny.github.io/Scholar-Pulse/)** · **[Empirical Scientific Audit](atlas_pipeline/EMPIRICAL_AUDIT.md)** · **[Corpus Download & Registry Report](atlas_pipeline/DOWNLOAD_REPORT.md)**
+An interactive atlas of who studies which places in spatial data science, urban science, demography and human mobility, and of the countries that research leaves out.
 
-> The previous arXiv paper-feed version of this repository (formerly ScholarPulse) is preserved untouched under the git tag [`legacy-2026-09`](../../tree/legacy-2026-09).
+**[Open the atlas →](https://aleetreny.github.io/where-science-looks/)**
 
----
+![The Places view: research attention per country compared with its population](docs/places.png)
 
-## What this atlas measures
+## What you can see
 
-Rather than producing an opaque composite university ranking or another generic paper feed, this atlas models the discipline as an auditable spatial graph:
+The atlas has three views, all driven by one rotary dial on the left.
 
-$$\text{Research Group } g \text{ (City } A\text{)} \;\xrightarrow{\text{paper } p \text{ in month } t}\; \text{Studied Place } B \text{ (Country / City)}$$
-
-1. **Groups Atlas (Rotary Wheel + Multi-Criteria Profiles):**
-   - **65 verified global research groups** across 6 world regions (`13` standalone institutes resolved via ROR/OpenAlex + `52` university-embedded labs such as UCL CASA, Oxford LCDS/OII, LSE, Liverpool GDSL, MIT Senseable, NYU CUSP, UChicago CSDS, CSH Vienna, MPIDR, ETH Zurich IVT, TU Delft, CED Barcelona, NUS, HKU, etc., attributed via strictly parent-institution-scoped affiliation patterns + `353` verified PIs).
-   - **7 orthogonal, field-standardized criteria** — intentionally **no single composite score**:
-     - Median Field-Weighted Citation Impact (`FWCI`, strictly matured `2018–2025` peer-reviewed articles),
-     - `PP(top 10%)` Leiden-style corpus share (with 95% Wilson CIs),
-     - 3-year Empirical Bayes–shrunk momentum (`2024–2026` vs. `2021–2023`),
-     - Open Access rate (`is_oa`) + explicit code/data indicator,
-     - Effective geographic breadth (Hill `q=1` distinct countries studied),
-     - Leiden-style fractional impact-weighted output per active core author,
-     - Inter-group collaboration centrality (`586` verified inter-group edges).
-   - **8 thematic specialization pillars** mapped from OpenAlex `primary_topic` (`99.9%` coverage) with Balassa Revealed Comparative Advantage (`RCA`).
-2. **Where Science Looks (Epistemic Deserts & OD Arcs):**
-   - Extracts empirical study locations strictly from `title + abstract` (never from author affiliations), masking `246` false-positive phrases (*Monte Carlo*, *Manhattan distance*, *Boston housing*, *Paris Agreement*, *Little India*, publisher imprints, and human-name collisions).
-   - **Precision upper bound: `96.5%`** on a deterministic `n = 100` stratified audit sample (`48.0%` of canonical works country-tagged across `189` studied countries and `333` cities).
-   - Normalizes spatial attention against World Bank **Population**, **GDP**, and **Land Area**, and decomposes every place into **Local Authorship vs. External / Parachute Share** with Origin → Destination arcs.
-   - **Empirical OD gravity diagnostic (`1,883` group→country pairs, `R² = 0.383`):** research attention decays with distance (`β_dist = -0.240, t = -11.68`) and exhibits an **`11.35×` domestic border premium** (`β_domestic = +2.430, t = +19.22`; `42.4%` domestic share).
-3. **Automated Monthly Pulse:**
-   - Separates peer-reviewed journal articles (`42,051`) from standalone preprints & repository deposits (`3,632`), deduplicating preprint→journal pairs (`67` pairs) with zero double-counting.
-   - Refreshed automatically on the 2nd of every month via [GitHub Actions](.github/workflows/deploy-pages.yml) using the repository's `OPENALEX_API_KEY` secret.
-
----
-
-## Repository structure
-
-| Path | Purpose |
+| View | Question it answers |
 |---|---|
-| `apps/atlas/` | Static Vite + React 19 + TypeScript cartographic web application (rotary SVG wheel, WebAudio detent synthesizer, Natural Earth 110m map, bilingual ES/EN, downloadable CSVs) |
-| `apps/atlas/public/data/` | Published `atlas-data.json` (`schema_version 2.1.0`) and 4 open CSV tables (`groups_profile.csv`, `places_attention.csv`, `od_flows.csv`, `monthly_pulse.csv`) |
-| `atlas_pipeline/` | Reproducible Python pipeline: `01_build_registry.py`, `02_download_corpus.py`, `geo_gazetteer.py`, `03_geoparse.py`, `04_metrics_and_export.py`, `05_audit_questions.py` |
-| `data/atlas/` | Versioned `registry_verified.json` and `geo_ref/` reference tables (raw corpora excluded from Git) |
-| `atlas_pipeline/EMPIRICAL_AUDIT.md` | Full empirical audit answering attribution, preprint deduplication, metric orthogonality, geoparsing precision, OD gravity, and OpenAlex taxonomy robustness |
+| **Groups** | Which countries does each of 65 research groups study, and who does it write with? |
+| **Places** | Which countries get more or less research attention than their population, economy or area would suggest, and is that research written from inside or from abroad? |
+| **Publications** | How much does each group, or the research on each country, publish month by month and year by year, and how has that changed? |
 
----
+Every figure comes from 45,683 works (42,051 peer-reviewed articles and 3,632 preprints) published from 2018 to 2026 and indexed in [OpenAlex](https://openalex.org/).
 
-## Local development & reproduction
+<p>
+  <img src="docs/groups.png" alt="The Groups view: countries a research group studies" width="49%">
+  <img src="docs/publications.png" alt="The Publications view: monthly and yearly output" width="49%">
+</p>
 
-### Web atlas
+## How it is built
+
+- **Groups.** 65 verified groups. 13 independent institutes are matched by their [ROR](https://ror.org/) identifier. 52 university labs are matched by affiliation patterns scoped to their parent university and by 353 verified principal investigators.
+- **Places.** Study locations are read from each paper's title and abstract, never from author affiliations. A manual audit of 100 papers puts precision at 96.5 %. Attention is compared with World Bank population, GDP and land area.
+- **Metrics.** Groups are compared on seven separate criteria, never one combined score: field-weighted citation impact, share in the most-cited 10 %, recent growth, open access, geographic spread, output per author and collaboration.
+- **Updates.** A [GitHub Actions workflow](.github/workflows/deploy-pages.yml) refreshes the data on the 2nd of every month and redeploys the site.
+
+The full method and its checks are in [EMPIRICAL_AUDIT.md](atlas_pipeline/EMPIRICAL_AUDIT.md) and [DOWNLOAD_REPORT.md](atlas_pipeline/DOWNLOAD_REPORT.md). The four derived tables can be downloaded as CSV from the site's *About* panel or from [`apps/atlas/public/data/downloads/`](apps/atlas/public/data/downloads/).
+
+## Repository
+
+| Path | Contents |
+|---|---|
+| [`apps/atlas/`](apps/atlas/) | The website: Vite, React and TypeScript, static, bilingual (ES/EN) |
+| [`atlas_pipeline/`](atlas_pipeline/) | The Python pipeline that downloads, geoparses and measures the corpus |
+| [`data/atlas/`](data/atlas/) | The verified group registry and geographic reference tables |
+
+### Run the site
 
 ```bash
 cd apps/atlas
 npm ci
-npm test
-npm run build
-npm run dev
+npm run dev      # local server
+npm test         # unit tests
+npm run build    # static build in apps/atlas/dist
 ```
 
-### Data pipeline (requires a free `OPENALEX_API_KEY` from [openalex.org/settings/api](https://openalex.org/settings/api))
+### Rebuild the data
+
+Requires Python 3.12 and a free [OpenAlex API key](https://openalex.org/settings/api).
 
 ```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e .
 export OPENALEX_API_KEY="your-key"
-PYTHONPATH=. python atlas_pipeline/02_download_corpus.py
-PYTHONPATH=. python atlas_pipeline/03_geoparse.py
-PYTHONPATH=. python atlas_pipeline/04_metrics_and_export.py
-PYTHONPATH=. python atlas_pipeline/05_audit_questions.py
+
+python atlas_pipeline/01_build_registry.py
+python atlas_pipeline/02_download_corpus.py
+python atlas_pipeline/geo_gazetteer.py
+python atlas_pipeline/03_geoparse.py
+python atlas_pipeline/04_metrics_and_export.py
+python atlas_pipeline/05_audit_questions.py
+cp data/atlas/atlas-data.json apps/atlas/public/data/
+cp data/atlas/downloads/*.csv apps/atlas/public/data/downloads/
 ```
 
----
+## History
 
-## Author & licence
+This repository started as *ScholarPulse*, an arXiv paper feed. That version is preserved under the tag [`legacy-2026-09`](https://github.com/aleetreny/where-science-looks/tree/legacy-2026-09).
 
-**Alejandro Treny Ortega** — University College London ([ORCID 0009-0006-5270-0481](https://orcid.org/0009-0006-5270-0481)).  
-Code under MIT; curated registry tables, audit documentation, and derived CSV outputs under CC BY 4.0. Bibliographic metadata from [OpenAlex](https://openalex.org/) (CC0), institutional identifiers from [ROR](https://ror.org/), demographic/economic denominators from the [World Bank](https://data.worldbank.org/), and base cartography from [Natural Earth](https://www.naturalearthdata.com/).
+## Citation and licence
+
+**Alejandro Treny Ortega**, University College London ([ORCID 0009-0006-5270-0481](https://orcid.org/0009-0006-5270-0481)). See [CITATION.cff](CITATION.cff).
+
+Code is under the [MIT licence](LICENSE). The registry, audit documents and derived tables are under CC BY 4.0. Sources: [OpenAlex](https://openalex.org/) (CC0), [ROR](https://ror.org/), the [World Bank](https://data.worldbank.org/) and [Natural Earth](https://www.naturalearthdata.com/).

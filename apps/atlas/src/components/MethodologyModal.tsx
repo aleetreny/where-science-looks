@@ -199,7 +199,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
         g.metrics.collabRatePct
       ])
     );
-    triggerCsvDownload('scholarpulse-groups.csv', csv);
+    triggerCsvDownload('where-science-looks-groups.csv', csv);
   };
 
   const downloadPlacesCsv = () => {
@@ -237,7 +237,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
         p.attentionPerArea
       ])
     );
-    triggerCsvDownload('scholarpulse-places.csv', csv);
+    triggerCsvDownload('where-science-looks-places.csv', csv);
   };
 
   const downloadFlowsCsv = () => {
@@ -245,7 +245,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
       ['id', 'group_id', 'place_id', 'place_iso3', 'papers', 'is_local'],
       data.odFlows.map((f) => [f.id, f.groupId, f.placeId, f.placeIso3, f.papers, f.isLocal])
     );
-    triggerCsvDownload('scholarpulse-od-flows.csv', csv);
+    triggerCsvDownload('where-science-looks-od-flows.csv', csv);
   };
 
   const downloadPapersCsv = () => {
@@ -264,7 +264,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
         p.doi
       ])
     );
-    triggerCsvDownload('scholarpulse-papers.csv', csv);
+    triggerCsvDownload('where-science-looks-papers.csv', csv);
   };
 
   return (

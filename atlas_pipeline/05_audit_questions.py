@@ -399,7 +399,7 @@ def generate_empirical_audit(data_dir: Path = DATA_DIR, out_path: Path = DEFAULT
 
     # --- Assemble Markdown Report ---
     lines: list[str] = [
-        "# ScholarPulse Atlas — Empirical Scientific Audit",
+        "# Where Science Looks — Empirical Scientific Audit",
         "",
         f"> **Generated:** `{datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}`  ",
         f"> **Domain:** {meta['domain']}  ",
@@ -646,7 +646,7 @@ def generate_empirical_audit(data_dir: Path = DATA_DIR, out_path: Path = DEFAULT
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Generate ScholarPulse EMPIRICAL_AUDIT.md report.")
+    ap = argparse.ArgumentParser(description="Generate the Where Science Looks EMPIRICAL_AUDIT.md report.")
     ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()

@@ -1,4 +1,4 @@
-# ScholarPulse Atlas — Empirical Scientific Audit
+# Where Science Looks — Empirical Scientific Audit
 
 > **Generated:** `2026-12-11 15:09 UTC`  
 > **Domain:** Spatial Data Science, Urban Science, Demography & Human Mobility  

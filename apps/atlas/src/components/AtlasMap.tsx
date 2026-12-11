@@ -11,7 +11,7 @@ import {
   NUMERIC_TO_ISO3
 } from '../data/countryIso';
 import { COPY, GROUP_CRITERIA_LABELS, PLACE_DENOMINATOR_LABELS } from '../i18n/translations';
-import { ATTENTION_SCALE, LOCAL_SHARE_SCALE, NO_DATA_FILL, pickStep } from '../styles/palette';
+import { ATTENTION_SCALE, GRAPHITE_RAMP, LOCAL_SHARE_SCALE, NO_DATA_FILL, pickStep } from '../styles/palette';
 import type {
   AtlasViewMode,
   CollabEdge,
@@ -66,10 +66,10 @@ export type GroupMapLayer = 'studies' | 'collab';
 
 /** Countries a group studies: four steps of graphite ink, relative to its most studied country. */
 const STUDY_STEPS = [
-  { min: 0.5, fill: '#5E605A' },
-  { min: 0.2, fill: '#8E8F88' },
-  { min: 0.06, fill: '#B3B3AB' },
-  { min: 0, fill: '#CDCDC5' }
+  { min: 0.5, fill: GRAPHITE_RAMP[3], labelEs: 'la mitad o más', labelEn: 'half or more' },
+  { min: 0.2, fill: GRAPHITE_RAMP[2], labelEs: '20–50 %', labelEn: '20–50%' },
+  { min: 0.06, fill: GRAPHITE_RAMP[1], labelEs: '6–20 %', labelEn: '6–20%' },
+  { min: 0, fill: GRAPHITE_RAMP[0], labelEs: 'menos', labelEn: 'less' }
 ];
 
 const VIEW_W = 1000;
@@ -497,15 +497,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
     return map;
   }, [mode, activeGroup, odFlows]);
 
-  // Active group's top outgoing flows (drawn as lines) & partner collaborations
-  const activeGroupFlows = useMemo(() => {
-    if (mode !== 'groups' || !activeGroup) return [];
-    return odFlows
-      .filter((f) => f.groupId === activeGroup.id)
-      .sort((a, b) => b.papers - a.papers)
-      .slice(0, 7);
-  }, [mode, activeGroup, odFlows]);
-
+  // The groups the active group writes with
   const activeGroupCollabs = useMemo(() => {
     if (mode !== 'groups' || !activeGroup) return [];
     return collabEdges
@@ -538,38 +530,22 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
     return (STUDY_STEPS.find((step) => share >= step.min) ?? STUDY_STEPS[STUDY_STEPS.length - 1]).fill;
   };
 
-  // Collision-avoided names on the map: top studied countries, or top co-author groups
+  // Country names come on hover; only the co-author groups are named on the plate
   const mapLabels = useMemo(() => {
-    if (mode !== 'groups' || !activeGroup) return [];
+    if (mode !== 'groups' || !activeGroup || groupLayer !== 'collab') return [];
     const origin = worldGeo.projection([activeGroup.lon, activeGroup.lat]);
     const placed: Array<{ id: string; x: number; y: number; text: string }> = [];
     const k = Math.max(camera.k, 1);
-    const minDist = (groupLayer === 'studies' ? 46 : 26) / k;
-    const candidates =
-      groupLayer === 'studies'
-        ? activeGroupFlows.slice(0, 6).map((flow) => {
-            const place = placeById.get(flow.placeId);
-            return place
-              ? { id: flow.placeId, lon: place.lon, lat: place.lat, text: placeName(place, locale) }
-              : null;
-          })
-        : activeGroupCollabs.map((c) => {
-            const partner = groupById.get(c.partnerId);
-            return partner
-              ? { id: partner.id, lon: partner.lon, lat: partner.lat, text: partner.shortName }
-              : null;
-          });
-    for (const c of candidates) {
-      if (!c) continue;
-      const pt = worldGeo.projection([c.lon, c.lat]);
-      if (!pt) continue;
+    for (const c of activeGroupCollabs) {
+      const partner = groupById.get(c.partnerId);
+      const pt = partner && worldGeo.projection([partner.lon, partner.lat]);
+      if (!partner || !pt) continue;
       if (origin && Math.hypot(origin[0] - pt[0], origin[1] - pt[1]) < 12 / k) continue;
-      if (placed.some((p) => Math.hypot(p.x - pt[0], p.y - pt[1]) < minDist)) continue;
-      placed.push({ id: c.id, x: pt[0], y: pt[1], text: c.text });
-      if (placed.length >= 7) break;
+      if (placed.some((p) => Math.hypot(p.x - pt[0], p.y - pt[1]) < 26 / k)) continue;
+      placed.push({ id: partner.id, x: pt[0], y: pt[1], text: partner.shortName });
     }
     return placed;
-  }, [mode, activeGroup, groupLayer, activeGroupFlows, activeGroupCollabs, placeById, groupById, worldGeo, locale, camera.k]);
+  }, [mode, activeGroup, groupLayer, activeGroupCollabs, groupById, worldGeo, camera.k]);
 
   const filteredGroupIds = useMemo(() => new Set(groups.map((g) => g.id)), [groups]);
   /* Marks keep the same size on screen at every zoom level */
@@ -981,9 +957,9 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                 return (
                   <text
                     key={`lbl-${lbl.id}`}
-                    x={lbl.x + (groupLayer === 'collab' ? 6 : 0) * invScale}
+                    x={lbl.x + 6 * invScale}
                     y={lbl.y + 3 * invScale}
-                    textAnchor={groupLayer === 'collab' ? 'start' : 'middle'}
+                    textAnchor="start"
                     fontSize={10 * invScale}
                     fontFamily="var(--font-sans)"
                     fill={isEmph ? 'var(--uguisu-deep)' : 'var(--graphite)'}
@@ -1195,15 +1171,24 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
               ))}
             </div>
             {groupLayer === 'studies' ? (
-              <div className="legend-study">
-                <span className="legend-study-strip" aria-hidden="true">
+              <div className="legend-scale">
+                <span className="legend-title">
+                  {es
+                    ? `Trabajos sobre cada país, frente a su país más estudiado`
+                    : `Works on each country, against its most studied one`}
+                </span>
+                <div className="legend-steps">
                   {[...STUDY_STEPS].reverse().map((step) => (
-                    <span key={step.fill} style={{ background: step.fill }} />
+                    <span key={step.fill} className="legend-step">
+                      <span className="legend-swatch" style={{ background: step.fill }} />
+                      <span className="legend-step-label num">{es ? step.labelEs : step.labelEn}</span>
+                    </span>
                   ))}
-                </span>
-                <span className="legend-study-text">
-                  {es ? 'Más oscuro, más trabajos sobre ese país' : 'Darker means more works on that country'}
-                </span>
+                </div>
+                <div className="legend-ends">
+                  <span>{es ? 'Pocos trabajos' : 'Few works'}</span>
+                  <span>{es ? 'Muchos trabajos' : 'Many works'}</span>
+                </div>
               </div>
             ) : (
               <p className="legend-study-text">

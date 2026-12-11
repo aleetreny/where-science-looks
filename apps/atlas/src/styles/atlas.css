@@ -1248,7 +1248,7 @@ ul {
 .pulse-overview-col {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 26px;
   padding: 28px var(--edge) 28px;
   border-right: 1px solid var(--rule-soft);
   min-height: 0;
@@ -2608,7 +2608,7 @@ ul {
   grid-template-columns: minmax(0, 1fr) 96px auto;
   align-items: center;
   gap: 14px;
-  padding: 10px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--rule-soft);
 }
 
@@ -2720,5 +2720,40 @@ ul {
   }
   .trend-spark {
     display: none;
+  }
+}
+
+/* Works per year: takes whatever height is left in the column */
+.pulse-yearly {
+  flex: 1 1 auto;
+  min-height: 170px;
+}
+
+.yearly-box {
+  flex: 1 1 auto;
+  min-height: 130px;
+  position: relative;
+}
+
+.yearly-box svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* Shorter screens: tighten the Publications column so it still fits */
+@media (min-width: 961px) and (max-height: 820px) {
+  .pulse-chart-svg {
+    height: 112px;
+  }
+  .pulse-chart-note,
+  .theme-shift:nth-child(n + 4) {
+    display: none;
+  }
+  .pulse-yearly {
+    min-height: 120px;
+  }
+  .yearly-box {
+    min-height: 90px;
   }
 }

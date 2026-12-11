@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { COPY, PILLAR_LABELS } from '../i18n/translations';
 import type {
   Locale,
@@ -69,6 +69,103 @@ function themeShifts(entry: PublicationHistoryEntry): ThemeShift[] | null {
     .sort((a, b) => Math.abs(b.after - b.before) - Math.abs(a.after - a.before));
 }
 
+/** Works per year, 2018 to today, drawn at the pixel size of its box so it can fill the column. */
+const YearlyBars: React.FC<{
+  entry: PublicationHistoryEntry;
+  locale: Locale;
+  selected: string | 'all';
+  onSelect: (period: string | 'all') => void;
+}> = ({ entry, locale, selected, onSelect }) => {
+  const es = locale === 'es';
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => {
+      setSize({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const years = entry.yearly;
+  const max = Math.max(1, ...years.map((y) => y.works));
+  const currentYear = years[years.length - 1]?.year;
+  const padL = 34;
+  const padT = 16;
+  const padB = 22;
+  const plotW = Math.max(0, size.w - padL);
+  const plotH = Math.max(0, size.h - padT - padB);
+  const colW = plotW / Math.max(1, years.length);
+  const barW = Math.min(34, colW * 0.5);
+
+  return (
+    <div ref={boxRef} className="yearly-box">
+      {size.w > 0 && size.h > 40 && (
+        <svg width={size.w} height={size.h} role="img" aria-label={es ? 'Trabajos por año' : 'Works per year'}>
+          {[0, 0.5, 1].map((f) => {
+            const y = padT + plotH * (1 - f);
+            return (
+              <g key={f}>
+                <line x1={padL} x2={size.w} y1={y} y2={y} stroke="var(--hairline)" strokeWidth="0.6" strokeOpacity={f === 0 ? 1 : 0.6} />
+                <text x={padL - 6} y={y + 3} textAnchor="end" fontSize="9.5" fill="var(--ash)" fontFamily="var(--font-mono)">
+                  {fmtNum(Math.round(max * f), locale)}
+                </text>
+              </g>
+            );
+          })}
+          {years.map((y, i) => {
+            const x = padL + i * colW + (colW - barW) / 2;
+            const articles = y.works - y.preprints;
+            const hA = (articles / max) * plotH;
+            const hP = (y.preprints / max) * plotH;
+            const key = String(y.year);
+            const isSel = selected === key;
+            const dim = selected !== 'all' && !isSel;
+            const inProgress = y.year === currentYear;
+            return (
+              <g
+                key={key}
+                className="pulse-bar-group"
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSel}
+                onClick={() => onSelect(isSel ? 'all' : key)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelect(isSel ? 'all' : key);
+                  }
+                }}
+              >
+                <title>
+                  {`${y.year}${inProgress ? (es ? ' (en curso)' : ' (in progress)') : ''}: ${fmtNum(articles, locale)} ${es ? 'artículos' : 'articles'} + ${fmtNum(y.preprints, locale)} preprints`}
+                </title>
+                <rect x={padL + i * colW} y={padT} width={colW} height={plotH + padB} fill="transparent" />
+                <rect x={x} y={padT + plotH - hA} width={barW} height={hA} fill="var(--graphite)" fillOpacity={dim ? 0.22 : 0.78} />
+                <rect x={x} y={padT + plotH - hA - hP} width={barW} height={hP} fill="var(--ash)" fillOpacity={dim ? 0.2 : 0.55} />
+                {isSel && <line x1={x} x2={x + barW} y1={padT + plotH + 3.5} y2={padT + plotH + 3.5} stroke="var(--uguisu)" />}
+                <text
+                  x={x + barW / 2}
+                  y={size.h - 5}
+                  textAnchor="middle"
+                  fontSize="9.5"
+                  fontFamily="var(--font-mono)"
+                  fill={isSel ? 'var(--graphite)' : 'var(--ash)'}
+                >
+                  {inProgress ? `${y.year}*` : y.year}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      )}
+    </div>
+  );
+};
+
 const Sparkline: React.FC<{ series: ShareSeries; label: string }> = ({ series, label }) => {
   const w = 120;
   const h = 26;
@@ -136,7 +233,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
 
   const filteredPapers = useMemo(() => {
     return papers.filter((p) => {
-      if (selectedMonth !== 'all' && p.month !== selectedMonth) return false;
+      if (selectedMonth !== 'all' && !p.date.startsWith(selectedMonth)) return false;
       if (paperTypeFilter !== 'all' && p.kind !== paperTypeFilter) return false;
       if (scope.kind === 'group' && p.groupId !== selectedGroupId) return false;
       if (scope.kind === 'place' && !p.studiedPlaceIds.includes(scope.placeId)) return false;
@@ -192,6 +289,8 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
   const shrinking = shifts?.filter((x) => x.after - x.before <= -1).slice(0, 2) ?? [];
 
   const selectedBucket = series.find((b) => b.month === selectedMonth);
+  const selectedLabel =
+    selectedMonth === 'all' ? '' : selectedBucket ? (es ? selectedBucket.labelEs : selectedBucket.labelEn) : selectedMonth;
 
   const chartW = 540;
   const chartH = 128;
@@ -259,6 +358,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
               const yArt = padT + plotH - artH;
               const yPre = yArt - preH;
               const isSelected = selectedMonth === bucket.month;
+              const isLit = selectedMonth === 'all' || bucket.month.startsWith(selectedMonth);
               const label = es ? bucket.labelEs : bucket.labelEn;
 
               return (
@@ -284,8 +384,8 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                   {isSelected && (
                     <line x1={x} x2={x + barW} y1={padT + plotH + 3.5} y2={padT + plotH + 3.5} stroke="var(--uguisu)" strokeWidth="1" />
                   )}
-                  <rect x={x} y={yArt} width={barW} height={artH} fill="var(--graphite)" fillOpacity={selectedMonth === 'all' || isSelected ? 0.78 : 0.22} />
-                  <rect x={x} y={yPre} width={barW} height={preH} fill="var(--ash)" fillOpacity={selectedMonth === 'all' || isSelected ? 0.55 : 0.2} />
+                  <rect x={x} y={yArt} width={barW} height={artH} fill="var(--graphite)" fillOpacity={isLit ? 0.78 : 0.22} />
+                  <rect x={x} y={yPre} width={barW} height={preH} fill="var(--ash)" fillOpacity={isLit ? 0.55 : 0.2} />
                   <text
                     x={x + barW * 0.5}
                     y={chartH - 6}
@@ -390,6 +490,24 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
             )}
           </div>
         )}
+
+        {scopeEntry && (
+          <div className="pulse-block pulse-yearly">
+            <div className="pulse-block-head">
+              <h3 className="pulse-heading">
+                {scope.kind === 'all'
+                  ? es
+                    ? 'Trabajos por año'
+                    : 'Works per year'
+                  : es
+                    ? `${scopeName}: trabajos por año`
+                    : `${scopeName}: works per year`}
+              </h3>
+              <span className="pulse-chart-note">{es ? '* año en curso' : '* year in progress'}</span>
+            </div>
+            <YearlyBars entry={scopeEntry} locale={locale} selected={selectedMonth} onSelect={onSelectMonth} />
+          </div>
+        )}
       </div>
 
       <div className="pulse-papers-col">
@@ -432,9 +550,9 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
               </button>
             )}
           </div>
-          {selectedBucket && (
+          {selectedLabel && (
             <button type="button" className="btn-link-subtle" onClick={() => onSelectMonth('all')}>
-              {es ? `${selectedBucket.labelEs} · ver todos los meses` : `${selectedBucket.labelEn} · show all months`}
+              {es ? `${selectedLabel} · ver todo` : `${selectedLabel} · show all`}
             </button>
           )}
         </div>
@@ -448,8 +566,8 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
           {filteredPapers.length === 0 && (
             <p className="drawer-muted">
               {es
-                ? `No hay trabajos en esta selección${scopedGroup ? ` de ${scopedGroup.shortName}` : ''}${selectedBucket ? ` en ${selectedBucket.labelEs}` : ''}.`
-                : `No works in this selection${scopedGroup ? ` from ${scopedGroup.shortName}` : ''}${selectedBucket ? ` in ${selectedBucket.labelEn}` : ''}.`}
+                ? `No hay trabajos en esta selección${scopedGroup ? ` de ${scopedGroup.shortName}` : ''}${selectedLabel ? ` en ${selectedLabel}` : ''}.`
+                : `No works in this selection${scopedGroup ? ` from ${scopedGroup.shortName}` : ''}${selectedLabel ? ` in ${selectedLabel}` : ''}.`}
             </p>
           )}
           {filteredPapers.map((paper) => (

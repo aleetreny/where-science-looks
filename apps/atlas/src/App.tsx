@@ -62,8 +62,8 @@ const GROUP_CRITERIA_ORDER: GroupCriterionKey[] = [
 ];
 
 const PLACE_SORT_ORDER: PlaceSortKey[] = [
-  'attentionGap',
   'papers',
+  'attentionGap',
   'externalShare',
   'localShare',
   'groupsCount',
@@ -90,7 +90,7 @@ export const App: React.FC = () => {
 
   // Wheel & filter state (group and place regions use different taxonomies, so each view keeps its own)
   const [criterion, setCriterion] = useState<GroupCriterionKey>('fwci');
-  const [placeSort, setPlaceSort] = useState<PlaceSortKey>('attentionGap');
+  const [placeSort, setPlaceSort] = useState<PlaceSortKey>('papers');
   const [denominator, setDenominator] = useState<PlaceDenominator>('population');
   const [themeFilter, setThemeFilter] = useState<ThematicPillarId | 'all'>('all');
   const [groupRegion, setGroupRegion] = useState<string>('all');
@@ -148,7 +148,7 @@ export const App: React.FC = () => {
         setSelectedGroupId(sortGroupsByCriterion(loaded.groups, 'fwci')[0].id);
       }
       if (loaded.places.length > 0) {
-        setSelectedPlaceId(sortPlacesByKey(loaded.places, 'attentionGap', 'population')[0].id);
+        setSelectedPlaceId(sortPlacesByKey(loaded.places, 'papers', 'population')[0].id);
       }
     });
     return () => {

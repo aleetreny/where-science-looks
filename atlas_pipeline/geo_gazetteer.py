@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build authoritative geographic gazetteer and socioeconomic denominators for ScholarPulse Atlas.
+"""Build authoritative geographic gazetteer and socioeconomic denominators for Where Science Looks.
 
 Outputs written to ``data/atlas/geo_ref/``:
   - ``countries.json``: ~200 countries/territories with ISO2/ISO3, centroids, region/subregion,
@@ -1147,7 +1147,7 @@ def _http_get(url: str, timeout: int = 45, retries: int = 3) -> requests.Respons
                 url,
                 timeout=timeout,
                 verify=certifi.where(),
-                headers={"User-Agent": "ScholarPulse-Atlas/1.0 (academic research pipeline)"},
+                headers={"User-Agent": "WhereScienceLooks/1.0 (academic research pipeline)"},
             )
             resp.raise_for_status()
             return resp
@@ -1710,7 +1710,7 @@ def build_gazetteer(force: bool = False) -> dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build ScholarPulse geographic gazetteer & denominators.")
+    parser = argparse.ArgumentParser(description="Build the Where Science Looks geographic gazetteer & denominators.")
     parser.add_argument("--force", action="store_true", help="Rebuild even if files exist.")
     args = parser.parse_args()
     meta = build_gazetteer(force=args.force)
