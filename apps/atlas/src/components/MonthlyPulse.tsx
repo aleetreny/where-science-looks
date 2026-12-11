@@ -138,7 +138,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                     strokeWidth="0.6"
                     strokeOpacity={frac === 0 ? 1 : 0.6}
                   />
-                  <text x={padL - 5} y={y + 3} textAnchor="end" fontSize="9.5" fill="var(--ash)" fontFamily="var(--font-sans)">
+                  <text x={padL - 5} y={y + 3} textAnchor="end" fontSize="9.5" fill="var(--ash)" fontFamily="var(--font-mono)">
                     {fmtNum(Math.round(maxBucketTotal * frac), locale)}
                   </text>
                 </g>
@@ -187,7 +187,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                     fontSize="9.5"
                     fill={isSelected ? 'var(--graphite)' : 'var(--ash)'}
                     fontWeight={isSelected ? 500 : 400}
-                    fontFamily="var(--font-sans)"
+                    fontFamily="var(--font-mono)"
                   >
                     {label}
                   </text>
@@ -197,8 +197,8 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
           </svg>
           <p className="pulse-chart-note">
             {es
-              ? 'Todo el corpus. El pico de enero incluye trabajos fechados solo con el año; el último mes aún está en curso.'
-              : 'Whole corpus. The January peak includes works dated by year only; the last month is still in progress.'}
+              ? 'Pulsa un mes para filtrar. Enero incluye trabajos fechados solo con el año; el último mes sigue en curso.'
+              : 'Click a month to filter. January includes works dated by year only; the last month is still in progress.'}
           </p>
         </div>
 
@@ -206,10 +206,10 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
           <div className="pulse-block">
             <h3 className="pulse-heading">{t.risingThisMonth}</h3>
             <p className="pulse-subheading">
-              {es ? 'Cambio anual de producción, 2024–26 frente a 2021–23' : 'Yearly change in output, 2024–26 vs. 2021–23'}
+              {es ? 'Cambio anual, 2024–26 frente a 2021–23' : 'Yearly change, 2024–26 vs. 2021–23'}
             </p>
             <ul className="pulse-compact-list">
-              {risingGroups.map((g) => (
+              {risingGroups.slice(0, 5).map((g) => (
                 <li key={g.id}>
                   <button
                     type="button"
@@ -230,10 +230,10 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
           <div className="pulse-block">
             <h3 className="pulse-heading">{t.newPlacesThisMonth}</h3>
             <p className="pulse-subheading">
-              {es ? 'Población ≥ 10 M; atención frente a la que les correspondería' : 'Population ≥ 10 M; attention vs. their fair share'}
+              {es ? 'Más de 10 M de habitantes; atención frente a lo esperado' : 'Over 10 M people; attention vs. expected'}
             </p>
             <ul className="pulse-compact-list">
-              {overlooked.map((place) => (
+              {overlooked.slice(0, 5).map((place) => (
                 <li key={place.id}>
                   <button
                     type="button"
@@ -302,8 +302,8 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
         </div>
         <p className="pulse-subheading pulse-list-note">
           {es
-            ? 'Selección: los trabajos más recientes y los más citados de cada grupo, no todo lo publicado.'
-            : 'A selection: each group’s most recent and most-cited works, not everything published.'}
+            ? 'Una selección: lo más reciente y lo más citado de cada grupo.'
+            : 'A selection: each group’s most recent and most-cited works.'}
         </p>
 
         <div className="pulse-papers-scroll">

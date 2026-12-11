@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AtlasMap } from './components/AtlasMap';
-import { DossierPanel } from './components/DossierPanel';
+import { FocalPlate } from './components/FocalPlate';
 import { FullDossierDrawer } from './components/FullDossierDrawer';
 import { MethodologyModal } from './components/MethodologyModal';
 import { MonthlyPulse, type PulseScope } from './components/MonthlyPulse';
@@ -40,6 +40,9 @@ import {
   recentSinceLabel,
   regionLabel
 } from './utils/narrative';
+
+const isDesktop = () =>
+  typeof window !== 'undefined' && window.matchMedia('(min-width: 960px)').matches;
 import {
   findTypeaheadMatch,
   getPlaceDenominatorMetric,
@@ -124,8 +127,11 @@ export const App: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [methodOpen, setMethodOpen] = useState<boolean>(false);
   const [methodSection, setMethodSection] = useState<'top' | 'glossary'>('top');
-  const [typeahead, setTypeahead] = useState<string>('');
-  const typeaheadTimerRef = useRef<number | null>(null);
+  const [filterOpen, setFilterOpen] = useState<boolean>(false);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const focusSearchOnOpenRef = useRef<boolean>(false);
+  const searchQueryRef = useRef<string>('');
+  const lastTypedAtRef = useRef<number>(0);
 
   const [reducedMotion, setReducedMotion] = useState<boolean>(() =>
     typeof window !== 'undefined'
@@ -490,7 +496,40 @@ export const App: React.FC = () => {
     setMethodOpen(true);
   }, []);
 
-  // Global keyboard shortcuts (arrows, Space spin, 1/2/3 views, Z zoom, M mute, Esc, type-to-jump)
+  /* ---------- Filter panel: closed by default, unfolds on demand ---------- */
+
+  useEffect(() => {
+    searchQueryRef.current = searchQuery;
+  }, [searchQuery]);
+
+  useEffect(() => {
+    if (filterOpen && focusSearchOnOpenRef.current) {
+      focusSearchOnOpenRef.current = false;
+      const el = searchInputRef.current;
+      if (el) {
+        el.focus();
+        el.setSelectionRange(el.value.length, el.value.length);
+      }
+    }
+  }, [filterOpen]);
+
+  const openFilters = useCallback((focusSearch: boolean) => {
+    focusSearchOnOpenRef.current = focusSearch;
+    setFilterOpen(true);
+  }, []);
+
+  const closeFilters = useCallback(() => {
+    setFilterOpen(false);
+    setSearchQuery('');
+  }, []);
+
+  const toggleFilters = useCallback(() => {
+    if (filterOpen) closeFilters();
+    else openFilters(isDesktop());
+  }, [filterOpen, closeFilters, openFilters]);
+
+  // Global keyboard: arrows step the dial, Space spins, 1/2/3 switch views,
+  // any letter opens the search with that letter, Esc closes the top layer.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -504,7 +543,10 @@ export const App: React.FC = () => {
       if (event.key === 'Escape') {
         if (methodOpen) setMethodOpen(false);
         else if (drawerOpen) setDrawerOpen(false);
-        else if (typeahead) setTypeahead('');
+        else if (filterOpen) {
+          closeFilters();
+          (document.activeElement as HTMLElement | null)?.blur?.();
+        }
         return;
       }
 
@@ -521,55 +563,34 @@ export const App: React.FC = () => {
         return;
       }
 
-      if (event.key === 'Backspace' && typeahead.length > 0) {
-        event.preventDefault();
-        setTypeahead((q) => q.slice(0, -1));
-        return;
-      }
-
       if (event.key === ' ') {
         if (target && target.tagName === 'BUTTON') return;
         event.preventDefault();
-        if (typeahead.length > 0) {
-          const nextQuery = (typeahead + ' ').slice(0, 18);
-          setTypeahead(nextQuery);
-          if (typeaheadTimerRef.current) window.clearTimeout(typeaheadTimerRef.current);
-          typeaheadTimerRef.current = window.setTimeout(() => setTypeahead(''), 1600);
-          return;
-        }
         triggerSpin();
         return;
       }
 
-      if (typeahead.length === 0) {
-        if (event.key === '1') return switchView('groups');
-        if (event.key === '2') return switchView('places');
-        if (event.key === '3') return switchView('pulse');
-        if (event.key === 'z' || event.key === 'Z') {
-          if (viewMode !== 'pulse') setZoomed((z) => !z);
-          return;
-        }
-        if (event.key === 'm' || event.key === 'M') {
-          toggleSound();
-          return;
-        }
-      }
+      if (event.key === '1') return switchView('groups');
+      if (event.key === '2') return switchView('places');
+      if (event.key === '3') return switchView('pulse');
 
-      // Type-to-jump across wheel items
-      if (event.key.length === 1 && /[a-zA-Z0-9áéíóúñüÁÉÍÓÚÑÜ]/.test(event.key)) {
-        const nextQuery = (typeahead + event.key).slice(0, 18);
-        setTypeahead(nextQuery);
-        if (typeaheadTimerRef.current) window.clearTimeout(typeaheadTimerRef.current);
-        typeaheadTimerRef.current = window.setTimeout(() => setTypeahead(''), 1400);
-
-        const matchIdx = findTypeaheadMatch(
-          wheelItems.map((i) => `${i.label} ${i.sublabel}`),
-          nextQuery,
-          activeWheelIndex
-        );
-        if (matchIdx >= 0 && wheelItems[matchIdx]) {
-          detentAudio.unlock();
-          handleWheelSelect(wheelItems[matchIdx].id);
+      // Type to search: the first letter unfolds the search with that letter in it
+      if (event.key.length === 1 && /[a-zA-ZáéíóúñüÁÉÍÓÚÑÜ]/.test(event.key)) {
+        event.preventDefault();
+        const now = performance.now();
+        const base = now - lastTypedAtRef.current < 600 ? searchQueryRef.current : '';
+        lastTypedAtRef.current = now;
+        const next = (base + event.key).slice(0, 40);
+        searchQueryRef.current = next;
+        handleSearchChange(next);
+        if (filterOpen) {
+          const el = searchInputRef.current;
+          if (el) {
+            el.focus();
+            window.requestAnimationFrame(() => el.setSelectionRange(next.length, next.length));
+          }
+        } else {
+          openFilters(true);
         }
       }
     };
@@ -580,47 +601,52 @@ export const App: React.FC = () => {
     wheelItems,
     activeWheelIndex,
     handleWheelSelect,
+    handleSearchChange,
     triggerSpin,
-    toggleSound,
     switchView,
-    viewMode,
     drawerOpen,
     methodOpen,
-    typeahead
+    filterOpen,
+    closeFilters,
+    openFilters
   ]);
 
-  /* ---------- Orientation line per view ---------- */
+  /* ---------- Quiet captions ---------- */
 
-  const totalWorks = data.audit.corpusArticles + data.audit.corpusPreprints;
-  const studiedCountries = data.places.filter((p) => p.papersStudied > 0).length;
-  const contextText =
-    viewMode === 'groups'
-      ? es
-        ? `¿Quién lidera la ciencia urbana y espacial? ${data.groups.length} grupos, ${fmtNum(totalWorks, locale)} trabajos (2018–26). Las líneas llevan a los países que estudia el grupo elegido: pulsa un país, una línea o un punto.`
-        : `Who leads urban & spatial science? ${data.groups.length} groups, ${fmtNum(totalWorks, locale)} works (2018–26). Lines lead to the countries the chosen group studies: click a country, a line or a dot.`
-      : viewMode === 'places'
-        ? es
-          ? `¿Qué partes del mundo se estudian y cuáles se ignoran? ${studiedCountries} países aparecen en los trabajos; oliva = menos atención de la que le correspondería. Pulsa cualquier país.`
-          : `Which parts of the world are studied, and which ignored? ${studiedCountries} countries appear in the works; olive = less attention than its fair share. Click any country.`
+  const counterNoun =
+    viewMode === 'places' ? (es ? 'países' : 'countries') : es ? 'grupos' : 'groups';
+  const totalOfView = viewMode === 'places' ? data.places.length : data.groups.length;
+
+  const activeFilterCount =
+    viewMode === 'places'
+      ? placeRegion !== 'all'
+        ? 1
+        : 0
+      : (themeFilter !== 'all' ? 1 : 0) + (groupRegion !== 'all' ? 1 : 0);
+
+  const sortCaption =
+    viewMode === 'places'
+      ? PLACE_SORT_LABELS[placeSort][locale]
+      : viewMode === 'groups'
+        ? GROUP_CRITERIA_LABELS[criterion][locale]
         : es
-          ? `¿Qué se publica ahora? Trabajos al mes de los ${data.groups.length} grupos y 25 revistas núcleo; pulsa un mes para filtrar la lista.`
-          : `What is being published now? Monthly works from the ${data.groups.length} groups and 25 core journals; click a month to filter the list.`;
+          ? `Trabajos ${recentSinceLabel(locale)}`
+          : `Works ${recentSinceLabel(locale)}`;
 
   const searchPlaceholder =
     viewMode === 'places'
       ? es
-        ? 'Buscar país (España, Yemen, Japón…)'
-        : 'Find a country (Spain, Yemen, Japan…)'
+        ? 'Busca un país'
+        : 'Find a country'
       : es
-        ? 'Buscar grupo o ciudad (UCL, Madrid, MIT…)'
-        : 'Find a group or city (UCL, Madrid, MIT…)';
+        ? 'Busca un grupo o una ciudad'
+        : 'Find a group or a city';
 
-  const counterNoun =
-    viewMode === 'places' ? (es ? 'países' : 'countries') : es ? 'grupos' : 'groups';
+  const filterButtonLabel = es ? 'Filtrar' : 'Filter';
 
   return (
-    <div className="atlas-shell">
-      {/* LEFT COLUMN: THE DIAL */}
+    <div className={`atlas-shell view-${viewMode}`}>
+      {/* LEFT: THE DIAL */}
       <aside className="left-column" aria-label={t.brandTitle}>
         <header className="left-header">
           <div className="brand-lockup">
@@ -640,126 +666,200 @@ export const App: React.FC = () => {
             </button>
             <button
               type="button"
+              className={`btn-filter ${filterOpen ? 'is-open' : ''} ${activeFilterCount > 0 ? 'has-active' : ''}`}
+              onClick={toggleFilters}
+              aria-expanded={filterOpen}
+              aria-controls="filter-panel"
+              title={es ? 'Buscar, ordenar y filtrar (o empieza a escribir)' : 'Search, sort and filter (or just start typing)'}
+            >
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <circle cx="6" cy="6" r="4.2" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M9.2 9.2L12.6 12.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+              </svg>
+              <span className="btn-filter-label">{filterButtonLabel}</span>
+              {activeFilterCount > 0 && <span className="filter-dot" aria-label={es ? 'filtro activo' : 'filter on'} />}
+            </button>
+            <button
+              type="button"
               className={`btn-icon-plate ${soundEnabled ? 'is-on' : 'is-muted'}`}
               onClick={toggleSound}
               aria-pressed={soundEnabled}
               aria-label={soundEnabled ? t.soundOn : t.soundOff}
-              title={`${soundEnabled ? t.soundOn : t.soundOff} (M)`}
+              title={soundEnabled ? t.soundOn : t.soundOff}
             >
               {soundEnabled ? (
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M2.5 6H5.2L8.5 3.2V12.8L5.2 10H2.5V6Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" />
-                  <path d="M11 5.4C12 6.2 12.5 7 12.5 8C12.5 9 12 9.8 11 10.6" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-                  <path d="M12.8 3.6C14.2 4.8 14.9 6.3 14.9 8C14.9 9.7 14.2 11.2 12.8 12.4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                  <path d="M2.5 6H5.2L8.5 3.2V12.8L5.2 10H2.5V6Z" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
+                  <path d="M11 5.4C12 6.2 12.5 7 12.5 8C12.5 9 12 9.8 11 10.6" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
                 </svg>
               ) : (
                 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M2.5 6H5.2L8.5 3.2V12.8L5.2 10H2.5V6Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" />
-                  <path d="M11 6L14.5 10M14.5 6L11 10" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+                  <path d="M2.5 6H5.2L8.5 3.2V12.8L5.2 10H2.5V6Z" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
+                  <path d="M11 6L14.5 10M14.5 6L11 10" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
                 </svg>
               )}
             </button>
           </div>
         </header>
 
-        {/* Sort & filters */}
-        <div className="wheel-controls-bar">
-          {viewMode === 'places' ? (
-            <label className="control-select-wrap">
-              <span className="control-label">{t.sortBy}</span>
-              <select
-                className="plate-select"
-                value={placeSort}
-                onChange={(e) => setPlaceSort(e.target.value as PlaceSortKey)}
-              >
-                {PLACE_SORT_ORDER.map((k) => (
-                  <option key={k} value={k}>
-                    {PLACE_SORT_LABELS[k][locale]}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : viewMode === 'groups' ? (
-            <label className="control-select-wrap" title={GROUP_CRITERIA_LABELS[criterion][es ? 'hintEs' : 'hintEn']}>
-              <span className="control-label">{t.sortBy}</span>
-              <select
-                className="plate-select"
-                value={criterion}
-                onChange={(e) => setCriterion(e.target.value as GroupCriterionKey)}
-              >
-                {GROUP_CRITERIA_ORDER.map((k) => (
-                  <option key={k} value={k}>
-                    {GROUP_CRITERIA_LABELS[k][locale]}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : (
-            <div className="pulse-wheel-tag" title={es ? `Trabajos publicados ${recentSinceLabel(locale)}` : `Works published ${recentSinceLabel(locale)}`}>
-              <span>{es ? 'Ordenado por trabajos' : 'Sorted by works'}</span>
-              <span>{es ? 'desde 1 sep. 2026' : 'since 1 Sep 2026'}</span>
+        {filterOpen && (
+          <div className="filter-panel" id="filter-panel" role="region" aria-label={filterButtonLabel}>
+            <div className="wheel-search-bar">
+              <svg className="wheel-search-icon" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <circle cx="6" cy="6" r="4.2" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M9.2 9.2L12.6 12.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+              </svg>
+              <input
+                ref={searchInputRef}
+                type="search"
+                className="wheel-search-input"
+                value={searchQuery}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') e.currentTarget.blur();
+                }}
+                placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
+                autoComplete="off"
+                spellCheck={false}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="wheel-search-clear"
+                  onClick={() => {
+                    setSearchQuery('');
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label={t.close}
+                >
+                  ×
+                </button>
+              )}
             </div>
-          )}
 
-          {viewMode !== 'places' && (
-            <label className="control-select-wrap">
-              <span className="control-label">{t.filterTheme}</span>
-              <select
-                className="plate-select"
-                value={themeFilter}
-                onChange={(e) => setThemeFilter(e.target.value as ThematicPillarId | 'all')}
-              >
-                <option value="all">{t.allThemes}</option>
-                {PILLAR_KEYS.map((p) => (
-                  <option key={p} value={p}>
-                    {PILLAR_LABELS[p][locale]}
-                  </option>
+            <div className="wheel-controls-bar">
+              {viewMode === 'places' && (
+                <label className="control-select-wrap">
+                  <span className="control-label">{t.sortBy}</span>
+                  <select className="plate-select" value={placeSort} onChange={(e) => setPlaceSort(e.target.value as PlaceSortKey)}>
+                    {PLACE_SORT_ORDER.map((k) => (
+                      <option key={k} value={k}>
+                        {PLACE_SORT_LABELS[k][locale]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {viewMode === 'groups' && (
+                <label className="control-select-wrap" title={GROUP_CRITERIA_LABELS[criterion][es ? 'hintEs' : 'hintEn']}>
+                  <span className="control-label">{t.sortBy}</span>
+                  <select className="plate-select" value={criterion} onChange={(e) => setCriterion(e.target.value as GroupCriterionKey)}>
+                    {GROUP_CRITERIA_ORDER.map((k) => (
+                      <option key={k} value={k}>
+                        {GROUP_CRITERIA_LABELS[k][locale]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              {viewMode !== 'places' && (
+                <label className="control-select-wrap">
+                  <span className="control-label">{t.filterTheme}</span>
+                  <select
+                    className="plate-select"
+                    value={themeFilter}
+                    onChange={(e) => setThemeFilter(e.target.value as ThematicPillarId | 'all')}
+                  >
+                    <option value="all">{t.allThemes}</option>
+                    {PILLAR_KEYS.map((p) => (
+                      <option key={p} value={p}>
+                        {PILLAR_LABELS[p][locale]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              <label className="control-select-wrap">
+                <span className="control-label">{t.filterRegion}</span>
+                <select
+                  className="plate-select"
+                  value={viewMode === 'places' ? placeRegion : groupRegion}
+                  onChange={(e) => (viewMode === 'places' ? setPlaceRegion(e.target.value) : setGroupRegion(e.target.value))}
+                >
+                  <option value="all">{t.allRegions}</option>
+                  {(viewMode === 'places' ? placeRegions : groupRegions).map((r) => (
+                    <option key={r} value={r}>
+                      {regionLabel(r, locale)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            {highlights.length > 0 && (
+              <p className="stage-highlights">
+                <span className="stage-highlights-label">{es ? 'Prueba con' : 'Try'}</span>
+                {highlights.map((h) => (
+                  <button
+                    key={h.id}
+                    type="button"
+                    className="highlight-link"
+                    onClick={() => (viewMode === 'places' ? focusPlace(h.id) : focusGroup(h.id))}
+                    title={h.note}
+                  >
+                    <span className="highlight-name">{h.label}</span>
+                    <span className="highlight-note">{h.note}</span>
+                  </button>
                 ))}
-              </select>
-            </label>
-          )}
+              </p>
+            )}
 
-          <label className="control-select-wrap">
-            <span className="control-label">{t.filterRegion}</span>
-            <select
-              className="plate-select"
-              value={viewMode === 'places' ? placeRegion : groupRegion}
-              onChange={(e) =>
-                viewMode === 'places' ? setPlaceRegion(e.target.value) : setGroupRegion(e.target.value)
-              }
-            >
-              <option value="all">{t.allRegions}</option>
-              {(viewMode === 'places' ? placeRegions : groupRegions).map((r) => (
-                <option key={r} value={r}>
-                  {regionLabel(r, locale)}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="wheel-search-bar">
-          <input
-            type="search"
-            className="wheel-search-input"
-            value={searchQuery}
-            onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder={searchPlaceholder}
-            aria-label={searchPlaceholder}
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              className="wheel-search-clear"
-              onClick={() => setSearchQuery('')}
-              aria-label={t.close}
-            >
-              ×
-            </button>
-          )}
-        </div>
+            <div className="filter-panel-foot">
+              {activeFilterCount > 0 ? (
+                <button type="button" className="btn-link-subtle" onClick={handleResetFilters}>
+                  {t.resetFilters}
+                </button>
+              ) : (
+                <span />
+              )}
+              <button type="button" className="btn-link-subtle" onClick={closeFilters}>
+                {es ? 'Cerrar' : 'Close'}
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="wheel-stage-wrap">
+          <button
+            type="button"
+            className="wheel-caption"
+            onClick={() => (filterOpen ? closeFilters() : openFilters(false))}
+            title={es ? 'Cambiar orden o filtros' : 'Change order or filters'}
+          >
+            <span>
+              <span className="num">{fmtNum(wheelItems.length, locale)}</span>
+              {activeFilterCount > 0 && (
+                <>
+                  {es ? ' de ' : ' of '}
+                  <span className="num">{fmtNum(totalOfView, locale)}</span>
+                </>
+              )}{' '}
+              {counterNoun}
+            </span>
+            <span className="wheel-caption-sep" aria-hidden="true">·</span>
+            <span>{sortCaption}</span>
+            <svg className="wheel-caption-chevron" width="8" height="5" viewBox="0 0 8 5" aria-hidden="true">
+              <path
+                d={filterOpen ? 'M.5 4.5 4 1 7.5 4.5' : 'M.5.5 4 4 7.5.5'}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
+            </svg>
+          </button>
           <RotaryWheel
             items={wheelItems}
             selectedId={activeWheelId}
@@ -771,23 +871,18 @@ export const App: React.FC = () => {
             resetLabel={t.resetFilters}
             onResetFilters={handleResetFilters}
           />
-          {typeahead && (
-            <div className="typeahead-pill num" aria-live="polite">
-              {typeahead}
-            </div>
-          )}
         </div>
 
         <footer className="left-footer">
-          <span className="num footer-counter">
+          <span className="num footer-counter" aria-live="polite">
             {wheelItems.length > 0
-              ? `${fmtNum(activeWheelIndex + 1, locale)} ${es ? 'de' : 'of'} ${fmtNum(wheelItems.length, locale)} ${counterNoun}`
-              : `0 ${counterNoun}`}
+              ? `${fmtNum(activeWheelIndex + 1, locale)} / ${fmtNum(wheelItems.length, locale)}`
+              : `0 / 0`}
           </span>
 
           <div className="left-footer-right">
             <button type="button" className="btn-link-subtle btn-methodology" onClick={() => openMethod('top')}>
-              {t.methodology}
+              {es ? 'Acerca de' : 'About'}
             </button>
 
             <div className="lang-toggle" role="group" aria-label={es ? 'Idioma' : 'Language'}>
@@ -812,114 +907,79 @@ export const App: React.FC = () => {
         </footer>
       </aside>
 
-      {/* RIGHT COLUMN: PLATE + DOSSIER */}
-      <main className="right-column">
-        <section className="stage-panel" aria-label={VIEW_LABELS[viewMode][locale]}>
-          <header className="stage-header">
-            <nav className="mode-segmented" aria-label={es ? 'Vistas del atlas' : 'Atlas views'}>
-              {(['groups', 'places', 'pulse'] as AtlasViewMode[]).map((m, idx) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`mode-tab ${viewMode === m ? 'is-active' : ''}`}
-                  onClick={() => switchView(m)}
-                  aria-pressed={viewMode === m}
-                  title={`${VIEW_LABELS[m][locale]} (${idx + 1})`}
-                >
-                  <span>{VIEW_LABELS[m][locale]}</span>
-                  <span className="mode-question">
-                    {es ? VIEW_LABELS[m].questionEs : VIEW_LABELS[m].questionEn}
-                  </span>
-                </button>
-              ))}
-            </nav>
+      {/* RIGHT: THE MAP, FULL HEIGHT */}
+      <main className="stage" aria-label={VIEW_LABELS[viewMode][locale]}>
+        <header className="stage-header">
+          <nav className="mode-segmented" aria-label={es ? 'Vistas' : 'Views'}>
+            {(['groups', 'places', 'pulse'] as AtlasViewMode[]).map((m, idx) => (
+              <button
+                key={m}
+                type="button"
+                className={`mode-tab ${viewMode === m ? 'is-active' : ''}`}
+                onClick={() => switchView(m)}
+                aria-pressed={viewMode === m}
+                title={`${es ? VIEW_LABELS[m].questionEs : VIEW_LABELS[m].questionEn} (${idx + 1})`}
+              >
+                {VIEW_LABELS[m][locale]}
+              </button>
+            ))}
+          </nav>
 
-            <div className="stage-controls">
-              {viewMode === 'places' && (
-                <div className="denom-segmented" role="group" aria-label={es ? 'Comparar atención' : 'Compare attention'}>
-                  <span className="denom-label">{es ? 'Comparar' : 'Compare'}</span>
-                  {DENOMINATOR_ORDER.map((d) => (
-                    <button
-                      key={d}
-                      type="button"
-                      className={`denom-btn ${denominator === d ? 'is-active' : ''}`}
-                      onClick={() => setDenominator(d)}
-                      aria-pressed={denominator === d}
-                    >
-                      {PLACE_DENOMINATOR_LABELS[d][locale]}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {viewMode !== 'pulse' && (
-                <button
-                  type="button"
-                  className={`stage-zoom-btn ${zoomed ? 'is-on' : ''}`}
-                  onClick={() => setZoomed((z) => !z)}
-                  aria-pressed={zoomed}
-                  title="Z"
-                >
-                  {zoomed ? t.zoomGlobal : t.zoomIn}
-                </button>
-              )}
-
-              {viewMode === 'pulse' && (
-                <div className="denom-segmented" role="group" aria-label={es ? 'Tipo de trabajo' : 'Work type'}>
-                  {(['all', 'article', 'preprint'] as const).map((kind) => (
-                    <button
-                      key={kind}
-                      type="button"
-                      className={`denom-btn ${paperTypeFilter === kind ? 'is-active' : ''}`}
-                      onClick={() => setPaperTypeFilter(kind)}
-                      aria-pressed={paperTypeFilter === kind}
-                    >
-                      {kind === 'all' ? t.allTypes : kind === 'article' ? t.articlesOnly : t.preprintsOnly}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </header>
-
-          <div className="stage-context-bar">
-            <p className="stage-context-text">{contextText}</p>
-            {highlights.length > 0 && (
-              <p className="stage-highlights">
-                <span className="stage-highlights-label">{es ? 'Empieza por' : 'Start with'}</span>
-                {highlights.map((h) => (
+          <div className="stage-controls">
+            {viewMode === 'places' && (
+              <div className="denom-segmented" role="group" aria-label={es ? 'Comparar la atención' : 'Compare attention'}>
+                <span className="denom-label">{es ? 'Comparar' : 'Compare'}</span>
+                {DENOMINATOR_ORDER.map((d) => (
                   <button
-                    key={h.id}
+                    key={d}
                     type="button"
-                    className="highlight-link"
-                    onClick={() => (viewMode === 'places' ? focusPlace(h.id) : focusGroup(h.id))}
+                    className={`denom-btn ${denominator === d ? 'is-active' : ''}`}
+                    onClick={() => setDenominator(d)}
+                    aria-pressed={denominator === d}
                   >
-                    <span className="highlight-name">{h.label}</span>
-                    <span className="highlight-note">{h.note}</span>
+                    {PLACE_DENOMINATOR_LABELS[d][locale].replace(/^(Por|By) /, '')}
                   </button>
                 ))}
-              </p>
+              </div>
+            )}
+
+            {viewMode === 'pulse' && (
+              <div className="denom-segmented" role="group" aria-label={es ? 'Tipo de trabajo' : 'Work type'}>
+                {(['all', 'article', 'preprint'] as const).map((kind) => (
+                  <button
+                    key={kind}
+                    type="button"
+                    className={`denom-btn ${paperTypeFilter === kind ? 'is-active' : ''}`}
+                    onClick={() => setPaperTypeFilter(kind)}
+                    aria-pressed={paperTypeFilter === kind}
+                  >
+                    {kind === 'all' ? t.allTypes : kind === 'article' ? t.articlesOnly : t.preprintsOnly}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
+        </header>
 
-          <div className="stage-body">
-            {viewMode === 'pulse' ? (
-              <MonthlyPulse
-                locale={locale}
-                pulse={data.pulse}
-                groups={data.groups}
-                places={data.places}
-                papers={data.papers}
-                selectedMonth={selectedMonth}
-                paperTypeFilter={paperTypeFilter}
-                selectedGroupId={activeGroup?.id ?? ''}
-                scope={pulseScope}
-                onScopeChange={setPulseScope}
-                onSelectMonth={setSelectedMonth}
-                onSelectGroup={focusGroup}
-                onInspectPlace={openPlace}
-              />
-            ) : (
+        <div className="stage-body">
+          {viewMode === 'pulse' ? (
+            <MonthlyPulse
+              locale={locale}
+              pulse={data.pulse}
+              groups={data.groups}
+              places={data.places}
+              papers={data.papers}
+              selectedMonth={selectedMonth}
+              paperTypeFilter={paperTypeFilter}
+              selectedGroupId={activeGroup?.id ?? ''}
+              scope={pulseScope}
+              onScopeChange={setPulseScope}
+              onSelectMonth={setSelectedMonth}
+              onSelectGroup={focusGroup}
+              onInspectPlace={openPlace}
+            />
+          ) : (
+            <>
               <AtlasMap
                 mode={viewMode}
                 locale={locale}
@@ -947,31 +1007,24 @@ export const App: React.FC = () => {
                 onToggleCollab={() => setShowCollab((v) => !v)}
                 onZoomStateChange={setZoomed}
               />
-            )}
-          </div>
-        </section>
-
-        <DossierPanel
-          mode={viewMode}
-          locale={locale}
-          group={activeGroup}
-          place={activePlace}
-          activeCriterion={criterion}
-          denominator={denominator}
-          allGroups={data.groups}
-          allPlaces={data.places}
-          odFlows={data.odFlows}
-          papers={data.papers}
-          collabCountById={collabCountById}
-          atlasMedianFwci={atlasMedianFwci}
-          onOpenDrawer={() => setDrawerOpen(true)}
-          onOpenGlossary={() => openMethod('glossary')}
-          onSelectGroup={openGroup}
-          onInspectPlace={openPlace}
-          onShowPapers={openPapers}
-          onHoverPlace={setHighlightedPlaceId}
-          onHoverGroup={setHighlightedGroupId}
-        />
+              <FocalPlate
+                mode={viewMode}
+                locale={locale}
+                group={activeGroup}
+                place={activePlace}
+                denominator={denominator}
+                allGroups={data.groups}
+                allPlaces={data.places}
+                odFlows={data.odFlows}
+                onOpenProfile={() => setDrawerOpen(true)}
+                onSelectGroup={openGroup}
+                onInspectPlace={openPlace}
+                onHoverPlace={setHighlightedPlaceId}
+                onHoverGroup={setHighlightedGroupId}
+              />
+            </>
+          )}
+        </div>
       </main>
 
       <FullDossierDrawer
@@ -986,10 +1039,14 @@ export const App: React.FC = () => {
         odFlows={data.odFlows}
         collabEdges={data.collabEdges}
         papers={data.papers}
+        collabCountById={collabCountById}
+        activeCriterion={criterion}
         atlasMedianFwci={atlasMedianFwci}
         onClose={() => setDrawerOpen(false)}
         onSelectGroup={openGroup}
         onInspectPlace={openPlace}
+        onOpenGlossary={() => openMethod('glossary')}
+        onShowPapers={openPapers}
       />
 
       <MethodologyModal

@@ -374,3 +374,140 @@ export function criterionValueTitle(
       return '';
   }
 }
+
+/* ------------------------------------------------------------------
+ * First-glance layer: one short, everyday sentence per selection.
+ * Used on the floating card over the map; the long synthesis above
+ * stays for the full profile.
+ * ------------------------------------------------------------------ */
+
+/**
+ * "Estudia sobre todo Estados Unidos y Reino Unido (15 países en total).
+ *  Se cita 5,2× la media mundial."
+ */
+export function groupOneLiner(
+  group: ResearchGroup,
+  geo: GroupGeography,
+  placeById: Map<string, StudiedPlace>,
+  locale: Locale
+): string {
+  const es = locale === 'es';
+  const names = geo.flows
+    .slice(0, 2)
+    .map((f) => placeById.get(f.placeId))
+    .filter((p): p is StudiedPlace => Boolean(p))
+    .map((p) => placeName(p, locale));
+  const n = geo.countriesCount;
+
+  let where: string;
+  if (names.length === 0) {
+    where = es ? 'Sus trabajos no indican un país de estudio.' : 'Its works name no country of study.';
+  } else if (n === 1) {
+    where = es ? `Estudia solo ${names[0]}.` : `It studies only ${names[0]}.`;
+  } else {
+    const top = geo.totalGeoPapers > 0 ? geo.flows[0].papers / geo.totalGeoPapers : 0;
+    const lead = top >= 0.6 || names.length === 1 ? names[0] : joinNames(names, locale);
+    where = es
+      ? `Estudia sobre todo ${lead} (${n} países en total).`
+      : `It mostly studies ${lead} (${n} countries in all).`;
+  }
+
+  const fwci = group.metrics.fwci;
+  let cited = es
+    ? `Se cita ${fmtRatio(fwci, locale)} la media mundial`
+    : `It is cited ${fmtRatio(fwci, locale)} the world average`;
+  if (group.articlesCount < SMALL_SAMPLE_ARTICLES) {
+    cited += es
+      ? ` (con solo ${fmtNum(group.articlesCount, locale)} artículos)`
+      : ` (from only ${fmtNum(group.articlesCount, locale)} articles)`;
+  }
+  return `${where} ${cited}.`;
+}
+
+export type PlaceStatusTone = 'low' | 'fair' | 'high' | 'none';
+
+/** A two- or three-word verdict next to a country's name. */
+export function placeStatus(
+  place: StudiedPlace,
+  denominator: PlaceDenominator,
+  locale: Locale
+): { label: string; tone: PlaceStatusTone } {
+  const es = locale === 'es';
+  if (place.papersStudied <= 0) {
+    return { label: es ? 'Sin estudiar' : 'Not studied', tone: 'none' };
+  }
+  if (denominator === 'localShare') {
+    if (place.localSharePct < 25) return { label: es ? 'Estudiado desde fuera' : 'Studied from abroad', tone: 'low' };
+    if (place.localSharePct > 60) return { label: es ? 'Estudiado desde dentro' : 'Studied from within', tone: 'high' };
+    return { label: es ? 'Dentro y fuera' : 'Within and abroad', tone: 'fair' };
+  }
+  const ratio = attentionFor(place, denominator).ratio;
+  if (ratio < 0.5) return { label: es ? 'Muy poco estudiado' : 'Barely studied', tone: 'low' };
+  if (ratio < 0.92) return { label: es ? 'Poco estudiado' : 'Under-studied', tone: 'low' };
+  if (ratio <= 1.65) return { label: es ? 'Lo esperado' : 'As expected', tone: 'fair' };
+  return { label: es ? 'Muy estudiado' : 'Heavily studied', tone: 'high' };
+}
+
+/**
+ * "Recibe el 1% de la atención que le tocaría por su población
+ *  (2 trabajos frente a ~112)."
+ */
+export function placeOneLiner(
+  place: StudiedPlace,
+  denominator: PlaceDenominator,
+  locale: Locale
+): string {
+  const es = locale === 'es';
+  const name = placeName(place, locale);
+  if (place.papersStudied <= 0) {
+    return es
+      ? `Ningún trabajo del atlas estudia ${name}.`
+      : `No work in the atlas studies ${name}.`;
+  }
+  const papers = fmtNum(place.papersStudied, locale);
+
+  if (denominator === 'localShare') {
+    const ext = Math.max(0, 100 - place.localSharePct);
+    return ext >= 50
+      ? es
+        ? `El ${fmtPct(ext, locale)} de lo que se publica sobre ${name} lo firman grupos de fuera (${papers} trabajos).`
+        : `${fmtPct(ext, locale)} of what is published on ${name} is written from abroad (${papers} works).`
+      : es
+        ? `El ${fmtPct(place.localSharePct, locale)} de lo que se publica sobre ${name} lo firman grupos del propio país (${papers} trabajos).`
+        : `${fmtPct(place.localSharePct, locale)} of what is published on ${name} is written by local groups (${papers} works).`;
+  }
+
+  const { ratio, expected } = attentionFor(place, denominator);
+  const by = {
+    population: { es: 'por su población', en: 'for its population' },
+    gdp: { es: 'por su economía', en: 'for its economy' },
+    area: { es: 'por su tamaño', en: 'for its size' }
+  }[denominator][locale];
+  const exp =
+    expected !== undefined && expected > 0
+      ? expected < 10
+        ? fmtNum(expected, locale, 1)
+        : fmtNum(expected, locale)
+      : null;
+  const vs = exp
+    ? es
+      ? ` (${papers} trabajos frente a ~${exp})`
+      : ` (${papers} works against ~${exp})`
+    : '';
+
+  if (ratio < 0.95) {
+    const pct = ratio * 100;
+    const share = pct < 1 ? (es ? 'menos del 1%' : 'under 1%') : es ? `el ${fmtPct(pct, locale)}` : fmtPct(pct, locale);
+    return es
+      ? `Recibe ${share} de la atención que le tocaría ${by}${vs}.`
+      : `It gets ${share} of the attention it would get ${by}${vs}.`;
+  }
+  if (ratio > 1.05) {
+    return es
+      ? `Recibe ${fmtRatio(ratio, locale)} la atención que le tocaría ${by}${vs}.`
+      : `It gets ${fmtRatio(ratio, locale)} the attention it would get ${by}${vs}.`;
+  }
+  return es
+    ? `Recibe más o menos la atención que le toca ${by} (${papers} trabajos).`
+    : `It gets about the attention it should ${by} (${papers} works).`;
+}

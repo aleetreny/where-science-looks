@@ -426,16 +426,12 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
                 <span>{locale === 'es' ? 'Cambiar vista' : 'Switch atlas mode'}</span>
               </div>
               <div>
-                <kbd>Z</kbd>{' '}
-                <span>{locale === 'es' ? 'Alternar enfoque mapa' : 'Toggle map zoom'}</span>
-              </div>
-              <div>
-                <kbd>M</kbd>{' '}
-                <span>{locale === 'es' ? 'Silenciar clic mecánico' : 'Mute detent click'}</span>
-              </div>
-              <div>
                 <kbd>A–Z</kbd>{' '}
-                <span>{locale === 'es' ? 'Saltar escribiendo' : 'Type to jump to item'}</span>
+                <span>{locale === 'es' ? 'Escribe para buscar' : 'Type to search'}</span>
+              </div>
+              <div>
+                <kbd>Esc</kbd>{' '}
+                <span>{locale === 'es' ? 'Cerrar paneles' : 'Close panels'}</span>
               </div>
             </div>
           </section>
