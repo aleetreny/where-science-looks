@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AtlasMap } from './components/AtlasMap';
+import { AtlasMap, type GroupMapLayer } from './components/AtlasMap';
 import { FocalPlate } from './components/FocalPlate';
 import { FullDossierDrawer } from './components/FullDossierDrawer';
 import { MethodologyModal } from './components/MethodologyModal';
@@ -24,7 +24,6 @@ import type {
   PlaceDenominator,
   PlaceSortKey,
   ResearchGroup,
-  StudiedPlace,
   ThematicPillarId
 } from './types/atlas';
 import { detentAudio } from './utils/detentAudio';
@@ -84,12 +83,6 @@ const PILLAR_KEYS: ThematicPillarId[] = [
   'housing_inequality'
 ];
 
-interface Highlight {
-  id: string;
-  label: string;
-  note: string;
-}
-
 export const App: React.FC = () => {
   const [data, setData] = useState<AtlasData>(SAMPLE_ATLAS_DATA);
   const [locale, setLocale] = useState<Locale>('es');
@@ -109,13 +102,12 @@ export const App: React.FC = () => {
 
   // Map & stage controls
   const [zoomed, setZoomed] = useState<boolean>(false);
-  const [showCollab, setShowCollab] = useState<boolean>(true);
-  const [showOdArcs, setShowOdArcs] = useState<boolean>(true);
+  const [groupLayer, setGroupLayer] = useState<GroupMapLayer>('studies');
   const [highlightedPlaceId, setHighlightedPlaceId] = useState<string | null>(null);
   const [highlightedGroupId, setHighlightedGroupId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
-  const [isSpinning, setIsSpinning] = useState<boolean>(false);
+  const [, setIsSpinning] = useState<boolean>(false);
   const [spinNonce, setSpinNonce] = useState<number>(0);
 
   // Pulse filters
@@ -444,52 +436,47 @@ export const App: React.FC = () => {
     setSearchQuery('');
   }, []);
 
-  /* ---------- "Start here" examples, chosen from the data ---------- */
+  /* ---------- What the chosen order means, in one plain sentence ---------- */
 
-  const highlights: Highlight[] = useMemo(() => {
+  const sortDescription: string = useMemo(() => {
     if (viewMode === 'groups') {
-      const robust = data.groups.filter((g) => g.articlesCount >= 100);
-      const topImpact = sortGroupsByCriterion(robust.length ? robust : data.groups, 'fwci')[0];
-      const widest = sortGroupsByCriterion(data.groups, 'geoBreadth')[0];
-      const mostCollab = [...data.groups].sort(
-        (a, b) => (collabCountById.get(b.id) ?? 0) - (collabCountById.get(a.id) ?? 0)
-      )[0];
-      const out: Highlight[] = [];
-      if (topImpact)
-        out.push({ id: topImpact.id, label: topImpact.shortName, note: es ? 'más citado' : 'most cited' });
-      if (widest && widest.id !== topImpact?.id)
-        out.push({ id: widest.id, label: widest.shortName, note: es ? 'más países' : 'most countries' });
-      if (mostCollab && !out.some((h) => h.id === mostCollab.id))
-        out.push({ id: mostCollab.id, label: mostCollab.shortName, note: es ? 'más colaborador' : 'most connected' });
-      return out;
+      if (criterion === 'alpha') return es ? 'Grupos en orden alfabético.' : 'Groups in alphabetical order.';
+      return GROUP_CRITERIA_LABELS[criterion][es ? 'hintEs' : 'hintEn'];
     }
     if (viewMode === 'places') {
-      const studied = data.places.filter((p) => p.papersStudied > 0);
-      const pick = (arr: StudiedPlace[], cmp: (a: StudiedPlace, b: StudiedPlace) => number) =>
-        [...arr].sort(cmp)[0] as StudiedPlace | undefined;
-      const ignored = pick(
-        studied.filter((p) => p.populationM >= 50),
-        (a, b) => a.attentionPerPop - b.attentionPerPop
-      );
-      const most = pick(studied, (a, b) => b.papersStudied - a.papersStudied);
-      const over = pick(
-        studied.filter((p) => p.populationM >= 10),
-        (a, b) => b.attentionPerPop - a.attentionPerPop
-      );
-      const parachute = pick(
-        studied.filter((p) => p.populationM >= 20 && p.papersStudied >= 30),
-        (a, b) => a.localSharePct - b.localSharePct
-      );
-      const out: Highlight[] = [];
-      if (ignored) out.push({ id: ignored.id, label: placeName(ignored, locale), note: es ? 'muy ignorado' : 'most overlooked' });
-      if (over) out.push({ id: over.id, label: placeName(over, locale), note: es ? 'sobreestudiado' : 'over-studied' });
-      if (most) out.push({ id: most.id, label: placeName(most, locale), note: es ? 'el más estudiado' : 'most studied' });
-      if (parachute)
-        out.push({ id: parachute.id, label: placeName(parachute, locale), note: es ? 'estudiado desde fuera' : 'studied from abroad' });
-      return out;
+      const by = {
+        population: es ? 'su población' : 'its population',
+        gdp: es ? 'el tamaño de su economía' : 'the size of its economy',
+        area: es ? 'su superficie' : 'its area',
+        localShare: es ? 'su población' : 'its population'
+      }[denominator];
+      const text: Record<PlaceSortKey, [string, string]> = {
+        attentionGap: [
+          `Primero los países que reciben menos trabajos de los que les tocarían por ${by}.`,
+          `Countries that get fewer works than ${by} would suggest come first.`
+        ],
+        papers: [
+          'Países con más trabajos científicos sobre ellos, de 2018 a 2026.',
+          'Countries with the most research works about them, 2018–2026.'
+        ],
+        localShare: [
+          'Países que se estudian sobre todo desde dentro: la mayoría de trabajos los firman grupos del propio país.',
+          'Countries mostly studied from within: most works are written by groups in the country itself.'
+        ],
+        externalShare: [
+          'Países que se estudian sobre todo desde fuera: la mayoría de trabajos los firman grupos de otros países.',
+          'Countries mostly studied from abroad: most works are written by groups elsewhere.'
+        ],
+        groupsCount: [
+          'Países en los que trabaja un mayor número de grupos distintos.',
+          'Countries that the largest number of different groups work on.'
+        ],
+        alpha: ['Países en orden alfabético.', 'Countries in alphabetical order.']
+      };
+      return text[placeSort][es ? 0 : 1];
     }
-    return [];
-  }, [viewMode, data.groups, data.places, collabCountById, es, locale]);
+    return '';
+  }, [viewMode, criterion, placeSort, denominator, es]);
 
   const openMethod = useCallback((section: 'top' | 'glossary' = 'top') => {
     setMethodSection(section);
@@ -657,15 +644,6 @@ export const App: React.FC = () => {
           <div className="left-header-actions">
             <button
               type="button"
-              className={`btn-spin ${isSpinning ? 'is-spinning' : ''}`}
-              onClick={triggerSpin}
-              title={es ? 'Elegir uno al azar (Espacio)' : 'Pick one at random (Space)'}
-            >
-              <span className="btn-spin-glyph" aria-hidden="true" />
-              <span>{isSpinning ? t.spinning : t.spin}</span>
-            </button>
-            <button
-              type="button"
               className={`btn-filter ${filterOpen ? 'is-open' : ''} ${activeFilterCount > 0 ? 'has-active' : ''}`}
               onClick={toggleFilters}
               aria-expanded={filterOpen}
@@ -799,23 +777,7 @@ export const App: React.FC = () => {
               </label>
             </div>
 
-            {highlights.length > 0 && (
-              <p className="stage-highlights">
-                <span className="stage-highlights-label">{es ? 'Prueba con' : 'Try'}</span>
-                {highlights.map((h) => (
-                  <button
-                    key={h.id}
-                    type="button"
-                    className="highlight-link"
-                    onClick={() => (viewMode === 'places' ? focusPlace(h.id) : focusGroup(h.id))}
-                    title={h.note}
-                  >
-                    <span className="highlight-name">{h.label}</span>
-                    <span className="highlight-note">{h.note}</span>
-                  </button>
-                ))}
-              </p>
-            )}
+            {sortDescription && <p className="filter-description">{sortDescription}</p>}
 
             <div className="filter-panel-foot">
               {activeFilterCount > 0 ? (
@@ -928,7 +890,6 @@ export const App: React.FC = () => {
           <div className="stage-controls">
             {viewMode === 'places' && (
               <div className="denom-segmented" role="group" aria-label={es ? 'Comparar la atención' : 'Compare attention'}>
-                <span className="denom-label">{es ? 'Comparar' : 'Compare'}</span>
                 {DENOMINATOR_ORDER.map((d) => (
                   <button
                     key={d}
@@ -966,6 +927,7 @@ export const App: React.FC = () => {
             <MonthlyPulse
               locale={locale}
               pulse={data.pulse}
+              history={data.history}
               groups={data.groups}
               places={data.places}
               papers={data.papers}
@@ -976,7 +938,6 @@ export const App: React.FC = () => {
               onScopeChange={setPulseScope}
               onSelectMonth={setSelectedMonth}
               onSelectGroup={focusGroup}
-              onInspectPlace={openPlace}
             />
           ) : (
             <>
@@ -997,14 +958,12 @@ export const App: React.FC = () => {
                 criterion={criterion}
                 denominator={denominator}
                 zoomed={zoomed}
-                showCollab={showCollab}
-                showOdArcs={showOdArcs}
+                groupLayer={groupLayer}
                 reducedMotion={reducedMotion}
                 onSelectGroup={viewMode === 'places' ? openGroup : focusGroup}
                 onSelectPlace={focusPlace}
                 onInspectPlace={openPlace}
-                onToggleOdArcs={() => setShowOdArcs((v) => !v)}
-                onToggleCollab={() => setShowCollab((v) => !v)}
+                onGroupLayerChange={setGroupLayer}
                 onZoomStateChange={setZoomed}
               />
               <FocalPlate

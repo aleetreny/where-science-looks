@@ -18,6 +18,7 @@ import {
   fmtRatio,
   groupGeography,
   groupSynthesis,
+  paperUrl,
   placeName,
   placeStatus,
   placeSynthesis,
@@ -545,7 +546,16 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                       </span>
                       <span className="paper-authors">{paper.authorsLabel}</span>
                     </div>
-                    <h4 className="paper-title">{paper.title}</h4>
+                    <h4 className="paper-title">
+                      {paperUrl(paper) ? (
+                        <a href={paperUrl(paper)} target="_blank" rel="noopener noreferrer" className="paper-title-link">
+                          {paper.title}
+                          <span className="paper-title-arrow" aria-hidden="true"> ↗</span>
+                        </a>
+                      ) : (
+                        paper.title
+                      )}
+                    </h4>
                     <div className="paper-row-foot">
                       <span className="paper-venue">{paper.venue}</span>
                       <div className="paper-badges">
@@ -564,11 +574,6 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                           </span>
                         )}
                         {paper.hasCode && <span className="metric-chip is-code">{t.openCode}</span>}
-                        {paper.doi && (
-                          <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer" className="doi-link num">
-                            {t.openDoi}
-                          </a>
-                        )}
                       </div>
                     </div>
                   </article>

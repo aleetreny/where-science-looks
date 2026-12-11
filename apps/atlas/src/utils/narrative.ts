@@ -511,3 +511,10 @@ export function placeOneLiner(
     ? `Recibe más o menos la atención que le toca ${by} (${papers} trabajos).`
     : `It gets about the attention it should ${by} (${papers} works).`;
 }
+
+/** Where a paper can be read: its DOI, or its OpenAlex record. */
+export function paperUrl(paper: { doi: string; id: string }): string | undefined {
+  if (paper.doi) return `https://doi.org/${paper.doi}`;
+  if (/^https?:\/\//.test(paper.id)) return paper.id;
+  return undefined;
+}

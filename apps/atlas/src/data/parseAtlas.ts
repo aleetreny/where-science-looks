@@ -6,6 +6,8 @@ import type {
   MonthlyPulseData,
   OdFlow,
   PaperRecord,
+  PublicationHistory,
+  PublicationHistoryEntry,
   ResearchGroup,
   StudiedPlace,
   ThematicPillarId,
@@ -632,6 +634,47 @@ export function parseAtlasPayload(raw: unknown): AtlasData | null {
         }
       : SAMPLE_ATLAS_DATA.pulse;
 
+  // Publication history per scope (corpus, group, country) for the Publications view
+  let history: PublicationHistory | undefined;
+  const histRaw = obj.publication_history as RawObj | undefined;
+  if (histRaw && Array.isArray(histRaw.months) && Array.isArray(histRaw.years)) {
+    const years = (histRaw.years as unknown[]).map((y) => Math.round(num(y, 0)));
+    const fields = Array.isArray(histRaw.year_fields) ? (histRaw.year_fields as unknown[]).map(String) : [];
+    const themeFields = fields.slice(3);
+    const parseEntry = (e: unknown): PublicationHistoryEntry => {
+      const raw = (e ?? {}) as RawObj;
+      const m = Array.isArray(raw.m) ? (raw.m as unknown[][]) : [];
+      const y = Array.isArray(raw.y) ? (raw.y as unknown[][]) : [];
+      return {
+        monthly: m.map((row) => ({ articles: num(row?.[0], 0), preprints: num(row?.[1], 0) })),
+        yearly: y.map((row, i) => {
+          const themes: Partial<Record<ThematicPillarId, number>> = {};
+          themeFields.forEach((tid, ti) => {
+            const pillar = pickPillar(tid);
+            themes[pillar] = (themes[pillar] ?? 0) + num(row?.[3 + ti], 0);
+          });
+          return {
+            year: years[i] ?? 0,
+            works: num(row?.[0], 0),
+            preprints: num(row?.[1], 0),
+            openAccess: num(row?.[2], 0),
+            themes
+          };
+        })
+      };
+    };
+    const mapEntries = (src: unknown) =>
+      Object.fromEntries(
+        Object.entries((src ?? {}) as RawObj).map(([k, v]) => [k, parseEntry(v)])
+      ) as Record<string, PublicationHistoryEntry>;
+    history = {
+      months: (histRaw.months as unknown[]).map(String),
+      corpus: parseEntry(histRaw.corpus),
+      groups: mapEntries(histRaw.groups),
+      places: mapEntries(histRaw.countries)
+    };
+  }
+
   // Audit metadata: support `audit` or v2 `meta`
   const metaRaw = (obj.meta as RawObj | undefined) ?? {};
   const breakdownRaw = (metaRaw.corpus_breakdown as RawObj | undefined) ?? {};
@@ -690,6 +733,7 @@ export function parseAtlasPayload(raw: unknown): AtlasData | null {
     collabEdges,
     papers,
     pulse,
+    history,
     audit
   };
 }

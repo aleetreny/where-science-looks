@@ -936,6 +936,27 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
 
     monthly_buckets: dict[str, dict[str, Any]] = {}
 
+    # Per-entity publication history (corpus, each group, each studied country):
+    # monthly [articles, preprints] and yearly [works, preprints, open access, themes...]
+    theme_index = {tid: i for i, tid in enumerate(THEME_IDS)}
+    hist_monthly: dict[str, dict[str, list[int]]] = defaultdict(dict)
+    hist_yearly: dict[str, dict[str, list[int]]] = defaultdict(dict)
+
+    def _hist_add(key: str, ym: str, yr: str, w: dict[str, Any]) -> None:
+        m = hist_monthly[key].setdefault(ym, [0, 0])
+        y = hist_yearly[key].setdefault(yr, [0, 0, 0] + [0] * len(THEME_IDS))
+        y[0] += 1
+        if w["_kind"] == "article":
+            m[0] += 1
+        elif w["_kind"] == "preprint":
+            m[1] += 1
+            y[1] += 1
+        if w["_is_oa"]:
+            y[2] += 1
+        ti = theme_index.get(w["_theme_id"])
+        if ti is not None:
+            y[3 + ti] += 1
+
     for w in canonical_works:
         gids = [g for g in w["_group_ids"] if g in groups_by_id]
         for gid in gids:
@@ -1022,6 +1043,12 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
                 if sc:
                     b["geo_tagged_works"] += 1
                 b["themes"][w["_theme_id"]] += 1
+                yr_key = pdate[:4]
+                _hist_add("all", ym, yr_key, w)
+                for gid in gids:
+                    _hist_add(f"g:{gid}", ym, yr_key, w)
+                for iso2 in set(sc):
+                    _hist_add(f"c:{iso2}", ym, yr_key, w)
 
     # 4. Build per-group standardized multi-criteria profiles
     active_group_ids = [g["group_id"] for g in registry_groups if len(group_works.get(g["group_id"], [])) > 0]
@@ -1549,6 +1576,29 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     # 8. Monthly Pulse sorted chronologically
     monthly_pulse = [monthly_buckets[m] for m in sorted(monthly_buckets.keys())]
 
+    # 8b. Compact publication history per entity for the Publications view
+    recent_months = sorted(monthly_buckets.keys())[-12:]
+    history_years = [str(y) for y in range(2018, 2027)]
+
+    def _history_entry(key: str) -> dict[str, Any]:
+        months = hist_monthly.get(key, {})
+        years = hist_yearly.get(key, {})
+        return {
+            "m": [months.get(ym, [0, 0]) for ym in recent_months],
+            "y": [years.get(yr, [0, 0, 0] + [0] * len(THEME_IDS)) for yr in history_years],
+        }
+
+    publication_history = {
+        "months": recent_months,
+        "years": history_years,
+        "year_fields": ["works", "preprints", "open_access", *THEME_IDS],
+        "corpus": _history_entry("all"),
+        "groups": {gid: _history_entry(f"g:{gid}") for gid in group_works},
+        "countries": {
+            key[2:]: _history_entry(key) for key in hist_yearly if key.startswith("c:")
+        },
+    }
+
     # 9. Compute live empirical audit diagnostics (geoparsing sample, OD gravity OLS, FWCI maturity)
     geo_tagged_canonical = sum(1 for w in canonical_works if w["_study_countries"])
     city_tagged_canonical = sum(1 for w in canonical_works if w["_study_cities"])
@@ -1825,6 +1875,7 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         },
         "group_edges": group_edges,
         "monthly_pulse": monthly_pulse,
+        "publication_history": publication_history,
     }
 
     atlas_json_path = data_dir / "atlas-data.json"

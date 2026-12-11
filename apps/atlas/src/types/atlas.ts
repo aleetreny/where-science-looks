@@ -192,6 +192,28 @@ export interface AuditMetadata {
   notesEn: string;
 }
 
+export interface HistoryYear {
+  year: number;
+  works: number;
+  preprints: number;
+  openAccess: number;
+  themes: Partial<Record<ThematicPillarId, number>>;
+}
+
+/** Publication history of one scope: the corpus, a group or a studied country. */
+export interface PublicationHistoryEntry {
+  /** Aligned with PublicationHistory.months */
+  monthly: { articles: number; preprints: number }[];
+  yearly: HistoryYear[];
+}
+
+export interface PublicationHistory {
+  months: string[];
+  corpus: PublicationHistoryEntry;
+  groups: Record<string, PublicationHistoryEntry>;
+  places: Record<string, PublicationHistoryEntry>;
+}
+
 export interface AtlasData {
   version: string;
   source: 'live' | 'sample';
@@ -201,5 +223,6 @@ export interface AtlasData {
   collabEdges: CollabEdge[];
   papers: PaperRecord[];
   pulse: MonthlyPulseData;
+  history?: PublicationHistory;
   audit: AuditMetadata;
 }

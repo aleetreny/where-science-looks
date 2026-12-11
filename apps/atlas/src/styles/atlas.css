@@ -1175,10 +1175,9 @@ ul {
 
 .focal-actions {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--rule-soft);
@@ -1188,13 +1187,15 @@ ul {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 12px;
+  gap: 4px 14px;
   min-width: 0;
+  width: 100%;
 }
 
 .focal-links-label {
   font-size: 11.5px;
   color: var(--ash);
+  margin-right: -2px;
 }
 
 .focal-links .flow-link {
@@ -1206,9 +1207,8 @@ ul {
   transition: text-decoration-color 160ms var(--ease);
 }
 
-.focal-links .flow-link.is-external {
-  text-decoration-style: dashed;
-  text-decoration-color: var(--ash);
+.focal-links .flow-link {
+  white-space: nowrap;
 }
 
 .focal-links .flow-link:hover {
@@ -1216,7 +1216,6 @@ ul {
 }
 
 .dossier-open {
-  margin-left: auto;
   font-size: 12.5px;
   font-weight: 500;
   color: var(--graphite);
@@ -2526,5 +2525,200 @@ ul {
   .glossary-row {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+}
+
+/* ============================================================
+   Map layer switch (groups view): one thing on the map at a time
+   ============================================================ */
+
+.legend-layer {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  pointer-events: auto;
+}
+
+.legend-switch {
+  display: flex;
+  gap: 18px;
+}
+
+.legend-switch-btn {
+  font-size: 12.5px;
+  color: var(--ash);
+  padding: 3px 0 4px;
+  border-bottom: 1px solid transparent;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.legend-switch-btn:hover {
+  color: var(--graphite);
+}
+
+.legend-switch-btn.is-active {
+  color: var(--graphite);
+  border-bottom-color: var(--graphite);
+}
+
+.legend-study {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.legend-study-strip {
+  display: flex;
+}
+
+.legend-study-strip span {
+  width: 16px;
+  height: 7px;
+}
+
+.legend-study-text {
+  font-size: 11px;
+  color: var(--ash);
+}
+
+/* What the chosen order means */
+.filter-description {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--slate);
+  text-wrap: pretty;
+}
+
+/* ============================================================
+   Publications: how the output has changed
+   ============================================================ */
+
+.pulse-trends {
+  margin-top: 8px;
+}
+
+.trend-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.trend-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.trend-label {
+  font-size: 13.5px;
+  color: var(--graphite);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trend-spark {
+  width: 96px;
+  height: 26px;
+  display: block;
+  overflow: visible;
+}
+
+.trend-values {
+  font-size: 12px;
+  color: var(--slate);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.trend-values small {
+  font-size: 10px;
+  color: var(--ash);
+}
+
+.trend-to {
+  color: var(--graphite);
+}
+
+.theme-shifts {
+  margin-top: 8px;
+}
+
+.theme-shifts-head {
+  font-size: 11px;
+  color: var(--ash);
+  margin-bottom: 6px;
+}
+
+.theme-shifts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.theme-shift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 64px;
+  align-items: baseline;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.theme-shift-name {
+  font-size: 13px;
+  color: var(--graphite);
+}
+
+.theme-shift-values {
+  font-size: 11.5px;
+  color: var(--ash);
+}
+
+.theme-shift-delta {
+  font-size: 11.5px;
+  text-align: right;
+  color: var(--slate);
+}
+
+.theme-shift-delta.is-up {
+  color: var(--graphite);
+}
+
+/* Paper titles open the paper */
+.paper-title-link {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--hairline), var(--hairline));
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 220ms var(--ease);
+}
+
+.paper-title-link:hover,
+.paper-title-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+.paper-title-arrow {
+  font-size: 11px;
+  color: var(--ash);
+  transition: color 150ms var(--ease);
+}
+
+.paper-title-link:hover .paper-title-arrow {
+  color: var(--graphite);
+}
+
+@media (max-width: 640px) {
+  .trend-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .trend-spark {
+    display: none;
   }
 }

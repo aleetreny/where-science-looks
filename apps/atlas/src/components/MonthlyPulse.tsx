@@ -1,13 +1,92 @@
 import React, { useMemo } from 'react';
-import { COPY } from '../i18n/translations';
+import { COPY, PILLAR_LABELS } from '../i18n/translations';
 import type {
   Locale,
   MonthlyPulseData,
   PaperRecord,
+  PublicationHistory,
+  PublicationHistoryEntry,
   ResearchGroup,
-  StudiedPlace
+  StudiedPlace,
+  ThematicPillarId
 } from '../types/atlas';
-import { fmtNum, fmtRatio, fmtSigned, placeName } from '../utils/narrative';
+import { fmtNum, fmtRatio, paperUrl, placeName } from '../utils/narrative';
+
+
+/** A year with fewer works than this is too thin to give a share. */
+const MIN_WORKS_FOR_SHARE = 8;
+/** A period needs this many works before its theme mix is worth comparing. */
+const MIN_WORKS_FOR_THEMES = 40;
+
+interface ShareSeries {
+  points: Array<{ year: number; pct: number | null }>;
+  first?: { year: number; pct: number };
+  last?: { year: number; pct: number };
+}
+
+function shareSeries(
+  entry: PublicationHistoryEntry,
+  pick: (y: PublicationHistoryEntry['yearly'][number]) => number
+): ShareSeries {
+  const points = entry.yearly.map((y) => ({
+    year: y.year,
+    pct: y.works >= MIN_WORKS_FOR_SHARE ? (pick(y) / y.works) * 100 : null
+  }));
+  const valid = points.filter((p): p is { year: number; pct: number } => p.pct !== null);
+  return { points, first: valid[0], last: valid[valid.length - 1] };
+}
+
+interface ThemeShift {
+  pillar: ThematicPillarId;
+  before: number;
+  after: number;
+}
+
+function themeShifts(entry: PublicationHistoryEntry): ThemeShift[] | null {
+  const sum = (years: number[]) => {
+    const totals: Partial<Record<ThematicPillarId, number>> = {};
+    let all = 0;
+    for (const y of entry.yearly) {
+      if (!years.includes(y.year)) continue;
+      for (const [k, v] of Object.entries(y.themes)) {
+        totals[k as ThematicPillarId] = (totals[k as ThematicPillarId] ?? 0) + (v ?? 0);
+        all += v ?? 0;
+      }
+    }
+    return { totals, all };
+  };
+  const before = sum([2018, 2019, 2020]);
+  const after = sum([2024, 2025, 2026]);
+  if (before.all < MIN_WORKS_FOR_THEMES || after.all < MIN_WORKS_FOR_THEMES) return null;
+  const pillars = new Set([...Object.keys(before.totals), ...Object.keys(after.totals)]) as Set<ThematicPillarId>;
+  return Array.from(pillars)
+    .map((pillar) => ({
+      pillar,
+      before: ((before.totals[pillar] ?? 0) / before.all) * 100,
+      after: ((after.totals[pillar] ?? 0) / after.all) * 100
+    }))
+    .filter((t) => t.before >= 3 || t.after >= 3)
+    .sort((a, b) => Math.abs(b.after - b.before) - Math.abs(a.after - a.before));
+}
+
+const Sparkline: React.FC<{ series: ShareSeries; label: string }> = ({ series, label }) => {
+  const w = 120;
+  const h = 26;
+  const xs = series.points.length - 1 || 1;
+  const pts = series.points
+    .map((p, i) => (p.pct === null ? null : [(i / xs) * w, h - 2 - (p.pct / 100) * (h - 4)] as const))
+    .filter((p): p is readonly [number, number] => p !== null);
+  if (pts.length < 2) return null;
+  const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const end = pts[pts.length - 1];
+  return (
+    <svg className="trend-spark" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label}>
+      <line x1={0} x2={w} y1={h - 2} y2={h - 2} stroke="var(--hairline)" strokeWidth="0.6" />
+      <path d={d} fill="none" stroke="var(--graphite)" strokeWidth="1.1" strokeLinejoin="round" />
+      <circle cx={end[0]} cy={end[1]} r="2" fill="var(--graphite)" />
+    </svg>
+  );
+};
 
 /** Which works the list shows: all, the group on the dial, or one country. */
 export type PulseScope =
@@ -18,6 +97,7 @@ export type PulseScope =
 interface MonthlyPulseProps {
   locale: Locale;
   pulse: MonthlyPulseData;
+  history?: PublicationHistory;
   groups: ResearchGroup[];
   places: StudiedPlace[];
   papers: PaperRecord[];
@@ -28,12 +108,12 @@ interface MonthlyPulseProps {
   onScopeChange: (scope: PulseScope) => void;
   onSelectMonth: (month: string | 'all') => void;
   onSelectGroup: (groupId: string) => void;
-  onInspectPlace: (placeId: string) => void;
 }
 
 export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
   locale,
   pulse,
+  history,
   groups,
   places,
   papers,
@@ -43,29 +123,13 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
   scope,
   onScopeChange,
   onSelectMonth,
-  onSelectGroup,
-  onInspectPlace
+  onSelectGroup
 }) => {
   const t = COPY[locale];
   const es = locale === 'es';
   const groupMap = useMemo(() => new Map(groups.map((g) => [g.id, g])), [groups]);
   const placeMap = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
 
-  const risingGroups = useMemo(
-    () =>
-      pulse.risingGroupIds
-        .map((id) => groupMap.get(id))
-        .filter((g): g is ResearchGroup => Boolean(g)),
-    [pulse.risingGroupIds, groupMap]
-  );
-
-  const overlooked = useMemo(
-    () =>
-      pulse.newlyStudiedPlaceIds
-        .map((id) => placeMap.get(id))
-        .filter((p): p is StudiedPlace => Boolean(p)),
-    [pulse.newlyStudiedPlaceIds, placeMap]
-  );
 
   const scopedGroup = scope.kind === 'group' ? groupMap.get(selectedGroupId) : undefined;
   const scopedPlace = scope.kind === 'place' ? placeMap.get(scope.placeId) : undefined;
@@ -80,12 +144,54 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
     });
   }, [papers, selectedMonth, paperTypeFilter, scope, selectedGroupId]);
 
+  // The chart and the trends follow the scope: everything, the group on the dial, or one country
+  const scopeEntry: PublicationHistoryEntry | undefined = useMemo(() => {
+    if (!history) return undefined;
+    if (scope.kind === 'group') return history.groups[selectedGroupId];
+    if (scope.kind === 'place') return history.places[scope.placeId];
+    return history.corpus;
+  }, [history, scope, selectedGroupId]);
+
+  const series = useMemo(() => {
+    if (!scopeEntry || !history || scope.kind === 'all') return pulse.series;
+    return pulse.series.map((bucket) => {
+      const idx = history.months.indexOf(bucket.month);
+      const row = idx >= 0 ? scopeEntry.monthly[idx] : undefined;
+      return { ...bucket, articles: row?.articles ?? 0, preprints: row?.preprints ?? 0 };
+    });
+  }, [pulse.series, scopeEntry, history, scope.kind]);
+
   const maxBucketTotal = useMemo(
-    () => Math.max(1, ...pulse.series.map((b) => b.articles + b.preprints)),
-    [pulse.series]
+    () => Math.max(1, ...series.map((b) => b.articles + b.preprints)),
+    [series]
   );
 
-  const selectedBucket = pulse.series.find((b) => b.month === selectedMonth);
+  const scopeName =
+    scope.kind === 'group'
+      ? groupMap.get(selectedGroupId)?.shortName ?? ''
+      : scopedPlace
+        ? placeName(scopedPlace, locale)
+        : '';
+
+  const chartTitle =
+    scope.kind === 'group'
+      ? es
+        ? `Trabajos de ${scopeName} cada mes`
+        : `${scopeName}: works per month`
+      : scope.kind === 'place'
+        ? es
+          ? `Trabajos sobre ${scopeName} cada mes`
+          : `Works on ${scopeName} per month`
+        : t.monthlyVolume;
+
+  const oaTrend = useMemo(() => (scopeEntry ? shareSeries(scopeEntry, (y) => y.openAccess) : null), [scopeEntry]);
+  const preprintTrend = useMemo(() => (scopeEntry ? shareSeries(scopeEntry, (y) => y.preprints) : null), [scopeEntry]);
+  const shifts = useMemo(() => (scopeEntry ? themeShifts(scopeEntry) : null), [scopeEntry]);
+  const pct = (v: number) => `${fmtNum(Math.round(v), locale)} %`;
+  const growing = shifts?.filter((x) => x.after - x.before >= 1).slice(0, 3) ?? [];
+  const shrinking = shifts?.filter((x) => x.after - x.before <= -1).slice(0, 2) ?? [];
+
+  const selectedBucket = series.find((b) => b.month === selectedMonth);
 
   const chartW = 540;
   const chartH = 128;
@@ -95,7 +201,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
   const padB = 22;
   const plotW = chartW - padL - padR;
   const plotH = chartH - padT - padB;
-  const colW = plotW / Math.max(1, pulse.series.length);
+  const colW = plotW / Math.max(1, series.length);
 
   const kindLabel = (kind: PaperRecord['kind']) =>
     kind === 'preprint' ? 'Preprint' : es ? 'Artículo' : 'Article';
@@ -105,7 +211,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
       <div className="pulse-overview-col">
         <div className="pulse-block">
           <div className="pulse-block-head">
-            <h3 className="pulse-heading">{t.monthlyVolume}</h3>
+            <h3 className="pulse-heading">{chartTitle}</h3>
             <div className="pulse-chart-legend">
               <span className="legend-item">
                 <span className="legend-swatch" style={{ background: 'var(--graphite)' }} />
@@ -123,7 +229,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
             viewBox={`0 0 ${chartW} ${chartH}`}
             preserveAspectRatio="none"
             role="img"
-            aria-label={t.monthlyVolume}
+            aria-label={chartTitle}
           >
             {[0, 0.5, 1].map((frac) => {
               const y = padT + plotH * (1 - frac);
@@ -145,7 +251,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
               );
             })}
 
-            {pulse.series.map((bucket, idx) => {
+            {series.map((bucket, idx) => {
               const barW = Math.max(10, colW * 0.34);
               const x = padL + idx * colW + (colW - barW) * 0.5;
               const artH = (bucket.articles / maxBucketTotal) * plotH;
@@ -202,56 +308,88 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
           </p>
         </div>
 
-        <div className="pulse-split-lists">
-          <div className="pulse-block">
-            <h3 className="pulse-heading">{t.risingThisMonth}</h3>
+        {scopeEntry && (oaTrend || shifts) && (
+          <div className="pulse-block pulse-trends">
+            <h3 className="pulse-heading">
+              {es ? 'Cómo han cambiado sus publicaciones' : 'How the publications have changed'}
+            </h3>
             <p className="pulse-subheading">
-              {es ? 'Cambio anual, 2024–26 frente a 2021–23' : 'Yearly change, 2024–26 vs. 2021–23'}
+              {scope.kind === 'all'
+                ? es
+                  ? 'Todos los grupos, de 2018 a 2026'
+                  : 'All groups, 2018 to 2026'
+                : es
+                  ? `${scopeName}, de 2018 a 2026`
+                  : `${scopeName}, 2018 to 2026`}
             </p>
-            <ul className="pulse-compact-list">
-              {risingGroups.slice(0, 5).map((g) => (
-                <li key={g.id}>
-                  <button
-                    type="button"
-                    className={`pulse-row-btn ${selectedGroupId === g.id ? 'is-selected' : ''}`}
-                    onClick={() => onSelectGroup(g.id)}
-                    title={es ? 'Clic para seleccionar el grupo' : 'Click to select the group'}
-                  >
-                    <span className="pulse-row-name">{g.shortName}</span>
-                    <span className="pulse-delta num">
-                      {fmtSigned(g.metrics.momentum3yPct, locale)}%{es ? '/año' : '/yr'}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          <div className="pulse-block">
-            <h3 className="pulse-heading">{t.newPlacesThisMonth}</h3>
-            <p className="pulse-subheading">
-              {es ? 'Más de 10 M de habitantes; atención frente a lo esperado' : 'Over 10 M people; attention vs. expected'}
-            </p>
-            <ul className="pulse-compact-list">
-              {overlooked.slice(0, 5).map((place) => (
-                <li key={place.id}>
-                  <button
-                    type="button"
-                    className="pulse-row-btn"
-                    onClick={() => onInspectPlace(place.id)}
-                    title={es ? 'Clic para ver el país en Lugares' : 'Click to open the country in Places'}
-                  >
-                    <span className="pulse-row-name">{placeName(place, locale)}</span>
-                    <span className="pulse-row-meta num">
-                      {fmtNum(place.papersStudied, locale)} {es ? 'trab.' : 'works'}
+            <div className="trend-rows">
+              {[
+                {
+                  key: 'oa',
+                  trend: oaTrend,
+                  label: es ? 'Se pueden leer gratis' : 'Free to read',
+                  hint: es ? 'Trabajos en acceso abierto' : 'Works in open access'
+                },
+                {
+                  key: 'pre',
+                  trend: preprintTrend,
+                  label: es ? 'Salen antes como preprint' : 'Released as preprints',
+                  hint: es ? 'Trabajos que no han pasado aún por una revista' : 'Works not yet through a journal'
+                }
+              ].map(({ key, trend, label, hint }) =>
+                trend?.first && trend.last && trend.first.year !== trend.last.year ? (
+                  <div key={key} className="trend-row" title={hint}>
+                    <span className="trend-label">{label}</span>
+                    <Sparkline series={trend} label={label} />
+                    <span className="trend-values num">
+                      <span className="trend-from">
+                        {pct(trend.first.pct)} <small>{trend.first.year}</small>
+                      </span>
+                      <span aria-hidden="true"> → </span>
+                      <span className="trend-to">
+                        {pct(trend.last.pct)} <small>{trend.last.year}</small>
+                      </span>
                     </span>
-                    <span className="pulse-delta num is-flagged">{fmtRatio(place.attentionPerPop, locale)}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+                  </div>
+                ) : null
+              )}
+            </div>
+
+            {shifts ? (
+              (growing.length > 0 || shrinking.length > 0) && (
+                <div className="theme-shifts">
+                  <p className="theme-shifts-head">
+                    {es ? 'Temas, peso en 2018–20 → 2024–26' : 'Topics, share in 2018–20 → 2024–26'}
+                  </p>
+                  <ul>
+                    {[...growing, ...shrinking].map((x) => {
+                      const delta = Math.round(x.after - x.before);
+                      return (
+                        <li key={x.pillar} className="theme-shift">
+                          <span className="theme-shift-name">{PILLAR_LABELS[x.pillar][locale]}</span>
+                          <span className="theme-shift-values num">
+                            {pct(x.before)} → {pct(x.after)}
+                          </span>
+                          <span className={`theme-shift-delta num ${delta > 0 ? 'is-up' : 'is-down'}`}>
+                            {delta > 0 ? '+' : '−'}
+                            {Math.abs(delta)} {es ? 'pts' : 'pts'}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )
+            ) : (
+              <p className="pulse-subheading">
+                {es
+                  ? 'Hay pocos trabajos para comparar sus temas entre periodos.'
+                  : 'Too few works to compare its topics across periods.'}
+              </p>
+            )}
           </div>
-        </div>
+        )}
       </div>
 
       <div className="pulse-papers-col">
@@ -329,7 +467,16 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                 </button>
               </div>
 
-              <h4 className="paper-title">{paper.title}</h4>
+              <h4 className="paper-title">
+                {paperUrl(paper) ? (
+                  <a href={paperUrl(paper)} target="_blank" rel="noopener noreferrer" className="paper-title-link">
+                    {paper.title}
+                    <span className="paper-title-arrow" aria-hidden="true"> ↗</span>
+                  </a>
+                ) : (
+                  paper.title
+                )}
+              </h4>
 
               <div className="paper-row-foot">
                 <span className="paper-venue">{paper.venue}</span>
@@ -349,11 +496,6 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                     </span>
                   )}
                   {paper.hasCode && <span className="metric-chip is-code">{t.openCode}</span>}
-                  {paper.doi && (
-                    <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener noreferrer" className="doi-link num">
-                      {t.openDoi}
-                    </a>
-                  )}
                 </div>
               </div>
             </article>
