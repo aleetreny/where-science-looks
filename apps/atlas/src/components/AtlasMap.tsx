@@ -75,7 +75,7 @@ const STUDY_STEPS = [
 const VIEW_W = 1000;
 const VIEW_H = 520;
 const MIN_K = 1;
-const MAX_K = 7.5;
+const MAX_K = 14;
 /** Below this zoom the plate is not pannable, so a press is always a click. */
 const PANNABLE_K = 1.01;
 /** A press must travel this far (px) before it becomes a pan; anything shorter is a click. */
@@ -530,22 +530,63 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
     return (STUDY_STEPS.find((step) => share >= step.min) ?? STUDY_STEPS[STUDY_STEPS.length - 1]).fill;
   };
 
+  /*
+   * Groups in the same city sit on top of each other. At every zoom level, any
+   * markers closer than two dots apart are fanned out on a small ring around
+   * their shared centre, so each one can be hovered and clicked.
+   */
+  const groupPos = useMemo(() => {
+    const k = Math.max(camera.k, 1);
+    const minSep = (2 * GROUP_R + 6) / k;
+    const raw = allGroups
+      .map((g) => ({ id: g.id, pt: worldGeo.projection([g.lon, g.lat]) }))
+      .filter((x): x is { id: string; pt: [number, number] } => Boolean(x.pt))
+      .sort((a, b) => a.id.localeCompare(b.id));
+    const clusters: Array<typeof raw> = [];
+    for (const item of raw) {
+      // Join only a cluster whose first member is close: no chaining across a region
+      const home = clusters.find(
+        (c) => Math.hypot(c[0].pt[0] - item.pt[0], c[0].pt[1] - item.pt[1]) < minSep
+      );
+      if (home) home.push(item);
+      else clusters.push([item]);
+    }
+    const out = new Map<string, [number, number]>();
+    for (const c of clusters) {
+      if (c.length === 1) {
+        out.set(c[0].id, c[0].pt);
+        continue;
+      }
+      const cx = c.reduce((acc, m) => acc + m.pt[0], 0) / c.length;
+      const cy = c.reduce((acc, m) => acc + m.pt[1], 0) / c.length;
+      const r = Math.min(10, Math.max(6, ((2 * GROUP_R + 4) * c.length) / (2 * Math.PI))) / k;
+      c.forEach((m, i) => {
+        const a = -Math.PI / 2 + (i / c.length) * 2 * Math.PI;
+        out.set(m.id, [cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      });
+    }
+    return out;
+  }, [allGroups, worldGeo, camera.k]);
+
+  const groupPoint = (g: ResearchGroup): [number, number] | null =>
+    groupPos.get(g.id) ?? worldGeo.projection([g.lon, g.lat]);
+
   // Country names come on hover; only the co-author groups are named on the plate
   const mapLabels = useMemo(() => {
     if (mode !== 'groups' || !activeGroup || groupLayer !== 'collab') return [];
-    const origin = worldGeo.projection([activeGroup.lon, activeGroup.lat]);
+    const origin = groupPos.get(activeGroup.id);
     const placed: Array<{ id: string; x: number; y: number; text: string }> = [];
     const k = Math.max(camera.k, 1);
     for (const c of activeGroupCollabs) {
       const partner = groupById.get(c.partnerId);
-      const pt = partner && worldGeo.projection([partner.lon, partner.lat]);
+      const pt = partner && groupPos.get(partner.id);
       if (!partner || !pt) continue;
       if (origin && Math.hypot(origin[0] - pt[0], origin[1] - pt[1]) < 12 / k) continue;
       if (placed.some((p) => Math.hypot(p.x - pt[0], p.y - pt[1]) < 26 / k)) continue;
       placed.push({ id: partner.id, x: pt[0], y: pt[1], text: partner.shortName });
     }
     return placed;
-  }, [mode, activeGroup, groupLayer, activeGroupCollabs, groupById, worldGeo, camera.k]);
+  }, [mode, activeGroup, groupLayer, activeGroupCollabs, groupById, groupPos, camera.k]);
 
   const filteredGroupIds = useMemo(() => new Set(groups.map((g) => g.id)), [groups]);
   /* Marks keep the same size on screen at every zoom level */
@@ -680,7 +721,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
   /* ---------- Render ---------- */
 
   const origin =
-    mode === 'groups' && activeGroup ? worldGeo.projection([activeGroup.lon, activeGroup.lat]) : null;
+    mode === 'groups' && activeGroup ? groupPoint(activeGroup) : null;
   const placeTarget =
     mode === 'places' && activePlace ? worldGeo.projection([activePlace.lon, activePlace.lat]) : null;
 
@@ -785,7 +826,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                   <g pointerEvents="none">
                     {activeGroupCollabs.map((c) => {
                       const partner = groupById.get(c.partnerId);
-                      const dst = partner && worldGeo.projection([partner.lon, partner.lat]);
+                      const dst = partner && groupPoint(partner);
                       if (!partner || !dst) return null;
                       const arcKey = `collab-${c.partnerId}`;
                       const isEmph = hoveredArcKey === arcKey || highlightedGroupId === c.partnerId;
@@ -805,7 +846,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                   <g>
                     {activeGroupCollabs.map((c) => {
                       const partner = groupById.get(c.partnerId);
-                      const dst = partner && worldGeo.projection([partner.lon, partner.lat]);
+                      const dst = partner && groupPoint(partner);
                       if (!partner || !dst) return null;
                       const arcKey = `collab-${c.partnerId}`;
                       return (
@@ -848,7 +889,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                 {allGroups
                   .filter((g) => g.id !== activeGroup.id)
                   .map((group) => {
-                    const pt = worldGeo.projection([group.lon, group.lat]);
+                    const pt = groupPoint(group);
                     if (!pt) return null;
                     const inFilter = filteredGroupIds.has(group.id);
                     const isPartner =
@@ -983,7 +1024,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
               <g pointerEvents="none">
                 {activePlaceIncomingFlows.map((flow) => {
                   const g = groupById.get(flow.groupId);
-                  const src = g && worldGeo.projection([g.lon, g.lat]);
+                  const src = g && groupPoint(g);
                   if (!g || !src) return null;
                   const arcKey = `in-${flow.groupId}`;
                   const isEmph = hoveredArcKey === arcKey || highlightedGroupId === flow.groupId;
@@ -1003,7 +1044,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
               <g>
                 {activePlaceIncomingFlows.map((flow) => {
                   const g = groupById.get(flow.groupId);
-                  const src = g && worldGeo.projection([g.lon, g.lat]);
+                  const src = g && groupPoint(g);
                   if (!g || !src) return null;
                   const arcKey = `in-${flow.groupId}`;
                   const isEmph = hoveredArcKey === arcKey || highlightedGroupId === flow.groupId;

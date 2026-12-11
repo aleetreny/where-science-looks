@@ -2605,7 +2605,7 @@ ul {
 
 .trend-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px auto;
+  grid-template-columns: minmax(0, 1fr) 96px 168px;
   align-items: center;
   gap: 14px;
   padding: 8px 0;
