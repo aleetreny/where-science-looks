@@ -1,166 +1,78 @@
-# ScholarPulse
+# ScholarPulse — Cartographic Atlas of Spatial Science
 
-Explore arXiv papers by discipline, discover promising recent work, and find
-established references. Readers need no account or paid model. The static site uses a small cached search service.
+An interactive cartographic observatory of **Spatial Data Science, Urban Science, Demography, and Human Mobility** (`2018–2026`). Built around a tactile rotary wheel, an offline Natural Earth world map, multi-criteria research-group profiles, and an empirical atlas of **where science looks** versus where people live.
 
-[Open ScholarPulse](https://aleetreny.github.io/Scholar-Pulse/)
+**[Open the interactive atlas](https://aleetreny.github.io/Scholar-Pulse/)** · **[Empirical Scientific Audit](atlas_pipeline/EMPIRICAL_AUDIT.md)** · **[Corpus Download & Registry Report](atlas_pipeline/DOWNLOAD_REPORT.md)**
 
-- **Recommended:** recent papers grouped by field and ranked using the evidence
-  available at the time of the build.
-- **Newest:** chronological browsing of the same candidates.
-- **Search:** choose a discipline without entering a query, or search by topic
-  or `author:Name`. Sorting keeps the same OpenAlex catalogue. **Most cited** surfaces established work; citations favor older
-  papers and are not a measure of scientific quality.
-- Paper pages explain the ranking and link to references, citations and related work.
-- Save papers, notes and reading status locally; export BibTeX or JSON.
-- English and Spanish, light and dark themes, desktop and mobile.
+> The previous arXiv paper-feed version of ScholarPulse is preserved untouched under the git tag [`legacy-2026-09`](../../tree/legacy-2026-09).
 
-The [reader-flow audit](docs/READER-AUDIT-2026-09-20.md) documents the search,
-pagination, metadata and library fixes. The [search service](workers/search-api/README.md)
-keeps the OpenAlex key server-side; outages never switch to a smaller catalogue.
+---
 
-## Ranking
+## What this atlas measures
 
-`pulse-v2` is a discovery aid, **not a probability of future importance**.
+Rather than producing an opaque composite university ranking or another generic paper feed, ScholarPulse models the discipline as an auditable spatial graph:
 
-1. Each category is its own comparison group, including cross-listed papers.
-   Small disciplines are not pooled with unrelated fields.
-2. The existing twelve-feature metadata model provides an experimental prior.
-   It was fitted on older machine-learning/NLP data; its accuracy across all
-   current disciplines has not been established.
-3. Bibliography length and recorded citations contribute independent rankings.
-   Reciprocal-rank fusion puts every lane on the same percentile scale and
-   weights it by observed coverage. Missing values are neutral, not zero.
-4. Citations are compared within 28-day publication-age bands. Once papers are
-   at least 28 days old, the reception lane receives more weight, selected on
-   historical training cohorts. A single quiet field can otherwise mix days-old
-   papers with papers that have accumulated citations for years.
-5. Newcomers retain the existing separate comparison and reserved space inside
-   each band. Continuous percentiles determine order; rounded scores are only
-   presentation. Exact ties have deterministic ordering.
+$$\text{Research Group } g \text{ (City } A\text{)} \;\xrightarrow{\text{paper } p \text{ in month } t}\; \text{Studied Place } B \text{ (Country / City)}$$
 
-The candidate set includes up to **500 papers per category**, drawn from the
-latest ten days, with up to 100 retained in quiet disciplines. It is bounded,
-not an exhaustive catalog. Use search for the wider arXiv literature.
+1. **Groups Atlas (Rotary Wheel + Multi-Criteria Profiles):**
+   - **65 verified global research groups** across 6 world regions (`13` standalone institutes resolved via ROR/OpenAlex + `52` university-embedded labs such as UCL CASA, Oxford LCDS/OII, LSE, Liverpool GDSL, MIT Senseable, NYU CUSP, UChicago CSDS, CSH Vienna, MPIDR, ETH Zurich IVT, TU Delft, CED Barcelona, NUS, HKU, etc., attributed via strictly parent-institution-scoped affiliation patterns + `353` verified PIs).
+   - **7 orthogonal, field-standardized criteria** — intentionally **no single composite score**:
+     - Median Field-Weighted Citation Impact (`FWCI`, strictly matured `2018–2025` peer-reviewed articles),
+     - `PP(top 10%)` Leiden-style corpus share (with 95% Wilson CIs),
+     - 3-year Empirical Bayes–shrunk momentum (`2024–2026` vs. `2021–2023`),
+     - Open Access rate (`is_oa`) + explicit code/data indicator,
+     - Effective geographic breadth (Hill `q=1` distinct countries studied),
+     - Leiden-style fractional impact-weighted output per active core author,
+     - Inter-group collaboration centrality (`586` verified inter-group edges).
+   - **8 thematic specialization pillars** mapped from OpenAlex `primary_topic` (`99.9%` coverage) with Balassa Revealed Comparative Advantage (`RCA`).
+2. **Where Science Looks (Epistemic Deserts & OD Arcs):**
+   - Extracts empirical study locations strictly from `title + abstract` (never from author affiliations), masking `246` false-positive phrases (*Monte Carlo*, *Manhattan distance*, *Boston housing*, *Paris Agreement*, *Little India*, publisher imprints, and human-name collisions).
+   - **Precision upper bound: `96.5%`** on a deterministic `n = 100` stratified audit sample (`48.0%` of canonical works country-tagged across `189` studied countries and `333` cities).
+   - Normalizes spatial attention against World Bank **Population**, **GDP**, and **Land Area**, and decomposes every place into **Local Authorship vs. External / Parachute Share** with Origin → Destination arcs.
+   - **Empirical OD gravity diagnostic (`1,883` group→country pairs, `R² = 0.383`):** research attention decays with distance (`β_dist = -0.240, t = -11.68`) and exhibits an **`11.35×` domestic border premium** (`β_domestic = +2.430, t = +19.22`; `42.4%` domestic share).
+3. **Automated Monthly Pulse:**
+   - Separates peer-reviewed journal articles (`42,051`) from standalone preprints & repository deposits (`3,632`), deduplicating preprint→journal pairs (`67` pairs) with zero double-counting.
+   - Refreshed automatically on the 2nd of every month via [GitHub Actions](.github/workflows/deploy-pages.yml) using the repository's `OPENALEX_API_KEY` secret.
 
-### Evidence and limits
+---
 
-The September review found self-inclusion in the former dense-memory backtest:
-its author memory already contained the papers being evaluated. Consequently,
-the previous reported improvement to NDCG@10 0.476 and the 0% newcomer rate do
-not establish a causal production improvement. Historical results remain in
-[the archived study](research/ranking/legacy-study.md), with that qualification.
+## Repository structure
 
-The replacement fusion experiment uses the public SNAP hep-th citation graph.
-The reception weight was selected on **1993–1995** cohorts, whose outcomes
-were complete before 1998, then evaluated on **40 later monthly cohorts with
-9,348 papers**. With full reference and citation coverage, NDCG@10 changed from
-**0.792 to 0.852** for the two external lanes. Four of five coverage scenarios
-had positive paired intervals; the sparsest scenario was inconclusive.
+| Path | Purpose |
+|---|---|
+| `apps/atlas/` | Static Vite + React 19 + TypeScript cartographic web application (rotary SVG wheel, WebAudio detent synthesizer, Natural Earth 110m map, bilingual ES/EN, downloadable CSVs) |
+| `apps/atlas/public/data/` | Published `atlas-data.json` (`schema_version 2.1.0`) and 4 open CSV tables (`groups_profile.csv`, `places_attention.csv`, `od_flows.csv`, `monthly_pulse.csv`) |
+| `atlas_pipeline/` | Reproducible Python pipeline: `01_build_registry.py`, `02_download_corpus.py`, `geo_gazetteer.py`, `03_geoparse.py`, `04_metrics_and_export.py`, `05_audit_questions.py` |
+| `data/atlas/` | Versioned `registry_verified.json` and `geo_ref/` reference tables (raw corpora excluded from Git) |
+| `atlas_pipeline/EMPIRICAL_AUDIT.md` | Full empirical audit answering attribution, preprint deduplication, metric orthogonality, geoparsing precision, OD gravity, and OpenAlex taxonomy robustness |
 
-**This is not the full application's predictive accuracy.** It omits the
-metadata model, uses an old physics corpus and simulated missingness, and the
-static citation graph may include revised bibliographies. An initial equal-weight
-candidate had mixed results and is reported too. See the
-[protocol, results and sources](research/ranking/README.md).
+---
 
-## Prospective evaluation
+## Local development & reproduction
 
-The original prediction log is preserved. Its first cohort becomes 90 days old
-on **21 November 2026 at 15:06 UTC**. A scheduled Saturday evaluation now checks
-mature cohorts and uploads its report as a GitHub Actions artifact.
-
-New v2 entries record every candidate, its displayed rank, the old ranking
-formula on those same candidates, chronological and reference-only baselines,
-and citation counts observed during ranking. The first claim per version/day is
-immutable. Old sampled entries are kept as originally recorded, never relabeled
-as v2 results. No 60-build cap can delete an immature cohort.
-
-Evaluation stays within each field and separates model versions. For v2 it
-measures **citation gains after ranking**, requires adequate outcome coverage
-and complete top-ten observations for each compared method, and refuses a
-verdict with too few actual positive observations. Cached older counts are not
-treated as a fresh baseline. V2 needs its own 90-day observation period;
-November's original cohort cannot validate a September algorithm retroactively.
+### Web atlas
 
 ```bash
-cd apps/web
-npm run verify                       # deployed history; no queries for immature cohorts
-npm run verify -- --local             # local history
-```
-
-## Development
-
-Use Node.js 24, matching CI:
-
-```bash
-cd apps/web
+cd apps/atlas
 npm ci
-npm run restore                      # preserve the live memory, log and snapshots locally
+npm test
+npm run build
 npm run dev
 ```
 
-Open <http://localhost:3000>. To refresh and rank local candidates:
+### Data pipeline (requires a free `OPENALEX_API_KEY` from [openalex.org/settings/api](https://openalex.org/settings/api))
 
 ```bash
-npm run snapshots -- --cats cs.LG,cs.CL --max 500
-npm run rank                         # optional S2_API_KEY improves coverage
-npm run rank -- --no-enrich           # reuse saved counts; do not query the index
+export OPENALEX_API_KEY="your-key"
+PYTHONPATH=. python atlas_pipeline/02_download_corpus.py
+PYTHONPATH=. python atlas_pipeline/03_geoparse.py
+PYTHONPATH=. python atlas_pipeline/04_metrics_and_export.py
+PYTHONPATH=. python atlas_pipeline/05_audit_questions.py
 ```
 
-State restoration deliberately fails if existing history cannot be read.
-`--bootstrap` on ranking/backfill is only for a new installation whose state URL
-returns 404; it never turns a timeout or malformed response into an empty history.
+---
 
-```bash
-npm test
-npm run lint
-npm run typecheck
-npm run build
-```
+## Author & licence
 
-## Deployment and persistence
-
-[The Pages workflow](.github/workflows/deploy-pages.yml) runs on main pushes,
-weekly and on demand. It restores the published state first, refreshes arXiv,
-ranks the candidates, exports the static site and deploys it.
-
-- arXiv outages retain the last available category snapshot and its actual date.
-  A time budget and circuit breaker bound refresh attempts. Cached lists remain
-  usable, but may be stale; the interface says so.
-- A failed memory or prediction-log restore stops deployment instead of silently
-  losing history. Ranking observations also get a 90-day artifact backup.
-- Semantic Scholar supplies counts; the optional `S2_API_KEY` GitHub secret
-  improves access. Missing responses fall back to saved observations with their
-  original timestamps, or to metadata when no observation exists.
-- Corpus memory is folded once per known ID, with a two-year ledger and completed
-  backfill-month protection. Its collaborator degree is an approximate per-batch
-  statistic, not an exact lifetime coauthor graph.
-
-To backfill author/topic history, dispatch deployment with `backfill_months`, or
-run `npm run backfill -- --months 12`. Backfills checkpoint completed months.
-The memory is an as-of-build corpus summary; it does not reconstruct each
-paper's immutable day-zero author history.
-
-## Repository
-
-| Path | Purpose |
-| --- | --- |
-| `apps/web/` | Public static Next.js application and ranking/build scripts |
-| `research/ranking/` | Reproducible experiments, results and research limitations |
-| `pipelines/` | Optional local ingestion, embeddings, enrichment and analytics |
-| `apps/dashboard/`, `apps/dashboard_api/` | Optional local analytics dashboard/API |
-| `tests/` | Python unit, integration and ingestion/export/import tests |
-| `docs/` | [Architecture](docs/ARCHITECTURE.md) and [September review](docs/REVIEW-2026-09.md) |
-
-The public site does not depend on the Python services. For their test suite:
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev,dashboard,dashboard_api]' scikit-learn
-ruff check .
-pytest
-```
-
-Generated data, dependency directories and credentials are excluded from Git.
+**Alejandro Treny Ortega** — University College London ([ORCID 0009-0006-5270-0481](https://orcid.org/0009-0006-5270-0481)).  
+Code under MIT; curated registry tables, audit documentation, and derived CSV outputs under CC BY 4.0. Bibliographic metadata from [OpenAlex](https://openalex.org/) (CC0), institutional identifiers from [ROR](https://ror.org/), demographic/economic denominators from the [World Bank](https://data.worldbank.org/), and base cartography from [Natural Earth](https://www.naturalearthdata.com/).

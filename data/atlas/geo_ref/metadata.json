@@ -1,0 +1,22 @@
+{
+  "built_at_utc": "2026-12-11T14:14:47.119472+00:00",
+  "sources": {
+    "countries": "World Bank API v2 (country directory + SP.POP.TOTL, NY.GDP.MKTP.CD, AG.LND.TOTL.K2) + GeoNames countryInfo.txt",
+    "cities": "GeoNames cities15000 + curated urban-science hubs",
+    "supplements": [
+      "TW",
+      "PS",
+      "XK"
+    ]
+  },
+  "counts": {
+    "countries": 218,
+    "countries_with_pop": 218,
+    "countries_with_gdp": 213,
+    "countries_with_area": 218,
+    "cities": 360,
+    "city_countries": 148,
+    "subnational_aliases": 228,
+    "masked_phrases": 246
+  }
+}

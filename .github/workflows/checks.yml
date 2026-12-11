@@ -1,49 +1,38 @@
 name: Checks
+
 on:
   pull_request:
   push:
     branches: [main]
+
 permissions:
   contents: read
+
 jobs:
-  web:
+  atlas-web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: "22"
           cache: npm
-          cache-dependency-path: apps/web/package-lock.json
-      - run: npm ci && npm test && npm run lint && npm run typecheck && npm run build
-        working-directory: apps/web
-        env:
-          PAGES_BASE_PATH: /Scholar-Pulse
-      - run: npx playwright install --with-deps chromium && npm run test:browser
-        working-directory: apps/web
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: browser-failure-traces
-          path: apps/web/test-results/
-          retention-days: 7
-  search-service:
+          cache-dependency-path: apps/atlas/package-lock.json
+      - working-directory: apps/atlas
+        run: |
+          npm ci
+          npm test
+          npm run typecheck
+          npm run build
+
+  atlas-pipeline:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: workers/search-api/package-lock.json
-      - run: npm ci && npm test && npm run check
-        working-directory: workers/search-api
-  python:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -e '.[dev,dashboard,dashboard_api]' scikit-learn
-      - run: ruff check . && pytest
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install ruff requests certifi numpy scipy
+          ruff check atlas_pipeline/

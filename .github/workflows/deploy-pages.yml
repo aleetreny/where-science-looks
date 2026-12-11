@@ -1,23 +1,18 @@
-name: Deploy web app to GitHub Pages
+name: Deploy Spatial Science Atlas to GitHub Pages
 
 on:
   push:
     branches:
       - main
   schedule:
-    # Refresh feed snapshots once a week, after arXiv's Monday announcement.
-    - cron: "20 2 * * 1"
+    # Automated monthly corpus refresh (2nd of every month at 04:00 UTC)
+    - cron: "0 4 2 * *"
   workflow_dispatch:
     inputs:
-      backfill_months:
-        description: >-
-          Months of arXiv history to fold into the corpus memory before
-          ranking. 0 skips it. Safe to re-run: months already folded are
-          recorded in the memory and skipped, and each run stops on a month
-          boundary after half an hour, so several dispatches finish a long
-          backfill and every one of them publishes its progress.
-        default: "0"
-        required: false
+      refresh_data:
+        description: "Run live OpenAlex refresh pipeline before deploying (requires OPENALEX_API_KEY secret)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -31,106 +26,75 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # Headroom, not a measured need. The arXiv pass is paced at one request
-    # every 3.2s by arXiv's own request; it now pages back ten days for the
-    # corpus rather than taking a single page per category, which is roughly
-    # 125 requests and seven minutes against four. Ranking takes under six,
-    # bounded by its own enrichment budget rather than by this cap. Thirteen or
-    # fourteen minutes is the realistic run. The margin is here because the
-    # upstreams throttle anonymous callers at their own discretion, and a
-    # deploy killed mid-flight costs more than one that runs long. The cap is
-    # 90 rather than 45 because a manual dispatch may also spend half an hour
-    # backfilling the corpus memory before any of that starts.
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Configure Pages
         id: pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v5
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - name: Set up Python 3.12 (for monthly refresh)
+        if: github.event_name == 'schedule' || github.event.inputs.refresh_data == 'true'
+        uses: actions/setup-python@v5
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: apps/web/package-lock.json
+          python-version: "3.12"
 
-      - name: Install dependencies
-        run: npm ci
-        working-directory: apps/web
-
-      - name: Check the ranking maths
-        run: npm test
-        working-directory: apps/web
-
-      - name: Check types and lint
-        run: npm run typecheck && npm run lint
-        working-directory: apps/web
-
-      - name: Preserve the published histories and snapshots
-        run: node scripts/restore-site.mjs
-        working-directory: apps/web
-
-      # Writes two things: up to 500 candidates per category for the site,
-      # under public/data/feed, and everything submitted in the last ten days
-      # under apps/web/.corpus, which the ranker folds into its memory and
-      # nothing serves.
-      # Optional and manual. The author signals carry 45% of the model's
-      # weight and are dead weight until the memory has seen the field, which
-      # the weekly harvest reaches at about 8,000 papers a week; this buys the
-      # same history in months rather than years. Costs about 160 bytes of
-      # memory.json per paper folded.
-      - name: Backfill the corpus memory
-        if: >-
-          github.event_name == 'workflow_dispatch'
-          && github.event.inputs.backfill_months != ''
-          && github.event.inputs.backfill_months != '0'
-        run: node scripts/backfill-memory.mjs --months "$BACKFILL_MONTHS"
-        working-directory: apps/web
+      - name: Refresh OpenAlex corpus, geoparsing, and metrics
+        if: github.event_name == 'schedule' || github.event.inputs.refresh_data == 'true'
         env:
-          BACKFILL_MONTHS: ${{ github.event.inputs.backfill_months }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          if [ -z "$OPENALEX_API_KEY" ]; then
+            echo "OPENALEX_API_KEY secret is not configured; keeping committed atlas snapshot."
+            exit 0
+          fi
+          python -m pip install --upgrade pip
+          python -m pip install requests certifi numpy scipy
+          python -u atlas_pipeline/02_download_corpus.py
+          python -u atlas_pipeline/geo_gazetteer.py
+          python -u atlas_pipeline/03_geoparse.py
+          python -u atlas_pipeline/04_metrics_and_export.py
+          python -u atlas_pipeline/05_audit_questions.py
+          mkdir -p apps/atlas/public/data/downloads
+          cp data/atlas/atlas-data.json apps/atlas/public/data/atlas-data.json
+          cp data/atlas/downloads/*.csv apps/atlas/public/data/downloads/
 
-      - name: Build feed snapshots from arXiv
-        run: node scripts/build-feed-snapshots.mjs
-        working-directory: apps/web
-
-      # Scores the snapshots and folds this batch into the site's memory of
-      # authors and vocabulary, which the next build fetches back from the
-      # deployed site. Enrichment failures degrade the ranking rather than
-      # failing the deploy, so this step is safe to keep in the critical path.
-      - name: Rank the snapshots
-        run: node scripts/rank-snapshots.mjs
-        working-directory: apps/web
-        env:
-          SITE_BASE_URL: https://aleetreny.github.io/Scholar-Pulse
-          # Optional and free. Unset, this is an empty string and the run falls
-          # back to Semantic Scholar's anonymous pool, which is shared with every
-          # other unauthenticated caller and gave three consecutive runs 86%, 64%
-          # and 31% coverage of the reference lane. A key moves the build off
-          # that pool. Add it at Settings > Secrets and variables > Actions.
-          S2_API_KEY: ${{ secrets.S2_API_KEY }}
-
-      - name: Build static site
-        run: npm run build
-        working-directory: apps/web
-        env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-
-      - name: Archive immutable ranking observations
+      - name: Archive monthly empirical audit and dataset snapshot
+        if: github.event_name == 'schedule' || github.event.inputs.refresh_data == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: ranking-history-${{ github.run_id }}
+          name: atlas-snapshot-${{ github.run_id }}
           path: |
-            apps/web/public/data/predictions.json
-            apps/web/public/data/manifest.json
+            apps/atlas/public/data/atlas-data.json
+            apps/atlas/public/data/downloads/
+            atlas_pipeline/EMPIRICAL_AUDIT.md
+            atlas_pipeline/DOWNLOAD_REPORT.md
           retention-days: 90
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          path: apps/web/out
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/atlas/package-lock.json
+
+      - name: Install dependencies
+        working-directory: apps/atlas
+        run: npm ci
+
+      - name: Test, typecheck, and build static atlas
+        working-directory: apps/atlas
+        run: |
+          npm test
+          npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/atlas/dist
 
   deploy:
     environment:
@@ -142,4 +106,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4

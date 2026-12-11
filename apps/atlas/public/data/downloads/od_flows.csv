@@ -1,0 +1,1884 @@
+origin_group_id,origin_country,target_country,target_name,count,weighted_count,is_domestic,distance_km,top_theme
+ined-paris,FR,FR,France,607,558.559,True,6.5,demography_migration
+hku-usi,HK,CN,China,317,295.374,False,1987.6,human_mobility_transport
+pku-urban,CN,CN,China,257,251.433,True,18.4,human_mobility_transport
+ced-barcelona,ES,ES,Spain,238,214.393,True,500.9,demography_migration
+tu-delft-urban,NL,NL,The Netherlands,217,202.843,True,54.8,human_mobility_transport
+cnrs-geocites,FR,FR,France,203,191.783,True,7.1,urban_planning_sustainability
+cuhk-iseis,HK,CN,China,195,190.333,False,1986.1,human_mobility_transport
+nidi-hague,NL,NL,The Netherlands,194,170.235,True,52.2,demography_migration
+tsinghua-urban,CN,CN,China,187,176.942,True,18.4,climate_hazards_resilience
+utoronto-cities,CA,CA,Canada,171,166.5,True,350.1,human_mobility_transport
+mcgill-tram,CA,CA,Canada,166,155.75,True,164.4,human_mobility_transport
+wuhan-liesmars,CN,CN,China,164,153.676,True,1068.3,climate_hazards_resilience
+mpidr,DE,US,United States,162,123.57,False,6560.2,demography_migration
+unsw-cityfutures,AU,AU,Australia,144,136.433,True,246.8,urban_economics_housing
+mpidr,DE,FI,Finland,138,96.31,False,1023.5,social_inequality_health
+eth-ivt,CH,CH,Switzerland,127,119.583,True,95.4,human_mobility_transport
+leeds-cdrc,GB,GB,United Kingdom,124,115.95,True,272.7,human_mobility_transport
+hku-usi,HK,HK,Hong Kong,123,105.674,True,14.4,human_mobility_transport
+utokyo-csis,JP,JP,Japan,117,113.333,True,7.4,human_mobility_transport
+mpidr,DE,DE,Germany,101,75.685,True,193.4,demography_migration
+kth-urban,SE,SE,Sweden,97,94.333,True,0.4,human_mobility_transport
+ucl-casa,GB,GB,United Kingdom,96,90.783,True,0.9,human_mobility_transport
+mit-dusp-cityscience,US,US,United States,94,88.5,True,632.4,human_mobility_transport
+utrecht-geo,NL,CN,China,93,90.5,False,7811.8,human_mobility_transport
+mpidr,DE,GB,United Kingdom,91,54.963,False,872.2,social_inequality_health
+utrecht-geo,NL,NL,The Netherlands,90,84.333,True,35.2,human_mobility_transport
+cuhk-iseis,HK,HK,Hong Kong,90,84.833,True,14.8,human_mobility_transport
+mpidr,DE,SE,Sweden,84,50.171,False,685.5,demography_migration
+ucsb-spatial,US,US,United States,84,82.333,True,3803.6,human_mobility_transport
+puc-chile-cedeus,CL,CL,Chile,84,81.167,True,2.0,human_mobility_transport
+liverpool-gdsl,GB,GB,United Kingdom,82,74.108,True,287.1,human_mobility_transport
+asu-sparc,US,US,United States,81,78.333,True,3170.1,human_mobility_transport
+melbourne-aurin,AU,AU,Australia,80,71.06,True,466.5,gis_geoai_remote_sensing
+dtu-transport,DK,DK,Denmark,78,73.917,True,11.2,human_mobility_transport
+uva-cus,NL,NL,The Netherlands,71,65.867,True,0.1,urban_planning_sustainability
+nyu-cusp,US,US,United States,71,68.5,True,328.6,human_mobility_transport
+nus-ual,SG,SG,Singapore,69,61.15,True,0.0,urban_planning_sustainability
+edinburgh-geo,GB,GB,United Kingdom,68,65.729,True,534.5,social_inequality_health
+upm-transyt,ES,ES,Spain,62,59.5,True,0.1,human_mobility_transport
+standrews-cpc,GB,GB,United Kingdom,59,49.711,True,565.7,demography_migration
+glasgow-ubdc,GB,GB,United Kingdom,59,58.5,True,556.2,human_mobility_transport
+ucb-iurd,US,US,United States,56,53.7,True,3904.0,human_mobility_transport
+ined-paris,FR,US,United States,54,34.797,False,6165.5,social_inequality_health
+stanford-urban,US,US,United States,54,54.0,True,3909.0,climate_hazards_resilience
+uchicago-csds,US,US,United States,53,53.0,True,957.1,social_inequality_health
+nus-ual,SG,CN,China,53,47.667,False,4489.5,climate_hazards_resilience
+ined-paris,FR,GB,United Kingdom,52,25.005,False,338.7,social_inequality_health
+mpidr,DE,IT,Italy,46,23.153,False,1356.1,social_inequality_health
+turing-urban,GB,GB,United Kingdom,46,42.31,True,0.9,human_mobility_transport
+epfl-lasur-luts,CH,CH,Switzerland,45,39.083,True,78.5,human_mobility_transport
+polimi-dastu,IT,IT,Italy,45,41.5,True,477.0,human_mobility_transport
+harvard-cga-oi,US,US,United States,42,39.767,True,632.4,social_inequality_health
+mpidr,DE,DK,Denmark,42,21.389,False,178.6,demography_migration
+usp-cem,BR,BR,Brazil,42,38.5,True,874.2,human_mobility_transport
+bristol-geog,GB,GB,United Kingdom,41,38.976,True,171.2,social_inequality_health
+mpidr,DE,RU,Russia,41,30.377,False,1629.2,social_inequality_health
+cuhk-iseis,HK,US,United States,41,37.2,False,13114.1,human_mobility_transport
+mit-senseable,US,US,United States,37,31.867,True,632.4,human_mobility_transport
+hku-usi,HK,US,United States,37,26.741,False,13115.9,human_mobility_transport
+mit-dusp-cityscience,US,CN,China,37,33.333,False,10819.7,human_mobility_transport
+helsinki-dgl,FI,FI,Finland,37,34.0,True,1.4,urban_planning_sustainability
+nidi-hague,NL,DE,Germany,36,18.373,False,621.2,demography_migration
+nidi-hague,NL,GB,United Kingdom,36,12.949,False,311.0,social_inequality_health
+mpidr,DE,LT,Lithuania,36,18.797,False,852.1,social_inequality_health
+ced-barcelona,ES,US,United States,35,17.968,False,6478.2,demography_migration
+sciencespo-cities,FR,FR,France,35,29.561,True,0.4,urban_economics_housing
+nidi-hague,NL,US,United States,34,18.824,False,6164.0,social_inequality_health
+mcgill-tram,CA,US,United States,34,26.583,False,788.6,human_mobility_transport
+lse-cities-spatial,GB,GB,United Kingdom,33,30.083,True,0.9,urban_economics_housing
+mpidr,DE,NO,Norway,33,14.812,False,653.2,demography_migration
+oxford-lcds,GB,US,United States,33,22.505,False,5816.1,demography_migration
+mpidr,DE,ES,Spain,32,16.801,False,1925.0,social_inequality_health
+ined-paris,FR,IT,Italy,32,17.983,False,1107.4,social_inequality_health
+ined-paris,FR,ES,Spain,32,11.821,False,1059.3,demography_migration
+upenn-urban,US,US,United States,32,30.0,True,199.3,human_mobility_transport
+tu-delft-urban,NL,CN,China,30,29.5,False,7857.5,urban_planning_sustainability
+santa-fe-institute,US,US,United States,30,27.833,True,2571.0,social_inequality_health
+unam-igg,MX,MX,Mexico,30,29.2,True,0.2,climate_hazards_resilience
+ined-paris,FR,DE,Germany,30,12.16,False,873.0,social_inequality_health
+tu-delft-urban,NL,SE,Sweden,28,26.75,False,1180.2,human_mobility_transport
+vid-iiasa,AT,AT,Austria,28,20.859,True,17.0,demography_migration
+northeastern-netsi,US,US,United States,27,24.45,True,634.4,social_inequality_health
+tsinghua-urban,CN,US,United States,27,19.275,False,11147.4,human_mobility_transport
+uct-acc,ZA,ZA,South Africa,27,19.16,True,1307.1,urban_planning_sustainability
+oxford-lcds,GB,GB,United Kingdom,27,18.438,True,82.9,social_inequality_health
+ced-barcelona,ES,IT,Italy,26,12.993,False,863.6,demography_migration
+ced-barcelona,ES,CO,Colombia,25,19.2,False,8517.8,demography_migration
+mpidr,DE,CN,China,25,17.26,False,7306.2,social_inequality_health
+ced-barcelona,ES,GB,United Kingdom,25,15.343,False,1124.4,demography_migration
+utokyo-csis,JP,CN,China,25,21.619,False,2104.3,human_mobility_transport
+leeds-cdrc,GB,CN,China,24,22.833,False,8012.1,human_mobility_transport
+colmex-cedua,MX,MX,Mexico,23,20.667,True,15.1,demography_migration
+hku-usi,HK,GB,United Kingdom,23,17.617,False,9625.6,human_mobility_transport
+ined-paris,FR,SN,Senegal,23,13.208,False,4210.8,demography_migration
+mpidr,DE,IN,India,23,17.51,False,5867.8,social_inequality_health
+ucl-casa,GB,CN,China,23,21.083,False,8121.7,human_mobility_transport
+ined-paris,FR,SE,Sweden,23,11.356,False,1537.4,demography_migration
+utrecht-geo,NL,US,United States,23,22.0,False,6215.9,human_mobility_transport
+tu-delft-urban,NL,US,United States,22,19.583,False,6170.4,human_mobility_transport
+nidi-hague,NL,BE,Belgium,22,13.887,False,137.9,social_inequality_health
+nidi-hague,NL,IT,Italy,22,9.112,False,1289.2,social_inequality_health
+vid-iiasa,AT,CN,China,21,18.071,False,7451.8,climate_hazards_resilience
+mpidr,DE,NL,The Netherlands,21,10.31,False,518.5,demography_migration
+mpidr,DE,PL,Poland,21,4.61,False,625.3,demography_migration
+southampton-worldpop,GB,GB,United Kingdom,21,18.667,True,111.0,demography_migration
+mpidr,DE,MX,Mexico,21,13.304,False,9569.2,demography_migration
+csh-vienna,AT,US,United States,21,16.726,False,7124.2,urban_economics_housing
+nidi-hague,NL,SE,Sweden,20,6.204,False,1176.9,demography_migration
+kth-urban,SE,CN,China,20,16.667,False,6689.1,human_mobility_transport
+ined-paris,FR,IN,India,20,17.583,False,6582.9,demography_migration
+nidi-hague,NL,FI,Finland,20,6.584,False,1553.8,social_inequality_health
+mpidr,DE,BR,Brazil,20,13.328,False,9616.4,demography_migration
+barcelona-urban-hub,ES,ES,Spain,19,17.583,True,504.3,urban_economics_housing
+mpidr,DE,FR,France,19,5.748,False,892.0,demography_migration
+utoronto-cities,CA,US,United States,19,14.5,False,570.9,human_mobility_transport
+mit-senseable,US,CN,China,19,17.7,False,10819.7,human_mobility_transport
+eth-ivt,CH,CN,China,19,15.7,False,7962.9,human_mobility_transport
+ined-paris,FR,NL,The Netherlands,19,10.045,False,423.7,social_inequality_health
+mpidr,DE,EE,Estonia,18,5.137,False,969.7,social_inequality_health
+ced-barcelona,ES,DE,Germany,18,9.933,False,1492.5,demography_migration
+vid-iiasa,AT,IT,Italy,18,6.72,False,750.7,demography_migration
+columbia-ciesin,US,US,United States,18,15.212,True,328.6,climate_hazards_resilience
+vid-iiasa,AT,DE,Germany,17,8.52,False,537.6,demography_migration
+vid-iiasa,AT,GB,United Kingdom,17,7.159,False,1240.2,demography_migration
+pku-urban,CN,US,United States,17,14.6,False,11147.4,human_mobility_transport
+ined-paris,FR,BF,Burkina Faso,17,14.0,False,4080.3,demography_migration
+liverpool-gdsl,GB,ES,Spain,17,10.678,False,1445.9,demography_migration
+vid-iiasa,AT,ES,Spain,17,11.611,False,1802.7,demography_migration
+nidi-hague,NL,FR,France,16,6.812,False,383.6,demography_migration
+southampton-worldpop,GB,CN,China,16,15.0,False,8232.3,social_inequality_health
+liverpool-gdsl,GB,US,United States,16,13.025,False,5652.6,human_mobility_transport
+sciencespo-cities,FR,IT,Italy,16,11.811,False,1105.1,social_inequality_health
+nidi-hague,NL,CH,Switzerland,16,4.379,False,613.8,demography_migration
+asu-sparc,US,CN,China,16,15.5,False,10464.0,human_mobility_transport
+vid-iiasa,AT,US,United States,16,10.4,False,7131.0,demography_migration
+ined-paris,FR,CA,Canada,16,9.67,False,5647.5,demography_migration
+edinburgh-geo,GB,CN,China,16,15.333,False,7917.5,urban_planning_sustainability
+jrc-ghsl,IT,IT,Italy,16,13.083,True,534.8,human_mobility_transport
+ucl-casa,GB,US,United States,15,11.45,False,5898.7,urban_economics_housing
+tu-delft-urban,NL,GB,United Kingdom,15,10.51,False,313.5,social_inequality_health
+ined-paris,FR,RU,Russia,15,10.117,False,2481.2,demography_migration
+cnrs-geocites,FR,UA,Ukraine,15,11.667,False,2018.1,urban_economics_housing
+ced-barcelona,ES,FR,France,15,5.86,False,818.0,demography_migration
+vid-iiasa,AT,IN,India,15,11.367,False,5566.0,demography_migration
+nus-ual,SG,US,United States,15,11.56,False,15546.5,gis_geoai_remote_sensing
+eth-ivt,CH,DE,Germany,15,11.694,False,670.3,human_mobility_transport
+epfl-lasur-luts,CH,US,United States,15,11.226,False,6563.5,human_mobility_transport
+isi-turin,IT,IT,Italy,15,12.06,True,523.6,social_inequality_health
+mpidr,DE,LV,Latvia,15,3.987,False,816.1,social_inequality_health
+nidi-hague,NL,DK,Denmark,14,2.954,False,673.1,social_inequality_health
+ined-paris,FR,CN,China,14,10.476,False,8192.1,demography_migration
+vid-iiasa,AT,AU,Australia,14,10.034,False,15916.9,demography_migration
+nidi-hague,NL,RU,Russia,14,4.133,False,2197.7,demography_migration
+mpidr,DE,KR,South Korea,14,6.873,False,8078.4,demography_migration
+wuhan-liesmars,CN,US,United States,14,7.75,False,12201.9,climate_hazards_resilience
+csh-vienna,AT,AT,Austria,14,12.2,True,1.4,demography_migration
+eth-ivt,CH,US,United States,14,10.978,False,6653.3,human_mobility_transport
+ucsb-spatial,US,CA,Canada,14,13.5,False,3892.6,human_mobility_transport
+kth-urban,SE,HK,Hong Kong,14,13.0,False,8212.2,human_mobility_transport
+isi-turin,IT,CL,Chile,13,11.75,False,11758.5,human_mobility_transport
+uct-acc,ZA,KE,Kenya,13,8.327,False,4104.4,urban_planning_sustainability
+bristol-geog,GB,US,United States,13,11.833,False,5737.4,urban_economics_housing
+ined-paris,FR,CI,Côte d'Ivoire,13,8.75,False,4883.5,social_inequality_health
+mpidr,DE,JP,Japan,13,5.593,False,8845.7,demography_migration
+oxford-lcds,GB,IT,Italy,13,7.333,False,1509.7,social_inequality_health
+ced-barcelona,ES,SE,Sweden,13,5.468,False,2269.6,demography_migration
+mpidr,DE,UA,Ukraine,13,7.25,False,1308.9,demography_migration
+mit-dusp-cityscience,US,SG,Singapore,12,9.833,False,15133.5,human_mobility_transport
+ined-paris,FR,TH,Thailand,12,10.533,False,9442.9,social_inequality_health
+ined-paris,FR,BE,Belgium,12,5.047,False,257.1,demography_migration
+cnrs-geocites,FR,CA,Canada,12,11.0,False,5647.3,social_inequality_health
+ced-barcelona,ES,BR,Brazil,12,8.033,False,8180.3,demography_migration
+ined-paris,FR,ML,Mali,12,7.417,False,4033.4,social_inequality_health
+nidi-hague,NL,NO,Norway,12,7.104,False,958.0,demography_migration
+mpidr,DE,CO,Colombia,12,6.544,False,9346.2,demography_migration
+standrews-cpc,GB,DE,Germany,12,5.011,False,1127.7,demography_migration
+ined-paris,FR,PL,Poland,12,2.579,False,1363.2,social_inequality_health
+ined-paris,FR,UA,Ukraine,11,5.533,False,2018.3,demography_migration
+ined-paris,FR,FI,Finland,11,8.041,False,1902.6,social_inequality_health
+nidi-hague,NL,UA,Ukraine,11,4.395,False,1822.1,demography_migration
+mpidr,DE,CZ,Czechia,11,2.373,False,471.3,demography_migration
+cnrs-geocites,FR,US,United States,11,8.033,False,6165.3,urban_economics_housing
+jrc-ghsl,IT,ES,Spain,11,7.117,False,1164.1,human_mobility_transport
+ucsb-spatial,US,CN,China,11,9.7,False,9940.8,climate_hazards_resilience
+hku-usi,HK,AU,Australia,11,7.324,False,7386.2,human_mobility_transport
+glasgow-ubdc,GB,CN,China,11,10.5,False,7970.6,urban_planning_sustainability
+unsw-cityfutures,AU,CN,China,11,11.0,False,8967.2,urban_economics_housing
+ced-barcelona,ES,MX,Mexico,11,7.533,False,9477.9,demography_migration
+unsw-cityfutures,AU,GB,United Kingdom,10,4.233,False,16994.0,urban_economics_housing
+isi-turin,IT,US,United States,10,7.583,False,6707.8,social_inequality_health
+nidi-hague,NL,PL,Poland,10,3.426,False,1138.1,demography_migration
+ced-barcelona,ES,IN,India,10,6.25,False,6773.0,demography_migration
+utokyo-csis,JP,TH,Thailand,10,10.0,False,4603.1,climate_hazards_resilience
+ined-paris,FR,PT,Portugal,10,6.374,False,1460.0,social_inequality_health
+ined-paris,FR,UG,Uganda,10,7.958,False,6126.4,social_inequality_health
+ined-paris,FR,MX,Mexico,10,7.033,False,9196.2,social_inequality_health
+vid-iiasa,AT,FR,France,10,5.154,False,1034.9,demography_migration
+ined-paris,FR,MG,Madagascar,10,8.833,False,8826.4,social_inequality_health
+dtu-transport,DK,US,United States,10,8.5,False,6504.0,human_mobility_transport
+epfl-lasur-luts,CH,FR,France,10,6.5,False,412.8,human_mobility_transport
+ined-paris,FR,DK,Denmark,10,3.775,False,1020.6,social_inequality_health
+tu-delft-urban,NL,DE,Germany,10,5.76,False,618.5,human_mobility_transport
+standrews-cpc,GB,FR,France,10,5.178,False,901.1,demography_migration
+utoronto-cities,CA,CN,China,10,9.5,False,10569.9,human_mobility_transport
+standrews-cpc,GB,NL,The Netherlands,9,6.561,False,664.6,social_inequality_health
+lse-cities-spatial,GB,US,United States,9,6.667,False,5898.7,urban_economics_housing
+liverpool-gdsl,GB,CN,China,9,9.0,False,8109.1,urban_economics_housing
+standrews-cpc,GB,SE,Sweden,9,6.783,False,1273.2,demography_migration
+mpidr,DE,HU,Hungary,9,1.506,False,877.9,demography_migration
+bristol-geog,GB,CN,China,9,9.0,False,8246.8,urban_economics_housing
+ined-paris,FR,JP,Japan,9,3.643,False,9710.9,social_inequality_health
+liverpool-gdsl,GB,DE,Germany,9,2.594,False,1099.6,demography_migration
+ined-paris,FR,VE,Venezuela,9,7.7,False,7951.5,demography_migration
+cnrs-geocites,FR,DE,Germany,9,6.95,False,872.6,urban_planning_sustainability
+puc-chile-cedeus,CL,CO,Colombia,9,7.333,False,4248.2,human_mobility_transport
+kth-urban,SE,US,United States,9,5.924,False,6637.1,human_mobility_transport
+sciencespo-cities,FR,GB,United Kingdom,9,6.028,False,343.0,demography_migration
+epfl-lasur-luts,CH,CN,China,9,8.0,False,8135.0,human_mobility_transport
+southampton-worldpop,GB,NG,Nigeria,9,6.833,False,4724.1,climate_hazards_resilience
+mpidr,DE,BE,Belgium,9,3.73,False,638.2,social_inequality_health
+leeds-cdrc,GB,US,United States,9,7.033,False,5732.1,human_mobility_transport
+mcgill-tram,CA,CN,China,9,7.5,False,10450.7,human_mobility_transport
+utrecht-geo,NL,BG,Bulgaria,9,8.125,False,1713.8,human_mobility_transport
+standrews-cpc,GB,FI,Finland,8,6.361,False,1664.8,demography_migration
+utokyo-csis,JP,MM,Myanmar,8,8.0,False,4486.1,human_mobility_transport
+upenn-urban,US,MX,Mexico,8,6.0,False,3230.2,human_mobility_transport
+melbourne-aurin,AU,NZ,New Zealand,8,3.226,False,2572.2,gis_geoai_remote_sensing
+ined-paris,FR,AU,Australia,8,4.886,False,16915.8,social_inequality_health
+ced-barcelona,ES,CA,Canada,8,2.868,False,6040.0,demography_migration
+mit-dusp-cityscience,US,HK,Hong Kong,8,8.0,False,12792.9,human_mobility_transport
+leeds-cdrc,GB,NL,The Netherlands,8,5.5,False,458.0,human_mobility_transport
+standrews-cpc,GB,US,United States,8,6.667,False,5584.7,demography_migration
+nidi-hague,NL,CN,China,8,7.25,False,7855.3,demography_migration
+ced-barcelona,ES,DK,Denmark,8,6.033,False,1750.0,social_inequality_health
+cuhk-iseis,HK,AU,Australia,8,6.2,False,7384.7,climate_hazards_resilience
+cnrs-geocites,FR,CN,China,8,6.2,False,8191.7,urban_planning_sustainability
+ced-barcelona,ES,JP,Japan,8,3.908,False,10412.2,demography_migration
+turing-urban,GB,US,United States,8,5.976,False,5898.7,human_mobility_transport
+nidi-hague,NL,ES,Spain,8,3.037,False,1433.1,demography_migration
+ined-paris,FR,CH,Switzerland,8,3.617,False,435.9,social_inequality_health
+cnrs-geocites,FR,IT,Italy,8,7.333,False,1107.7,urban_planning_sustainability
+ined-paris,FR,NO,Norway,8,1.636,False,1335.2,social_inequality_health
+cnrs-geocites,FR,GB,United Kingdom,8,6.833,False,338.2,urban_planning_sustainability
+mpidr,DE,AU,Australia,8,4.417,False,16109.6,climate_hazards_resilience
+mpidr,DE,CA,Canada,8,2.344,False,5967.5,demography_migration
+cnrs-geocites,FR,IN,India,8,8.0,False,6582.7,urban_planning_sustainability
+ced-barcelona,ES,AR,Argentina,8,4.75,False,10472.5,social_inequality_health
+ced-barcelona,ES,PT,Portugal,8,5.075,False,1003.0,demography_migration
+hku-usi,HK,SG,Singapore,8,3.924,False,2584.2,human_mobility_transport
+polimi-dastu,IT,US,United States,8,6.75,False,6792.5,human_mobility_transport
+nidi-hague,NL,AU,Australia,8,2.081,False,16675.8,demography_migration
+liverpool-gdsl,GB,MX,Mexico,8,5.278,False,8680.2,human_mobility_transport
+dtu-transport,DK,DE,Germany,8,5.667,False,365.8,human_mobility_transport
+mit-senseable,US,NL,The Netherlands,8,5.0,False,5558.5,human_mobility_transport
+dtu-transport,DK,CN,China,8,7.5,False,7179.8,human_mobility_transport
+utokyo-csis,JP,US,United States,8,6.0,False,10905.3,human_mobility_transport
+ined-paris,FR,MW,Malawi,8,4.958,False,7646.2,social_inequality_health
+cnrs-geocites,FR,NL,The Netherlands,7,4.7,False,423.1,gis_geoai_remote_sensing
+tu-delft-urban,NL,ES,Spain,7,4.843,False,1428.1,human_mobility_transport
+vid-iiasa,AT,TH,Thailand,7,4.212,False,8446.5,climate_hazards_resilience
+mit-senseable,US,SG,Singapore,7,5.25,False,15133.5,human_mobility_transport
+unsw-cityfutures,AU,US,United States,7,2.308,False,15710.7,urban_economics_housing
+isi-turin,IT,GB,United Kingdom,7,3.06,False,918.4,social_inequality_health
+asu-sparc,US,CA,Canada,7,6.5,False,3349.9,human_mobility_transport
+nidi-hague,NL,AT,Austria,7,1.137,False,960.1,demography_migration
+ined-paris,FR,CO,Colombia,7,3.283,False,8634.2,demography_migration
+ined-paris,FR,KE,Kenya,7,3.208,False,6485.3,demography_migration
+utrecht-geo,NL,DE,Germany,7,6.125,False,565.3,human_mobility_transport
+tu-delft-urban,NL,IT,Italy,7,4.176,False,1280.6,social_inequality_health
+southampton-worldpop,GB,NA,Namibia,7,6.5,False,8368.4,human_mobility_transport
+cnrs-geocites,FR,ES,Spain,7,5.5,False,1059.8,demography_migration
+vid-iiasa,AT,PK,Pakistan,7,4.617,False,5103.3,demography_migration
+leeds-cdrc,GB,AU,Australia,7,4.783,False,16949.7,human_mobility_transport
+nus-ual,SG,NL,The Netherlands,7,5.833,False,10500.0,gis_geoai_remote_sensing
+nidi-hague,NL,MX,Mexico,7,7.0,False,9191.2,social_inequality_health
+mpidr,DE,CL,Chile,7,4.778,False,12527.6,demography_migration
+oxford-oii,GB,US,United States,7,5.083,False,5816.1,urban_economics_housing
+vid-iiasa,AT,JP,Japan,7,3.712,False,9145.8,demography_migration
+cnr-isti-kdd,IT,IT,Italy,7,5.033,True,263.4,human_mobility_transport
+ced-barcelona,ES,CL,Chile,7,4.867,False,11161.2,social_inequality_health
+mit-senseable,US,SE,Sweden,7,7.0,False,6025.0,human_mobility_transport
+epfl-lasur-luts,CH,GB,United Kingdom,7,5.75,False,741.1,climate_hazards_resilience
+sciencespo-cities,FR,US,United States,7,4.917,False,6165.6,urban_economics_housing
+hku-usi,HK,IN,India,7,3.041,False,3757.1,climate_hazards_resilience
+oxford-lcds,GB,SE,Sweden,7,2.472,False,1470.6,demography_migration
+standrews-cpc,GB,CN,China,7,7.0,False,7869.6,demography_migration
+liverpool-gdsl,GB,UA,Ukraine,7,3.361,False,2297.3,demography_migration
+nus-ual,SG,HK,Hong Kong,7,4.5,False,2595.9,climate_hazards_resilience
+tu-delft-urban,NL,FI,Finland,6,6.0,False,1556.3,social_inequality_health
+barcelona-urban-hub,ES,US,United States,6,4.583,False,6489.1,urban_economics_housing
+ined-paris,FR,IE,Ireland,6,2.126,False,778.4,social_inequality_health
+eth-ivt,CH,GB,United Kingdom,6,3.278,False,776.9,human_mobility_transport
+bristol-geog,GB,NL,The Netherlands,6,5.143,False,523.4,social_inequality_health
+cnrs-geocites,FR,RU,Russia,6,3.167,False,2480.9,demography_migration
+ifisc-palma,ES,ES,Spain,6,4.033,True,549.3,urban_economics_housing
+leeds-cdrc,GB,CO,Colombia,6,3.917,False,8453.2,human_mobility_transport
+vid-iiasa,AT,CZ,Czechia,6,1.657,False,265.1,demography_migration
+nidi-hague,NL,HU,Hungary,6,1.001,False,1171.6,social_inequality_health
+santa-fe-institute,US,IN,India,6,4.833,False,12855.1,urban_planning_sustainability
+uchicago-csds,US,IN,India,6,5.5,False,12025.0,urban_planning_sustainability
+utrecht-geo,NL,SE,Sweden,6,3.333,False,1139.0,human_mobility_transport
+jrc-ghsl,IT,US,United States,6,3.583,False,6734.8,climate_hazards_resilience
+mpidr,DE,BG,Bulgaria,6,1.46,False,1506.8,demography_migration
+vid-iiasa,AT,HU,Hungary,6,0.928,False,210.4,demography_migration
+harvard-cga-oi,US,CN,China,6,5.1,False,10819.7,social_inequality_health
+dtu-transport,DK,SG,Singapore,6,6.0,False,9973.2,human_mobility_transport
+vid-iiasa,AT,NO,Norway,6,1.12,False,1366.2,demography_migration
+melbourne-aurin,AU,CN,China,6,5.5,False,9138.0,human_mobility_transport
+mit-senseable,US,AE,United Arab Emirates,6,4.167,False,10716.0,climate_hazards_resilience
+leeds-cdrc,GB,CA,Canada,6,5.2,False,5173.4,human_mobility_transport
+ucsb-spatial,US,AU,Australia,6,5.2,False,12219.7,human_mobility_transport
+ced-barcelona,ES,AU,Australia,6,2.1,False,17079.7,demography_migration
+ced-barcelona,ES,NL,The Netherlands,6,0.985,False,1227.2,demography_migration
+vid-iiasa,AT,SE,Sweden,6,2.167,False,1257.5,demography_migration
+utrecht-geo,NL,HK,Hong Kong,6,5.0,False,9268.2,human_mobility_transport
+kth-urban,SE,CA,Canada,6,5.0,False,5993.6,climate_hazards_resilience
+eth-ivt,CH,ES,Spain,6,4.611,False,1247.0,human_mobility_transport
+southampton-worldpop,GB,KE,Kenya,6,4.625,False,6832.3,human_mobility_transport
+utrecht-geo,NL,GB,United Kingdom,6,3.5,False,366.8,human_mobility_transport
+ced-barcelona,ES,CZ,Czechia,6,1.242,False,1347.8,demography_migration
+oxford-lcds,GB,NL,The Netherlands,6,2.462,False,425.7,demography_migration
+nyu-cusp,US,JP,Japan,6,5.5,False,10847.6,human_mobility_transport
+oxford-lcds,GB,JP,Japan,6,1.522,False,9580.6,demography_migration
+cuhk-iseis,HK,JP,Japan,6,5.167,False,2887.5,urban_planning_sustainability
+vid-iiasa,AT,PL,Poland,6,0.986,False,572.1,demography_migration
+southampton-worldpop,GB,GH,Ghana,6,6.0,False,5042.1,social_inequality_health
+nidi-hague,NL,KR,South Korea,6,0.881,False,8610.3,urban_planning_sustainability
+oxford-lcds,GB,MX,Mexico,6,4.3,False,8846.4,demography_migration
+oxford-lcds,GB,DE,Germany,6,2.917,False,1002.9,social_inequality_health
+ced-barcelona,ES,FI,Finland,6,2.517,False,2595.4,demography_migration
+mpidr,DE,IL,Israel,6,3.37,False,3082.2,demography_migration
+isi-turin,IT,CO,Colombia,6,3.917,False,8998.7,human_mobility_transport
+isi-turin,IT,ES,Spain,6,2.667,False,1063.0,social_inequality_health
+epfl-lasur-luts,CH,ES,Spain,6,4.333,False,1073.5,human_mobility_transport
+hku-usi,HK,MO,Macao,6,1.833,False,60.7,urban_planning_sustainability
+nidi-hague,NL,IN,India,6,5.25,False,6400.4,social_inequality_health
+leeds-cdrc,GB,VN,Vietnam,6,6.0,False,9211.5,urban_economics_housing
+oxford-lcds,GB,FI,Finland,6,1.95,False,1862.3,demography_migration
+liverpool-gdsl,GB,CL,Chile,6,4.667,False,11643.5,human_mobility_transport
+cuhk-iseis,HK,MO,Macao,6,3.333,False,65.5,human_mobility_transport
+mpidr,DE,RO,Romania,6,1.017,False,1469.6,demography_migration
+ucb-iurd,US,CA,Canada,6,5.5,False,3903.6,urban_planning_sustainability
+vid-iiasa,AT,PH,Philippines,5,1.284,False,9860.9,climate_hazards_resilience
+vid-iiasa,AT,EG,Egypt,5,2.617,False,2366.5,demography_migration
+vid-iiasa,AT,KR,South Korea,5,4.0,False,8287.2,demography_migration
+tsinghua-urban,CN,AU,Australia,5,2.65,False,9008.4,climate_hazards_resilience
+uva-cus,NL,CN,China,5,5.0,False,7803.2,social_inequality_health
+lse-cities-spatial,GB,DE,Germany,5,2.783,False,931.9,urban_economics_housing
+ined-paris,FR,NG,Nigeria,5,3.667,False,4457.0,social_inequality_health
+edinburgh-geo,GB,ES,Spain,5,4.062,False,1727.8,social_inequality_health
+nidi-hague,NL,EE,Estonia,5,0.895,False,1510.1,demography_migration
+wuhan-liesmars,CN,DE,Germany,5,1.243,False,8032.0,climate_hazards_resilience
+eth-ivt,CH,NL,The Netherlands,5,3.833,False,615.2,human_mobility_transport
+jrc-ghsl,IT,CN,China,5,4.333,False,8070.1,climate_hazards_resilience
+southampton-worldpop,GB,MW,Malawi,5,1.992,False,7982.3,climate_hazards_resilience
+nidi-hague,NL,BG,Bulgaria,5,3.333,False,1762.0,demography_migration
+ucl-casa,GB,AU,Australia,5,3.7,False,16981.4,urban_economics_housing
+nidi-hague,NL,MA,Morocco,5,2.2,False,2200.6,demography_migration
+nidi-hague,NL,TR,Turkey,5,1.833,False,2545.5,demography_migration
+mpidr,DE,AT,Austria,5,0.537,False,716.1,social_inequality_health
+eth-ivt,CH,ID,Indonesia,5,5.0,False,11137.3,human_mobility_transport
+southampton-worldpop,GB,IN,India,5,3.667,False,6810.2,social_inequality_health
+southampton-worldpop,GB,US,United States,5,3.25,False,5835.1,social_inequality_health
+unam-igg,MX,BR,Brazil,5,5.0,False,6830.8,climate_hazards_resilience
+mpidr,DE,GT,Guatemala,5,4.5,False,9497.4,demography_migration
+leeds-cdrc,GB,BD,Bangladesh,5,4.5,False,8026.7,human_mobility_transport
+wuhan-liesmars,CN,PK,Pakistan,5,5.0,False,3947.6,climate_hazards_resilience
+mpidr,DE,PS,Palestine,5,3.25,False,3082.5,demography_migration
+turing-urban,GB,IT,Italy,5,2.81,False,1433.7,human_mobility_transport
+ucl-casa,GB,CA,Canada,5,3.45,False,5360.7,human_mobility_transport
+santa-fe-institute,US,AT,Austria,5,4.5,False,9075.9,social_inequality_health
+urv-complex,ES,ES,Spain,5,4.5,True,423.9,social_inequality_health
+ced-barcelona,ES,AT,Austria,5,1.867,False,1348.3,social_inequality_health
+eth-ivt,CH,SG,Singapore,5,5.0,False,10300.7,human_mobility_transport
+ined-paris,FR,TR,Turkey,5,3.7,False,2573.6,demography_migration
+leeds-cdrc,GB,SE,Sweden,5,2.5,False,1343.2,human_mobility_transport
+mcgill-tram,CA,VN,Vietnam,5,4.5,False,12618.6,urban_planning_sustainability
+polimi-dastu,IT,GB,United Kingdom,5,3.583,False,958.8,urban_economics_housing
+sciencespo-cities,FR,IN,India,5,4.5,False,6586.4,urban_planning_sustainability
+ined-paris,FR,AR,Argentina,5,2.25,False,11058.5,demography_migration
+oxford-lcds,GB,BR,Brazil,5,2.345,False,8755.9,demography_migration
+mit-senseable,US,BR,Brazil,5,3.5,False,6888.5,human_mobility_transport
+mit-dusp-cityscience,US,ES,Spain,5,3.625,False,5473.5,human_mobility_transport
+utrecht-geo,NL,IN,India,5,5.0,False,6344.3,human_mobility_transport
+utrecht-geo,NL,BD,Bangladesh,5,4.333,False,7638.1,human_mobility_transport
+liverpool-gdsl,GB,IT,Italy,5,0.761,False,1719.1,demography_migration
+southampton-worldpop,GB,ZM,Zambia,5,4.0,False,7918.5,climate_hazards_resilience
+oxford-lcds,GB,CO,Colombia,5,3.433,False,8428.5,urban_economics_housing
+ined-paris,FR,AT,Austria,5,1.917,False,1031.4,demography_migration
+isi-turin,IT,FR,France,5,2.226,False,583.8,social_inequality_health
+ucl-casa,GB,CO,Colombia,5,4.333,False,8500.4,human_mobility_transport
+hku-usi,HK,CA,Canada,5,2.491,False,12422.9,urban_economics_housing
+unsw-cityfutures,AU,CA,Canada,5,2.325,False,15864.2,urban_economics_housing
+oxford-lcds,GB,DK,Denmark,5,2.495,False,1006.6,demography_migration
+utrecht-geo,NL,CA,Canada,5,4.5,False,5658.6,human_mobility_transport
+leeds-cdrc,GB,ID,Indonesia,5,5.0,False,11764.2,human_mobility_transport
+hku-usi,HK,BR,Brazil,5,0.942,False,17997.8,climate_hazards_resilience
+hku-usi,HK,KR,South Korea,5,4.167,False,2095.2,social_inequality_health
+ced-barcelona,ES,CN,China,5,5.0,False,8780.6,demography_migration
+vid-iiasa,AT,UA,Ukraine,5,1.861,False,1058.6,demography_migration
+utrecht-geo,NL,ID,Indonesia,5,5.0,False,11349.8,human_mobility_transport
+southampton-worldpop,GB,CM,Cameroon,5,5.0,False,5367.1,demography_migration
+glasgow-ubdc,GB,KE,Kenya,5,2.833,False,7354.8,urban_planning_sustainability
+vid-iiasa,AT,ID,Indonesia,4,2.212,False,10554.9,urban_economics_housing
+tu-delft-urban,NL,EE,Estonia,4,2.75,False,1512.2,social_inequality_health
+lse-cities-spatial,GB,CN,China,4,4.0,False,8121.7,urban_economics_housing
+eth-ivt,CH,JP,Japan,4,3.2,False,9584.1,human_mobility_transport
+lse-cities-spatial,GB,IT,Italy,4,1.95,False,1433.7,urban_economics_housing
+tu-delft-urban,NL,NZ,New Zealand,4,4.0,False,18619.3,human_mobility_transport
+melbourne-aurin,AU,SG,Singapore,4,2.583,False,6055.8,gis_geoai_remote_sensing
+nidi-hague,NL,MD,Moldova,4,1.825,False,1848.1,social_inequality_health
+nidi-hague,NL,RO,Romania,4,1.075,False,1813.2,demography_migration
+mpidr,DE,PT,Portugal,4,0.823,False,2345.6,demography_migration
+utrecht-geo,NL,BR,Brazil,4,4.0,False,9107.3,climate_hazards_resilience
+uct-acc,ZA,UG,Uganda,4,3.5,False,4085.5,urban_planning_sustainability
+tsinghua-urban,CN,EG,Egypt,4,2.167,False,7539.1,gis_geoai_remote_sensing
+nus-ual,SG,MM,Myanmar,4,2.341,False,2447.4,climate_hazards_resilience
+cnr-isti-kdd,IT,US,United States,4,2.533,False,6969.5,human_mobility_transport
+oxford-oii,GB,GB,United Kingdom,4,3.333,True,82.9,urban_economics_housing
+mpidr,DE,GH,Ghana,4,2.5,False,5508.9,demography_migration
+uct-acc,ZA,GB,United Kingdom,4,1.583,False,9675.3,climate_hazards_resilience
+cuhk-iseis,HK,GB,United Kingdom,4,1.867,False,9627.4,urban_planning_sustainability
+eth-ivt,CH,HK,Hong Kong,4,3.167,False,9290.3,human_mobility_transport
+stanford-urban,US,IN,India,4,3.5,False,12396.5,climate_hazards_resilience
+nyu-cusp,US,IE,Ireland,4,4.0,False,5114.5,gis_geoai_remote_sensing
+uct-acc,ZA,ZM,Zambia,4,2.077,False,2287.1,urban_planning_sustainability
+kth-urban,SE,RW,Rwanda,4,4.0,False,6894.8,climate_hazards_resilience
+melbourne-aurin,AU,DE,Germany,4,2.833,False,15972.9,climate_hazards_resilience
+melbourne-aurin,AU,GB,United Kingdom,4,1.5,False,16903.8,climate_hazards_resilience
+ucb-iurd,US,CN,China,4,3.2,False,9498.5,human_mobility_transport
+wuhan-liesmars,CN,IT,Italy,4,0.8,False,8666.9,climate_hazards_resilience
+cnrs-geocites,FR,HK,Hong Kong,4,3.0,False,9610.5,urban_planning_sustainability
+usp-cem,BR,GB,United Kingdom,4,2.167,False,9496.7,human_mobility_transport
+lse-cities-spatial,GB,ET,Ethiopia,4,4.0,False,5897.3,urban_planning_sustainability
+puc-chile-cedeus,CL,US,United States,4,2.393,False,8071.5,human_mobility_transport
+cnrs-geocites,FR,MA,Morocco,4,3.5,False,1826.9,urban_planning_sustainability
+nidi-hague,NL,PT,Portugal,4,1.093,False,1813.1,demography_migration
+mit-dusp-cityscience,US,AD,Andorra,4,4.0,False,5763.1,social_inequality_health
+nus-ual,SG,DE,Germany,4,3.333,False,9923.4,gis_geoai_remote_sensing
+glasgow-ubdc,GB,US,United States,4,4.0,False,5507.9,climate_hazards_resilience
+nyu-cusp,US,BR,Brazil,4,4.0,False,6834.1,gis_geoai_remote_sensing
+ucl-casa,GB,SG,Singapore,4,1.917,False,10855.3,spatial_complexity_networks
+mpidr,DE,NZ,New Zealand,4,0.614,False,18097.7,demography_migration
+sciencespo-cities,FR,AT,Austria,4,1.644,False,1034.0,urban_economics_housing
+sciencespo-cities,FR,ES,Spain,4,1.144,False,1052.5,urban_economics_housing
+mpidr,DE,SN,Senegal,4,2.75,False,5076.1,human_mobility_transport
+melbourne-aurin,AU,IN,India,4,2.476,False,10206.0,human_mobility_transport
+wuhan-liesmars,CN,HK,Hong Kong,4,1.5,False,910.5,climate_hazards_resilience
+northeastern-netsi,US,CN,China,4,4.0,False,10821.9,social_inequality_health
+vid-iiasa,AT,MX,Mexico,4,2.583,False,10158.6,demography_migration
+oxford-lcds,GB,KR,South Korea,4,1.379,False,8888.4,demography_migration
+mpidr,DE,PE,Peru,4,1.694,False,11041.3,social_inequality_health
+melbourne-aurin,AU,US,United States,4,2.643,False,16383.8,human_mobility_transport
+southampton-worldpop,GB,CD,Democratic Republic of the Congo,4,2.833,False,6345.3,urban_planning_sustainability
+polimi-dastu,IT,FR,France,4,2.167,False,639.6,urban_planning_sustainability
+epfl-lasur-luts,CH,CA,Canada,4,2.333,False,6055.3,human_mobility_transport
+ucb-iurd,US,CO,Colombia,4,3.25,False,6113.3,human_mobility_transport
+nus-ual,SG,AU,Australia,4,2.667,False,6211.0,demography_migration
+upenn-urban,US,CN,China,4,4.0,False,11043.8,human_mobility_transport
+ined-paris,FR,LU,Luxembourg,4,2.226,False,282.8,social_inequality_health
+harvard-cga-oi,US,BR,Brazil,4,3.1,False,6888.5,social_inequality_health
+tu-delft-urban,NL,PL,Poland,4,4.0,False,1135.3,human_mobility_transport
+nus-ual,SG,KH,Cambodia,4,3.091,False,1147.1,urban_economics_housing
+unsw-cityfutures,AU,IN,India,4,2.45,False,10428.2,human_mobility_transport
+ced-barcelona,ES,KR,South Korea,4,0.826,False,9598.5,demography_migration
+ifisc-palma,ES,US,United States,4,2.7,False,6617.2,human_mobility_transport
+cuhk-iseis,HK,KR,South Korea,4,2.0,False,2091.8,social_inequality_health
+mpidr,DE,ZA,South Africa,4,2.417,False,9010.2,social_inequality_health
+ucl-casa,GB,MX,Mexico,4,3.333,False,8928.9,human_mobility_transport
+jrc-ghsl,IT,DE,Germany,4,1.95,False,823.1,urban_economics_housing
+tu-delft-urban,NL,BE,Belgium,4,2.5,False,130.1,human_mobility_transport
+ced-barcelona,ES,CR,Costa Rica,4,2.667,False,8976.0,demography_migration
+oxford-lcds,GB,ES,Spain,4,1.295,False,1274.3,social_inequality_health
+liverpool-gdsl,GB,CZ,Czechia,4,0.861,False,1249.8,demography_migration
+mpidr,DE,CH,Switzerland,4,0.613,False,860.1,social_inequality_health
+tu-delft-urban,NL,AU,Australia,4,3.0,False,16674.8,human_mobility_transport
+columbia-ciesin,US,EC,Ecuador,4,3.2,False,4575.6,climate_hazards_resilience
+nus-ual,SG,GB,United Kingdom,4,2.083,False,10855.5,urban_planning_sustainability
+nidi-hague,NL,SR,Suriname,4,2.533,False,7450.5,demography_migration
+puc-chile-cedeus,CL,AU,Australia,4,2.643,False,11322.8,human_mobility_transport
+ucb-iurd,US,BR,Brazil,4,3.25,False,9765.0,social_inequality_health
+ced-barcelona,ES,UY,Uruguay,4,2.5,False,10357.9,demography_migration
+ined-paris,FR,SI,Slovenia,4,0.379,False,963.4,social_inequality_health
+leeds-cdrc,GB,DK,Denmark,4,4.0,False,928.2,human_mobility_transport
+ined-paris,FR,AE,United Arab Emirates,4,4.0,False,5238.0,demography_migration
+tsinghua-urban,CN,IN,India,4,1.367,False,3776.5,climate_hazards_resilience
+jrc-ghsl,IT,FR,France,4,1.117,False,580.3,human_mobility_transport
+tsinghua-urban,CN,BR,Brazil,4,0.992,False,16932.2,climate_hazards_resilience
+ined-paris,FR,RO,Romania,4,1.0,False,1867.5,demography_migration
+oxford-lcds,GB,RU,Russia,4,1.495,False,2559.0,demography_migration
+hku-usi,HK,MY,Malaysia,4,1.466,False,2516.8,urban_planning_sustainability
+ifisc-palma,ES,GB,United Kingdom,4,3.2,False,1343.9,spatial_complexity_networks
+hku-usi,HK,UA,Ukraine,4,1.7,False,7677.5,human_mobility_transport
+hku-usi,HK,RU,Russia,4,1.7,False,7142.3,human_mobility_transport
+nus-ual,SG,JP,Japan,4,1.976,False,5322.5,gis_geoai_remote_sensing
+jrc-ghsl,IT,PL,Poland,4,1.783,False,1151.3,urban_economics_housing
+mcgill-tram,CA,GB,United Kingdom,4,2.833,False,5222.1,social_inequality_health
+liverpool-gdsl,GB,AU,Australia,4,2.417,False,17052.7,human_mobility_transport
+epfl-lasur-luts,CH,GR,Greece,4,2.833,False,1690.9,human_mobility_transport
+ined-paris,FR,TZ,Tanzania,4,1.042,False,6928.4,urban_economics_housing
+csh-vienna,AT,HU,Hungary,4,3.2,False,214.2,human_mobility_transport
+mit-dusp-cityscience,US,MX,Mexico,4,3.5,False,3663.4,human_mobility_transport
+tu-delft-urban,NL,LT,Lithuania,4,3.5,False,1414.9,urban_planning_sustainability
+standrews-cpc,GB,CH,Switzerland,4,2.033,False,1258.2,demography_migration
+liverpool-gdsl,GB,PL,Poland,4,1.361,False,1609.4,demography_migration
+nus-ual,SG,BR,Brazil,4,4.0,False,16527.0,social_inequality_health
+ced-barcelona,ES,IE,Ireland,4,3.2,False,1456.7,social_inequality_health
+glasgow-ubdc,GB,NG,Nigeria,4,2.5,False,5305.4,urban_planning_sustainability
+helsinki-dgl,FI,GB,United Kingdom,4,2.5,False,1821.2,human_mobility_transport
+polimi-dastu,IT,NL,The Netherlands,4,2.333,False,829.7,climate_hazards_resilience
+liverpool-gdsl,GB,AR,Argentina,4,1.278,False,11146.2,human_mobility_transport
+mit-senseable,US,IT,Italy,4,2.2,False,6586.9,human_mobility_transport
+ined-paris,FR,PF,French Polynesia,4,3.5,False,15709.2,demography_migration
+ucl-casa,GB,FR,France,3,2.5,False,343.5,urban_economics_housing
+utrecht-geo,NL,IT,Italy,3,1.458,False,1262.1,urban_economics_housing
+southampton-worldpop,GB,AF,Afghanistan,3,1.667,False,5807.0,gis_geoai_remote_sensing
+northeastern-netsi,US,GB,United Kingdom,3,0.95,False,5264.7,spatial_complexity_networks
+cnrs-geocites,FR,ZA,South Africa,3,3.0,False,8689.0,urban_planning_sustainability
+turing-urban,GB,BR,Brazil,3,3.0,False,8793.3,urban_economics_housing
+ined-paris,FR,PK,Pakistan,3,1.583,False,6124.2,demography_migration
+asu-sparc,US,MX,Mexico,3,2.5,False,2005.9,gis_geoai_remote_sensing
+hku-usi,HK,GH,Ghana,3,1.268,False,12236.6,human_mobility_transport
+hku-usi,HK,NG,Nigeria,3,0.359,False,11303.6,human_mobility_transport
+uct-acc,ZA,ET,Ethiopia,3,2.333,False,5236.7,urban_planning_sustainability
+uct-acc,ZA,ZW,Zimbabwe,3,0.91,False,2187.4,urban_planning_sustainability
+nidi-hague,NL,LT,Lithuania,3,0.362,False,1415.9,social_inequality_health
+nidi-hague,NL,LV,Latvia,3,0.362,False,1382.1,social_inequality_health
+mpidr,DE,SI,Slovenia,3,0.291,False,909.0,demography_migration
+cnrs-geocites,FR,PT,Portugal,3,2.333,False,1460.5,climate_hazards_resilience
+ined-paris,FR,MA,Morocco,3,2.5,False,1826.3,demography_migration
+ined-paris,FR,DZ,Algeria,3,1.7,False,1354.5,demography_migration
+nidi-hague,NL,CZ,Czechia,3,0.495,False,740.1,social_inequality_health
+turing-urban,GB,NZ,New Zealand,3,2.0,False,18813.8,demography_migration
+wuhan-liesmars,CN,SY,Syria,3,2.0,False,7170.6,climate_hazards_resilience
+tsinghua-urban,CN,ZA,South Africa,3,0.792,False,11664.1,gis_geoai_remote_sensing
+uva-cus,NL,SE,Sweden,3,1.75,False,1125.4,demography_migration
+ined-paris,FR,EC,Ecuador,3,1.75,False,9363.9,demography_migration
+liverpool-gdsl,GB,NL,The Netherlands,3,2.5,False,540.0,urban_planning_sustainability
+southampton-worldpop,GB,NP,Nepal,3,0.867,False,7436.9,climate_hazards_resilience
+wuhan-liesmars,CN,ID,Indonesia,3,0.726,False,4165.8,climate_hazards_resilience
+columbia-ciesin,US,KE,Kenya,3,2.0,False,11841.4,human_mobility_transport
+vid-iiasa,AT,SI,Slovenia,3,0.629,False,264.2,urban_planning_sustainability
+vid-iiasa,AT,BG,Bulgaria,3,0.445,False,806.2,demography_migration
+kth-urban,SE,PT,Portugal,3,0.758,False,2989.8,human_mobility_transport
+uva-cus,NL,GH,Ghana,3,3.0,False,5225.3,urban_planning_sustainability
+vid-iiasa,AT,RU,Russia,3,2.5,False,1680.4,demography_migration
+sciencespo-cities,FR,CN,China,3,2.5,False,8198.3,urban_economics_housing
+cnrs-geocites,FR,BE,Belgium,3,3.0,False,256.5,urban_planning_sustainability
+tu-delft-urban,NL,DK,Denmark,3,1.5,False,675.2,human_mobility_transport
+eth-ivt,CH,AT,Austria,3,3.0,False,592.3,human_mobility_transport
+barcelona-urban-hub,ES,EC,Ecuador,3,3.0,False,9248.8,urban_economics_housing
+ced-barcelona,ES,CU,Cuba,3,0.667,False,7885.9,social_inequality_health
+epfl-lasur-luts,CH,BE,Belgium,3,2.25,False,508.4,human_mobility_transport
+turing-urban,GB,FR,France,3,1.643,False,343.5,human_mobility_transport
+utokyo-csis,JP,ID,Indonesia,3,1.286,False,5785.4,gis_geoai_remote_sensing
+colmex-cedua,MX,US,United States,3,1.167,False,3044.6,demography_migration
+ined-paris,FR,KR,South Korea,3,2.045,False,8961.9,demography_migration
+vid-iiasa,AT,CA,Canada,3,0.879,False,6574.6,demography_migration
+nidi-hague,NL,LU,Luxembourg,3,0.293,False,302.9,demography_migration
+mit-senseable,US,HK,Hong Kong,3,2.25,False,12792.9,urban_planning_sustainability
+lse-cities-spatial,GB,ES,Spain,3,1.45,False,1263.6,urban_economics_housing
+mpidr,DE,PR,Puerto Rico,3,2.0,False,7607.5,demography_migration
+turing-urban,GB,AU,Australia,3,3.0,False,16981.4,human_mobility_transport
+standrews-cpc,GB,AU,Australia,3,0.561,False,16861.8,demography_migration
+oxford-oii,GB,CN,China,3,2.25,False,8158.3,urban_economics_housing
+columbia-ciesin,US,ET,Ethiopia,3,2.5,False,11207.4,demography_migration
+cnrs-geocites,FR,JP,Japan,3,2.333,False,9710.3,urban_economics_housing
+cuhk-iseis,HK,SG,Singapore,3,2.5,False,2587.2,urban_planning_sustainability
+mpidr,DE,BY,Belarus,3,1.417,False,1006.3,social_inequality_health
+ined-paris,FR,LT,Lithuania,3,1.45,False,1690.9,social_inequality_health
+liverpool-gdsl,GB,SE,Sweden,3,1.417,False,1445.0,demography_migration
+wuhan-liesmars,CN,MO,Macao,3,1.167,False,938.6,climate_hazards_resilience
+mpidr,DE,IS,Iceland,3,0.477,False,2202.6,demography_migration
+ined-paris,FR,BR,Brazil,3,0.95,False,8731.6,demography_migration
+standrews-cpc,GB,BE,Belgium,3,1.311,False,772.5,demography_migration
+vid-iiasa,AT,FI,Finland,3,2.25,False,1453.9,demography_migration
+isi-turin,IT,CN,China,3,3.0,False,8178.8,social_inequality_health
+ucb-iurd,US,KR,South Korea,3,2.2,False,9035.4,social_inequality_health
+uchicago-csds,US,GB,United Kingdom,3,3.0,False,6356.8,urban_economics_housing
+oxford-oii,GB,KE,Kenya,3,1.7,False,6892.4,urban_economics_housing
+southampton-worldpop,GB,CO,Colombia,3,2.167,False,8400.8,human_mobility_transport
+southampton-worldpop,GB,MZ,Mozambique,3,0.658,False,9174.6,urban_planning_sustainability
+upm-transyt,ES,MZ,Mozambique,3,3.0,False,8279.2,human_mobility_transport
+nus-ual,SG,PH,Philippines,3,0.924,False,2395.7,climate_hazards_resilience
+nus-ual,SG,TH,Thailand,3,0.924,False,1431.0,climate_hazards_resilience
+nus-ual,SG,ID,Indonesia,3,1.424,False,895.9,climate_hazards_resilience
+uct-acc,ZA,RW,Rwanda,3,1.167,False,3757.3,urban_planning_sustainability
+tu-delft-urban,NL,PT,Portugal,3,2.143,False,1809.7,social_inequality_health
+wuhan-liesmars,CN,ES,Spain,3,0.443,False,9864.4,climate_hazards_resilience
+wuhan-liesmars,CN,IN,India,3,0.41,False,3571.5,climate_hazards_resilience
+wuhan-liesmars,CN,FR,France,3,0.633,False,8907.9,social_inequality_health
+ined-paris,FR,HU,Hungary,3,0.879,False,1241.9,social_inequality_health
+oxford-lcds,GB,IN,India,3,3.0,False,6782.5,demography_migration
+ced-barcelona,ES,PL,Poland,3,0.893,False,1861.3,urban_economics_housing
+epfl-lasur-luts,CH,DE,Germany,3,2.25,False,827.3,human_mobility_transport
+cnr-isti-kdd,IT,GB,United Kingdom,3,1.833,False,1169.8,human_mobility_transport
+liverpool-gdsl,GB,FR,France,3,0.792,False,627.9,human_mobility_transport
+liverpool-gdsl,GB,JP,Japan,3,0.792,False,9479.7,human_mobility_transport
+utokyo-csis,JP,HK,Hong Kong,3,2.333,False,2879.5,human_mobility_transport
+ced-barcelona,ES,HU,Hungary,3,0.55,False,1496.5,demography_migration
+vid-iiasa,AT,ZM,Zambia,3,1.117,False,7156.0,demography_migration
+jrc-ghsl,IT,AT,Austria,3,2.5,False,646.3,urban_planning_sustainability
+ined-paris,FR,NP,Nepal,3,2.5,False,7232.9,social_inequality_health
+tsinghua-urban,CN,SG,Singapore,3,3.0,False,4477.8,urban_planning_sustainability
+liverpool-gdsl,GB,CO,Colombia,3,0.778,False,8352.0,social_inequality_health
+cnrs-geocites,FR,MX,Mexico,3,3.0,False,9196.0,urban_planning_sustainability
+eth-ivt,CH,FR,France,3,2.0,False,489.0,human_mobility_transport
+glasgow-ubdc,GB,HK,Hong Kong,3,2.333,False,9568.4,climate_hazards_resilience
+upm-transyt,ES,NL,The Netherlands,3,2.0,False,1481.5,human_mobility_transport
+utrecht-geo,NL,JP,Japan,3,3.0,False,9309.8,urban_planning_sustainability
+southampton-worldpop,GB,TZ,Tanzania,3,1.458,False,7272.0,social_inequality_health
+melbourne-aurin,AU,ID,Indonesia,3,2.25,False,5209.1,gis_geoai_remote_sensing
+oxford-lcds,GB,LT,Lithuania,3,0.745,False,1785.4,demography_migration
+ined-paris,FR,CZ,Czechia,3,0.545,False,878.1,social_inequality_health
+ined-paris,FR,HR,Croatia,3,0.545,False,1077.7,social_inequality_health
+uct-acc,ZA,CN,China,3,2.077,False,12951.0,urban_planning_sustainability
+utokyo-csis,JP,IN,India,3,1.286,False,5835.0,gis_geoai_remote_sensing
+columbia-ciesin,US,IN,India,3,2.333,False,11753.0,climate_hazards_resilience
+mit-dusp-cityscience,US,IT,Italy,3,1.625,False,6586.9,human_mobility_transport
+utrecht-geo,NL,ES,Spain,3,2.125,False,1462.3,human_mobility_transport
+utrecht-geo,NL,PL,Poland,3,1.625,False,1082.1,urban_economics_housing
+tu-delft-urban,NL,FR,France,3,2.143,False,377.9,social_inequality_health
+tu-delft-urban,NL,EG,Egypt,3,3.0,False,3282.3,urban_planning_sustainability
+csh-vienna,AT,DK,Denmark,3,3.0,False,870.0,human_mobility_transport
+hku-usi,HK,ID,Indonesia,3,0.466,False,3263.5,urban_planning_sustainability
+csh-vienna,AT,IT,Italy,3,1.476,False,765.3,human_mobility_transport
+tu-delft-urban,NL,BR,Brazil,3,2.5,False,9060.8,urban_planning_sustainability
+mcgill-tram,CA,NZ,New Zealand,3,1.75,False,14641.2,human_mobility_transport
+puc-chile-cedeus,CL,SG,Singapore,3,0.726,False,16392.5,human_mobility_transport
+epfl-lasur-luts,CH,AE,United Arab Emirates,3,0.893,False,4869.7,demography_migration
+epfl-lasur-luts,CH,IN,India,3,0.726,False,6309.4,demography_migration
+oxford-lcds,GB,NO,Norway,3,0.7,False,1173.1,demography_migration
+dtu-transport,DK,IL,Israel,3,1.667,False,3199.7,human_mobility_transport
+leeds-cdrc,GB,PT,Portugal,3,3.0,False,1773.9,human_mobility_transport
+ced-barcelona,ES,VE,Venezuela,3,1.167,False,7837.6,demography_migration
+oxford-lcds,GB,CL,Chile,3,1.545,False,11626.7,demography_migration
+eth-ivt,CH,RU,Russia,3,1.611,False,2193.9,human_mobility_transport
+ined-paris,FR,XK,Kosovo,3,1.25,False,1597.1,social_inequality_health
+liverpool-gdsl,GB,PK,Pakistan,3,1.7,False,6419.5,human_mobility_transport
+turing-urban,GB,VN,Vietnam,3,3.0,False,9235.3,human_mobility_transport
+kth-urban,SE,MZ,Mozambique,3,2.333,False,9577.8,climate_hazards_resilience
+cnrs-geocites,FR,TR,Turkey,3,2.5,False,2573.7,demography_migration
+bristol-geog,GB,PK,Pakistan,3,3.0,False,6429.9,climate_hazards_resilience
+csh-vienna,AT,MX,Mexico,3,3.0,False,10151.4,demography_migration
+csh-vienna,AT,UA,Ukraine,3,1.25,False,1052.3,demography_migration
+csh-vienna,AT,RU,Russia,3,0.95,False,1669.8,demography_migration
+puc-chile-cedeus,CL,IT,Italy,3,0.917,False,11907.9,human_mobility_transport
+leeds-cdrc,GB,NO,Norway,3,3.0,False,1007.4,urban_planning_sustainability
+eth-ivt,CH,BE,Belgium,3,1.361,False,491.4,human_mobility_transport
+asu-sparc,US,AU,Australia,3,3.0,False,12798.7,gis_geoai_remote_sensing
+csh-vienna,AT,ES,Spain,3,2.5,False,1809.4,human_mobility_transport
+ined-paris,FR,ZM,Zambia,3,0.917,False,7594.1,urban_economics_housing
+leeds-cdrc,GB,ZA,South Africa,3,1.45,False,9296.0,human_mobility_transport
+wuhan-liesmars,CN,CA,Canada,3,0.893,False,11504.0,climate_hazards_resilience
+uva-cus,NL,AU,Australia,3,2.5,False,16626.7,human_mobility_transport
+ced-barcelona,ES,ZA,South Africa,3,0.81,False,7946.1,social_inequality_health
+oxford-lcds,GB,CA,Canada,3,0.355,False,5278.4,demography_migration
+melbourne-aurin,AU,CO,Colombia,3,3.0,False,14607.1,climate_hazards_resilience
+liverpool-gdsl,GB,RO,Romania,3,0.361,False,2324.7,demography_migration
+vid-iiasa,AT,RO,Romania,3,0.361,False,849.4,demography_migration
+ined-paris,FR,CL,Chile,3,1.45,False,11655.0,demography_migration
+dtu-transport,DK,SE,Sweden,3,1.583,False,516.3,social_inequality_health
+cnrs-geocites,FR,SD,Sudan,3,3.0,False,4605.2,urban_planning_sustainability
+ucl-casa,GB,CH,Switzerland,3,2.333,False,747.4,urban_planning_sustainability
+epfl-lasur-luts,CH,KR,South Korea,3,3.0,False,8941.8,gis_geoai_remote_sensing
+utrecht-geo,NL,CL,Chile,3,2.5,False,12010.3,human_mobility_transport
+polimi-dastu,IT,SE,Sweden,3,2.333,False,1652.1,climate_hazards_resilience
+mpidr,DE,HK,Hong Kong,3,2.25,False,8749.8,social_inequality_health
+hku-usi,HK,SE,Sweden,3,2.5,False,8225.5,urban_planning_sustainability
+csh-vienna,AT,CN,China,3,2.25,False,7441.9,human_mobility_transport
+mit-senseable,US,JP,Japan,3,2.2,False,10787.3,human_mobility_transport
+nus-ual,SG,IN,India,3,0.81,False,4150.4,climate_hazards_resilience
+glasgow-ubdc,GB,SG,Singapore,3,2.333,False,11003.8,climate_hazards_resilience
+cnrs-geocites,FR,SE,Sweden,3,1.2,False,1536.9,demography_migration
+cnrs-geocites,FR,EG,Egypt,3,3.0,False,3207.5,urban_planning_sustainability
+lse-cities-spatial,GB,IN,India,3,2.333,False,6710.5,urban_planning_sustainability
+ced-barcelona,ES,PS,Palestine,3,2.5,False,3125.6,demography_migration
+dtu-transport,DK,PT,Portugal,3,2.5,False,2482.4,urban_planning_sustainability
+mcgill-tram,CA,SG,Singapore,3,1.5,False,14805.2,urban_planning_sustainability
+ined-paris,FR,ZA,South Africa,3,1.625,False,8688.5,urban_planning_sustainability
+tu-delft-urban,NL,MX,Mexico,3,1.667,False,9197.7,human_mobility_transport
+columbia-ciesin,US,SN,Senegal,3,2.167,False,6143.0,urban_economics_housing
+ucl-casa,GB,FI,Finland,3,1.833,False,1821.1,social_inequality_health
+standrews-cpc,GB,EE,Estonia,2,1.2,False,1652.2,social_inequality_health
+standrews-cpc,GB,ES,Spain,2,1.2,False,1771.7,demography_migration
+ucl-casa,GB,JP,Japan,2,0.833,False,9563.4,urban_economics_housing
+ined-paris,FR,CM,Cameroon,2,2.0,False,5082.6,social_inequality_health
+unsw-cityfutures,AU,DE,Germany,2,0.325,False,16093.8,urban_economics_housing
+unsw-cityfutures,AU,IE,Ireland,2,0.325,False,17215.0,urban_economics_housing
+ced-barcelona,ES,LU,Luxembourg,2,2.0,False,954.5,social_inequality_health
+standrews-cpc,GB,PK,Pakistan,2,0.75,False,6362.6,demography_migration
+ined-paris,FR,BD,Bangladesh,2,0.5,False,7907.4,demography_migration
+hku-usi,HK,KE,Kenya,2,1.143,False,8759.3,human_mobility_transport
+hku-usi,HK,MW,Malawi,2,0.234,False,9632.9,human_mobility_transport
+hku-usi,HK,ZA,South Africa,2,0.393,False,10681.7,human_mobility_transport
+southampton-worldpop,GB,HT,Haiti,2,1.167,False,7089.6,human_mobility_transport
+vid-iiasa,AT,IE,Ireland,2,0.625,False,1689.0,demography_migration
+leeds-cdrc,GB,ES,Spain,2,1.5,False,1496.5,gis_geoai_remote_sensing
+cnrs-geocites,FR,JO,Jordan,2,2.0,False,3366.4,demography_migration
+santa-fe-institute,US,CA,Canada,2,1.0,False,2754.3,spatial_complexity_networks
+columbia-ciesin,US,CN,China,2,2.0,False,10974.4,climate_hazards_resilience
+cnrs-geocites,FR,IR,Iran,2,1.5,False,4210.4,urban_planning_sustainability
+tsinghua-urban,CN,ET,Ethiopia,2,0.667,False,8314.4,gis_geoai_remote_sensing
+polimi-dastu,IT,CO,Colombia,2,2.0,False,9117.8,human_mobility_transport
+tsinghua-urban,CN,CH,Switzerland,2,0.7,False,8074.6,human_mobility_transport
+nus-ual,SG,CA,Canada,2,2.0,False,14820.8,human_mobility_transport
+tu-delft-urban,NL,HK,Hong Kong,2,1.5,False,9318.7,demography_migration
+eth-ivt,CH,IT,Italy,2,0.583,False,683.1,human_mobility_transport
+unsw-cityfutures,AU,NL,The Netherlands,2,1.125,False,16643.2,gis_geoai_remote_sensing
+uchicago-csds,US,FR,France,2,2.0,False,6653.9,urban_economics_housing
+vid-iiasa,AT,BR,Brazil,2,2.0,False,9518.4,demography_migration
+upenn-urban,US,AR,Argentina,2,2.0,False,8467.4,human_mobility_transport
+uct-acc,ZA,SE,Sweden,2,0.583,False,10374.1,climate_hazards_resilience
+columbia-ciesin,US,MW,Malawi,2,0.367,False,12506.3,climate_hazards_resilience
+columbia-ciesin,US,NP,Nepal,2,0.367,False,12114.8,climate_hazards_resilience
+southampton-worldpop,GB,TH,Thailand,2,0.667,False,9640.2,climate_hazards_resilience
+wuhan-liesmars,CN,JP,Japan,2,0.583,False,2433.8,climate_hazards_resilience
+wuhan-liesmars,CN,AR,Argentina,2,1.25,False,19196.7,climate_hazards_resilience
+upenn-urban,US,FR,France,2,2.0,False,5966.4,urban_economics_housing
+nidi-hague,NL,PE,Peru,2,2.0,False,10484.7,social_inequality_health
+standrews-cpc,GB,DK,Denmark,2,1.25,False,956.2,social_inequality_health
+uva-cus,NL,ES,Spain,2,1.5,False,1481.5,urban_planning_sustainability
+nidi-hague,NL,CA,Canada,2,1.5,False,5608.9,demography_migration
+lse-cities-spatial,GB,KW,Kuwait,2,0.5,False,4642.3,gis_geoai_remote_sensing
+lse-cities-spatial,GB,AE,United Arab Emirates,2,0.5,False,5472.1,gis_geoai_remote_sensing
+lse-cities-spatial,GB,HK,Hong Kong,2,0.5,False,9612.2,gis_geoai_remote_sensing
+lse-cities-spatial,GB,SG,Singapore,2,0.5,False,10855.3,gis_geoai_remote_sensing
+edinburgh-geo,GB,AU,Australia,2,1.333,False,16907.0,urban_planning_sustainability
+uva-cus,NL,US,United States,2,2.0,False,6189.8,demography_migration
+dtu-transport,DK,NL,The Netherlands,2,1.0,False,623.4,human_mobility_transport
+usp-cem,BR,NL,The Netherlands,2,0.667,False,9805.0,human_mobility_transport
+mpidr,DE,TR,Turkey,2,1.25,False,2201.4,demography_migration
+uct-acc,ZA,IN,India,2,1.0,False,9305.8,urban_planning_sustainability
+jrc-ghsl,IT,GB,United Kingdom,2,2.0,False,899.8,urban_economics_housing
+vid-iiasa,AT,DK,Denmark,2,1.333,False,884.7,demography_migration
+mpidr,DE,VE,Venezuela,2,1.5,False,8668.3,demography_migration
+puc-chile-cedeus,CL,AR,Argentina,2,1.333,False,1133.6,human_mobility_transport
+oxford-oii,GB,ZA,South Africa,2,1.2,False,9084.0,urban_economics_housing
+mpidr,DE,MA,Morocco,2,0.75,False,2683.8,demography_migration
+eth-ivt,CH,NO,Norway,2,2.0,False,1402.4,human_mobility_transport
+turing-urban,GB,CA,Canada,2,0.643,False,5360.7,urban_planning_sustainability
+mit-dusp-cityscience,US,AE,United Arab Emirates,2,2.0,False,10716.0,urban_planning_sustainability
+southampton-worldpop,GB,MM,Myanmar,2,1.167,False,8629.0,demography_migration
+edinburgh-geo,GB,AT,Austria,2,1.062,False,1581.6,social_inequality_health
+edinburgh-geo,GB,DE,Germany,2,1.062,False,1141.2,social_inequality_health
+uva-cus,NL,BE,Belgium,2,0.533,False,174.7,human_mobility_transport
+uva-cus,NL,DE,Germany,2,0.533,False,577.4,human_mobility_transport
+asu-sparc,US,KE,Kenya,2,2.0,False,15179.3,human_mobility_transport
+utokyo-csis,JP,BD,Bangladesh,2,1.143,False,4889.5,climate_hazards_resilience
+nidi-hague,NL,IE,Ireland,2,0.093,False,724.9,social_inequality_health
+wuhan-liesmars,CN,RU,Russia,2,0.3,False,6430.2,climate_hazards_resilience
+wuhan-liesmars,CN,AU,Australia,2,0.4,False,8181.2,climate_hazards_resilience
+ucsb-spatial,US,NP,Nepal,2,1.333,False,12623.7,spatial_complexity_networks
+southampton-worldpop,GB,KH,Cambodia,2,0.667,False,10120.4,climate_hazards_resilience
+leeds-cdrc,GB,IT,Italy,2,2.0,False,1681.1,urban_economics_housing
+santa-fe-institute,US,CN,China,2,1.5,False,10550.1,urban_economics_housing
+uchicago-csds,US,CN,China,2,2.0,False,10593.7,urban_economics_housing
+turing-urban,GB,DE,Germany,2,1.143,False,931.9,human_mobility_transport
+wuhan-liesmars,CN,SG,Singapore,2,0.533,False,3437.5,gis_geoai_remote_sensing
+ucsb-spatial,US,KR,South Korea,2,1.2,False,9464.4,gis_geoai_remote_sensing
+wuhan-liesmars,CN,KR,South Korea,2,0.533,False,1399.3,gis_geoai_remote_sensing
+tu-delft-urban,NL,SG,Singapore,2,1.5,False,10541.9,gis_geoai_remote_sensing
+cnrs-geocites,FR,TW,Taiwan,2,2.0,False,9821.1,spatial_complexity_networks
+melbourne-aurin,AU,IR,Iran,2,2.0,False,12608.8,gis_geoai_remote_sensing
+jrc-ghsl,IT,CO,Colombia,2,1.5,False,9074.2,human_mobility_transport
+turing-urban,GB,SG,Singapore,2,1.25,False,10855.3,spatial_complexity_networks
+turing-urban,GB,HK,Hong Kong,2,1.25,False,9612.2,spatial_complexity_networks
+melbourne-aurin,AU,CA,Canada,2,1.5,False,16570.5,human_mobility_transport
+mcgill-tram,CA,BR,Brazil,2,2.0,False,7288.9,human_mobility_transport
+unsw-cityfutures,AU,PK,Pakistan,2,2.0,False,10897.5,urban_planning_sustainability
+columbia-ciesin,US,MX,Mexico,2,0.833,False,3359.6,demography_migration
+nyu-cusp,US,CN,China,2,2.0,False,10974.4,urban_planning_sustainability
+nyu-cusp,US,IT,Italy,2,2.0,False,6889.3,spatial_complexity_networks
+puc-chile-cedeus,CL,BR,Brazil,2,1.5,False,3009.5,human_mobility_transport
+ined-paris,FR,EE,Estonia,2,0.45,False,1852.9,demography_migration
+standrews-cpc,GB,TR,Turkey,2,0.7,False,3147.7,demography_migration
+mpidr,DE,CU,Cuba,2,0.5,False,8227.3,demography_migration
+santa-fe-institute,US,GB,United Kingdom,2,2.0,False,7940.6,urban_economics_housing
+turing-urban,GB,GH,Ghana,2,1.2,False,5108.1,urban_planning_sustainability
+oxford-oii,GB,UG,Uganda,2,0.7,False,6534.3,urban_planning_sustainability
+oxford-oii,GB,EE,Estonia,2,2.0,False,1827.9,urban_economics_housing
+pku-urban,CN,NL,The Netherlands,2,1.5,False,7821.5,human_mobility_transport
+cnrs-geocites,FR,PL,Poland,2,1.333,False,1362.9,demography_migration
+ced-barcelona,ES,BE,Belgium,2,1.2,False,1052.6,demography_migration
+ined-paris,FR,GH,Ghana,2,1.125,False,4825.5,demography_migration
+helsinki-dgl,FI,CN,China,2,1.5,False,6303.3,gis_geoai_remote_sensing
+utrecht-geo,NL,FI,Finland,2,0.458,False,1512.0,social_inequality_health
+nus-ual,SG,TW,Taiwan,2,1.333,False,3253.0,demography_migration
+eth-ivt,CH,BR,Brazil,2,1.167,False,8984.6,human_mobility_transport
+helsinki-dgl,FI,UY,Uruguay,2,2.0,False,12856.8,climate_hazards_resilience
+ced-barcelona,ES,HN,Honduras,2,0.417,False,8863.4,demography_migration
+ced-barcelona,ES,NO,Norway,2,0.375,False,2131.7,demography_migration
+pku-urban,CN,BR,Brazil,2,0.6,False,16932.2,urban_economics_housing
+nidi-hague,NL,GR,Greece,2,0.256,False,2174.3,social_inequality_health
+tu-delft-urban,NL,JP,Japan,2,0.667,False,9347.7,social_inequality_health
+pku-urban,CN,IN,India,2,0.6,False,3776.5,social_inequality_health
+harvard-cga-oi,US,GB,United Kingdom,2,1.1,False,5266.6,social_inequality_health
+harvard-cga-oi,US,DE,Germany,2,1.1,False,6082.6,social_inequality_health
+pku-urban,CN,DE,Germany,2,1.1,False,7356.1,social_inequality_health
+wuhan-liesmars,CN,BR,Brazil,2,0.267,False,17567.9,social_inequality_health
+pku-urban,CN,RU,Russia,2,0.6,False,5792.9,social_inequality_health
+nidi-hague,NL,SI,Slovenia,2,0.533,False,998.9,demography_migration
+nus-ual,SG,LA,Laos,2,1.091,False,1931.5,gis_geoai_remote_sensing
+nus-ual,SG,MY,Malaysia,2,1.091,False,315.5,gis_geoai_remote_sensing
+nus-ual,SG,VN,Vietnam,2,0.341,False,2202.9,gis_geoai_remote_sensing
+oxford-oii,GB,DE,Germany,2,2.0,False,1002.9,gis_geoai_remote_sensing
+isi-turin,IT,BR,Brazil,2,2.0,False,8781.4,social_inequality_health
+northeastern-netsi,US,BR,Brazil,2,1.25,False,6885.2,social_inequality_health
+nyu-cusp,US,BD,Bangladesh,2,1.5,False,12672.9,urban_economics_housing
+ucb-iurd,US,IT,Italy,2,0.7,False,10031.5,urban_economics_housing
+hku-usi,HK,PL,Poland,2,1.333,False,8272.7,urban_planning_sustainability
+liverpool-gdsl,GB,ID,Indonesia,2,1.125,False,11865.4,human_mobility_transport
+liverpool-gdsl,GB,KR,South Korea,2,0.625,False,8817.4,human_mobility_transport
+ucl-casa,GB,DE,Germany,2,2.0,False,931.9,spatial_complexity_networks
+mit-dusp-cityscience,US,KE,Kenya,2,2.0,False,11566.6,gis_geoai_remote_sensing
+ucb-iurd,US,CL,Chile,2,1.25,False,9560.2,urban_planning_sustainability
+glasgow-ubdc,GB,NP,Nepal,2,2.0,False,7466.3,gis_geoai_remote_sensing
+melbourne-aurin,AU,MY,Malaysia,2,2.0,False,6366.7,gis_geoai_remote_sensing
+vid-iiasa,AT,CH,Switzerland,2,0.117,False,680.2,urban_economics_housing
+jrc-ghsl,IT,HK,Hong Kong,2,1.25,False,9362.6,gis_geoai_remote_sensing
+jrc-ghsl,IT,BR,Brazil,2,1.25,False,8888.3,gis_geoai_remote_sensing
+oxford-lcds,GB,BE,Belgium,2,0.25,False,403.9,social_inequality_health
+oxford-lcds,GB,FR,France,2,0.25,False,411.3,social_inequality_health
+tsinghua-urban,CN,BY,Belarus,2,0.625,False,6463.0,urban_planning_sustainability
+ucsb-spatial,US,TW,Taiwan,2,2.0,False,10776.3,gis_geoai_remote_sensing
+leeds-cdrc,GB,NZ,New Zealand,2,1.5,False,18597.4,social_inequality_health
+mpidr,DE,TJ,Tajikistan,2,0.5,False,4534.5,demography_migration
+mpidr,DE,KZ,Kazakhstan,2,0.5,False,3895.8,demography_migration
+mpidr,DE,NP,Nepal,2,1.167,False,6473.2,demography_migration
+leeds-cdrc,GB,IN,India,2,0.5,False,6762.3,social_inequality_health
+mpidr,DE,GR,Greece,2,0.537,False,1995.9,social_inequality_health
+mpidr,DE,SK,Slovakia,2,0.204,False,745.5,social_inequality_health
+kth-urban,SE,AU,Australia,2,2.0,False,15609.8,climate_hazards_resilience
+columbia-ciesin,US,NG,Nigeria,2,1.0,False,8637.5,climate_hazards_resilience
+southampton-worldpop,GB,ZW,Zimbabwe,2,0.325,False,8273.5,climate_hazards_resilience
+bristol-geog,GB,DE,Germany,2,0.476,False,1100.3,climate_hazards_resilience
+bristol-geog,GB,ZA,South Africa,2,1.333,False,9096.9,climate_hazards_resilience
+mit-senseable,US,IE,Ireland,2,1.333,False,4810.7,urban_planning_sustainability
+csh-vienna,AT,DE,Germany,2,1.5,False,523.6,urban_economics_housing
+melbourne-aurin,AU,KR,South Korea,2,0.476,False,8579.4,social_inequality_health
+melbourne-aurin,AU,BR,Brazil,2,0.476,False,13905.3,social_inequality_health
+urv-complex,ES,US,United States,2,2.0,False,6433.6,social_inequality_health
+utrecht-geo,NL,AU,Australia,2,1.5,False,16622.3,human_mobility_transport
+melbourne-aurin,AU,VN,Vietnam,2,2.0,False,7714.2,urban_planning_sustainability
+ined-paris,FR,NZ,New Zealand,2,0.545,False,18979.3,social_inequality_health
+ined-paris,FR,SK,Slovakia,2,0.379,False,1085.9,social_inequality_health
+columbia-ciesin,US,GB,United Kingdom,2,1.045,False,5570.5,social_inequality_health
+ined-paris,FR,LV,Latvia,2,0.379,False,1697.2,social_inequality_health
+barcelona-urban-hub,ES,DE,Germany,2,1.083,False,1500.3,social_inequality_health
+mit-senseable,US,ES,Spain,2,2.0,False,5473.5,human_mobility_transport
+mpidr,DE,KE,Kenya,2,2.0,False,6562.5,social_inequality_health
+mit-dusp-cityscience,US,BR,Brazil,2,2.0,False,6888.5,human_mobility_transport
+utokyo-csis,JP,KE,Kenya,2,0.286,False,11251.5,gis_geoai_remote_sensing
+utokyo-csis,JP,EG,Egypt,2,0.286,False,9559.7,gis_geoai_remote_sensing
+utokyo-csis,JP,PE,Peru,2,0.286,False,15494.5,gis_geoai_remote_sensing
+kth-urban,SE,BR,Brazil,2,2.0,False,10225.7,human_mobility_transport
+cnrs-geocites,FR,PS,Palestine,2,2.0,False,3332.4,gis_geoai_remote_sensing
+mit-dusp-cityscience,US,DE,Germany,2,0.458,False,6082.6,human_mobility_transport
+nidi-hague,NL,AF,Afghanistan,2,0.45,False,5397.9,demography_migration
+nidi-hague,NL,IQ,Iraq,2,0.45,False,3812.2,demography_migration
+hku-usi,HK,TH,Thailand,2,0.75,False,1722.3,gis_geoai_remote_sensing
+tsinghua-urban,CN,TH,Thailand,2,0.75,False,3297.6,gis_geoai_remote_sensing
+vid-iiasa,AT,IL,Israel,2,0.833,False,2409.0,demography_migration
+lse-cities-spatial,GB,LB,Lebanon,2,2.0,False,3457.7,urban_planning_sustainability
+isi-turin,IT,CH,Switzerland,2,0.393,False,209.6,social_inequality_health
+hku-usi,HK,CD,Democratic Republic of the Congo,2,0.216,False,11095.0,climate_hazards_resilience
+tsinghua-urban,CN,CD,Democratic Republic of the Congo,2,0.216,False,11259.9,climate_hazards_resilience
+tsinghua-urban,CN,NG,Nigeria,2,0.216,False,10931.2,climate_hazards_resilience
+hku-usi,HK,MM,Myanmar,2,1.091,False,1871.7,climate_hazards_resilience
+tsinghua-urban,CN,MM,Myanmar,2,1.091,False,2780.3,climate_hazards_resilience
+liverpool-gdsl,GB,TW,Taiwan,2,2.0,False,9790.1,demography_migration
+vid-iiasa,AT,NP,Nepal,2,2.0,False,6234.7,demography_migration
+isi-turin,IT,DK,Denmark,2,2.0,False,1228.3,human_mobility_transport
+asu-sparc,US,GB,United Kingdom,2,2.0,False,8475.5,urban_economics_housing
+uva-cus,NL,FI,Finland,2,2.0,False,1501.8,human_mobility_transport
+tsinghua-urban,CN,ID,Indonesia,2,0.375,False,5219.8,urban_planning_sustainability
+tsinghua-urban,CN,MY,Malaysia,2,0.375,False,4350.3,urban_planning_sustainability
+ced-barcelona,ES,RU,Russia,2,1.143,False,3005.9,social_inequality_health
+cuhk-iseis,HK,ID,Indonesia,2,1.333,False,3265.8,climate_hazards_resilience
+helsinki-dgl,FI,EE,Estonia,2,1.5,False,81.8,urban_planning_sustainability
+cnrs-geocites,FR,TN,Tunisia,2,1.25,False,1489.8,urban_economics_housing
+csh-vienna,AT,GB,United Kingdom,2,0.476,False,1235.0,human_mobility_transport
+dtu-transport,DK,CA,Canada,2,2.0,False,5897.1,human_mobility_transport
+helsinki-dgl,FI,MG,Madagascar,2,2.0,False,9161.6,climate_hazards_resilience
+mit-senseable,US,CA,Canada,2,2.0,False,499.6,urban_planning_sustainability
+hku-usi,HK,NZ,New Zealand,2,0.424,False,9428.1,human_mobility_transport
+ced-barcelona,ES,BG,Bulgaria,2,0.417,False,1752.4,demography_migration
+unsw-cityfutures,AU,FI,Finland,2,1.125,False,15199.9,urban_economics_housing
+cnrs-geocites,FR,CH,Switzerland,2,1.0,False,436.1,social_inequality_health
+standrews-cpc,GB,NO,Norway,2,0.75,False,886.5,demography_migration
+mcgill-tram,CA,AU,Australia,2,1.25,False,16272.4,human_mobility_transport
+mit-senseable,US,GB,United Kingdom,2,1.25,False,5266.6,urban_planning_sustainability
+lse-cities-spatial,GB,TZ,Tanzania,2,2.0,False,7265.1,urban_planning_sustainability
+kth-urban,SE,TZ,Tanzania,2,1.333,False,7450.3,climate_hazards_resilience
+ined-paris,FR,AL,Albania,2,0.25,False,1601.0,social_inequality_health
+ined-paris,FR,MK,North Macedonia,2,0.25,False,1666.6,social_inequality_health
+uva-cus,NL,NO,Norway,2,1.0,False,912.5,urban_planning_sustainability
+jrc-ghsl,IT,UA,Ukraine,2,0.75,False,1697.2,human_mobility_transport
+ced-barcelona,ES,GR,Greece,2,0.393,False,1885.1,demography_migration
+cuhk-iseis,HK,CA,Canada,2,1.2,False,12421.2,urban_planning_sustainability
+tsinghua-urban,CN,HK,Hong Kong,2,1.5,False,1959.1,urban_planning_sustainability
+cnrs-geocites,FR,GR,Greece,2,1.5,False,2096.5,demography_migration
+barcelona-urban-hub,ES,IT,Italy,2,1.083,False,859.2,demography_migration
+standrews-cpc,GB,UA,Ukraine,2,1.0,False,2277.6,demography_migration
+ucl-casa,GB,KR,South Korea,2,1.5,False,8859.5,human_mobility_transport
+ucb-iurd,US,MW,Malawi,2,1.333,False,16461.0,human_mobility_transport
+ucb-iurd,US,KE,Kenya,2,0.833,False,15419.3,human_mobility_transport
+kth-urban,SE,GB,United Kingdom,2,1.091,False,1433.3,human_mobility_transport
+santa-fe-institute,US,MX,Mexico,2,2.0,False,1927.2,demography_migration
+santa-fe-institute,US,UA,Ukraine,2,1.0,False,9528.8,urban_economics_housing
+stanford-urban,US,BR,Brazil,2,1.5,False,9737.7,urban_economics_housing
+csh-vienna,AT,SA,Saudi Arabia,2,1.5,False,3724.1,urban_planning_sustainability
+oxford-lcds,GB,CN,China,2,2.0,False,8158.3,demography_migration
+tu-delft-urban,NL,CH,Switzerland,2,2.0,False,605.1,urban_planning_sustainability
+puc-chile-cedeus,CL,FR,France,2,0.667,False,11648.2,urban_planning_sustainability
+mpidr,DE,EC,Ecuador,2,1.1,False,10071.6,social_inequality_health
+ucl-casa,GB,IT,Italy,2,1.333,False,1433.7,human_mobility_transport
+ined-paris,FR,GR,Greece,2,0.283,False,2096.3,climate_hazards_resilience
+ucsb-spatial,US,GB,United Kingdom,2,2.0,False,8796.4,urban_planning_sustainability
+oxford-oii,GB,SE,Sweden,2,0.75,False,1470.6,urban_economics_housing
+mit-dusp-cityscience,US,LB,Lebanon,2,2.0,False,8722.2,urban_planning_sustainability
+mcgill-tram,CA,GH,Ghana,2,2.0,False,8274.1,urban_planning_sustainability
+unsw-cityfutures,AU,NZ,New Zealand,2,0.325,False,2225.9,urban_planning_sustainability
+polimi-dastu,IT,RU,Russia,2,1.0,False,2285.9,urban_planning_sustainability
+polimi-dastu,IT,UA,Ukraine,2,1.0,False,1674.3,urban_planning_sustainability
+edinburgh-geo,GB,HK,Hong Kong,2,1.333,False,9508.6,climate_hazards_resilience
+oxford-oii,GB,IN,India,2,1.25,False,6782.5,urban_economics_housing
+sciencespo-cities,FR,DE,Germany,2,0.417,False,878.4,social_inequality_health
+sciencespo-cities,FR,NL,The Netherlands,2,0.367,False,430.5,social_inequality_health
+ined-paris,FR,BA,Bosnia and Herzegovina,2,1.0,False,1348.8,demography_migration
+southampton-worldpop,GB,JP,Japan,2,1.0,False,9667.0,gis_geoai_remote_sensing
+mcgill-tram,CA,BD,Bangladesh,2,2.0,False,12150.2,human_mobility_transport
+ced-barcelona,ES,SN,Senegal,2,1.5,False,3523.1,demography_migration
+tsinghua-urban,CN,GH,Ghana,2,1.125,False,11813.1,urban_planning_sustainability
+csh-vienna,AT,CA,Canada,2,0.393,False,6566.6,human_mobility_transport
+oxford-lcds,GB,AU,Australia,2,0.188,False,17040.2,demography_migration
+oxford-lcds,GB,PL,Poland,2,0.188,False,1519.8,demography_migration
+epfl-lasur-luts,CH,AU,Australia,2,1.5,False,16662.8,urban_planning_sustainability
+mpidr,DE,VN,Vietnam,2,1.5,False,8363.8,demography_migration
+columbia-ciesin,US,GT,Guatemala,2,0.667,False,3313.1,climate_hazards_resilience
+columbia-ciesin,US,HN,Honduras,2,0.667,False,3128.0,climate_hazards_resilience
+ifisc-palma,ES,FR,France,2,0.833,False,1033.0,urban_economics_housing
+mpidr,DE,CR,Costa Rica,2,0.444,False,9537.9,social_inequality_health
+vid-iiasa,AT,IR,Iran,2,2.0,False,3178.5,demography_migration
+uva-cus,NL,TR,Turkey,2,2.0,False,2520.8,urban_planning_sustainability
+dtu-transport,DK,FI,Finland,2,0.583,False,879.6,social_inequality_health
+dtu-transport,DK,NO,Norway,2,0.583,False,472.4,social_inequality_health
+jrc-ghsl,IT,IN,India,2,1.333,False,6168.7,climate_hazards_resilience
+nus-ual,SG,AE,United Arab Emirates,2,0.643,False,5903.8,demography_migration
+ined-paris,FR,IL,Israel,2,0.583,False,3331.1,demography_migration
+csh-vienna,AT,EC,Ecuador,2,2.0,False,10389.2,spatial_complexity_networks
+oxford-lcds,GB,CM,Cameroon,2,2.0,False,5454.1,gis_geoai_remote_sensing
+utrecht-geo,NL,UG,Uganda,2,1.333,False,6300.7,urban_planning_sustainability
+northeastern-netsi,US,HK,Hong Kong,2,1.25,False,12795.1,social_inequality_health
+leeds-cdrc,GB,JP,Japan,2,1.5,False,9395.3,human_mobility_transport
+mit-senseable,US,DE,Germany,2,1.2,False,6082.6,gis_geoai_remote_sensing
+kth-urban,SE,IN,India,2,2.0,False,5568.5,climate_hazards_resilience
+oxford-lcds,GB,BG,Bulgaria,2,0.295,False,2096.3,demography_migration
+mpidr,DE,NG,Nigeria,2,0.667,False,5024.3,social_inequality_health
+dtu-transport,DK,FR,France,2,1.5,False,1031.1,human_mobility_transport
+tu-delft-urban,NL,SI,Slovenia,2,2.0,False,991.1,human_mobility_transport
+barcelona-urban-hub,ES,PT,Portugal,2,1.083,False,1005.7,urban_economics_housing
+wuhan-liesmars,CN,UA,Ukraine,2,0.75,False,7020.3,climate_hazards_resilience
+ucl-casa,GB,GH,Ghana,2,2.0,False,5108.1,urban_planning_sustainability
+epfl-lasur-luts,CH,SG,Singapore,2,1.143,False,10454.5,climate_hazards_resilience
+ined-paris,FR,PA,Panama,2,0.75,False,8664.3,demography_migration
+ucl-casa,GB,IN,India,2,0.667,False,6710.5,climate_hazards_resilience
+hku-usi,HK,JP,Japan,2,1.25,False,2891.9,urban_economics_housing
+tu-delft-urban,NL,GR,Greece,2,2.0,False,2166.4,urban_planning_sustainability
+mcgill-tram,CA,KR,South Korea,2,0.833,False,10554.9,human_mobility_transport
+southampton-worldpop,GB,ZA,South Africa,2,1.125,False,9004.4,urban_planning_sustainability
+mit-senseable,US,AU,Australia,2,2.0,False,16476.4,urban_economics_housing
+utoronto-cities,CA,CL,Chile,2,2.0,False,8628.0,human_mobility_transport
+standrews-cpc,GB,KR,South Korea,2,2.0,False,8555.4,social_inequality_health
+mpidr,DE,BD,Bangladesh,2,2.0,False,7141.8,urban_economics_housing
+mpidr,DE,PK,Pakistan,2,1.5,False,5424.9,urban_planning_sustainability
+helsinki-dgl,FI,LU,Luxembourg,2,1.5,False,1669.6,human_mobility_transport
+mpidr,DE,AR,Argentina,2,0.611,False,11944.5,demography_migration
+helsinki-dgl,FI,DK,Denmark,2,0.5,False,882.7,urban_planning_sustainability
+helsinki-dgl,FI,DE,Germany,2,0.5,False,1104.6,urban_planning_sustainability
+ucl-casa,GB,CL,Chile,2,1.333,False,11674.0,human_mobility_transport
+ced-barcelona,ES,CH,Switzerland,2,0.45,False,740.6,demography_migration
+puc-chile-cedeus,CL,MX,Mexico,2,1.0,False,6611.1,human_mobility_transport
+ced-barcelona,ES,PE,Peru,2,1.333,False,10012.5,demography_migration
+csh-vienna,AT,KR,South Korea,2,1.25,False,8276.3,urban_economics_housing
+ined-paris,FR,EG,Egypt,2,2.0,False,3207.3,social_inequality_health
+mcgill-tram,CA,HK,Hong Kong,2,2.0,False,12424.3,human_mobility_transport
+puc-chile-cedeus,CL,SE,Sweden,2,0.393,False,13086.2,human_mobility_transport
+nus-ual,SG,CH,Switzerland,2,0.833,False,10387.8,climate_hazards_resilience
+helsinki-dgl,FI,PL,Poland,2,2.0,False,911.8,urban_planning_sustainability
+leeds-cdrc,GB,DE,Germany,2,1.5,False,1005.4,social_inequality_health
+ined-paris,FR,MZ,Mozambique,2,0.375,False,8849.7,urban_economics_housing
+helsinki-dgl,FI,ES,Spain,2,1.5,False,2948.2,human_mobility_transport
+utrecht-geo,NL,CO,Colombia,2,2.0,False,8866.6,human_mobility_transport
+ifisc-palma,ES,IT,Italy,2,0.533,False,867.3,urban_economics_housing
+tu-delft-urban,NL,ZA,South Africa,2,0.667,False,8952.4,human_mobility_transport
+polimi-dastu,IT,AE,United Arab Emirates,2,1.5,False,4649.9,human_mobility_transport
+bristol-geog,GB,ES,Spain,2,1.143,False,1230.4,urban_economics_housing
+ined-paris,FR,UY,Uruguay,2,1.0,False,10961.0,urban_planning_sustainability
+asu-sparc,US,SG,Singapore,2,1.333,False,14640.6,urban_planning_sustainability
+barcelona-urban-hub,ES,GB,United Kingdom,2,1.083,False,1137.7,urban_economics_housing
+lse-cities-spatial,GB,CO,Colombia,2,2.0,False,8500.4,urban_planning_sustainability
+isi-turin,IT,MX,Mexico,2,0.833,False,9734.7,human_mobility_transport
+isi-turin,IT,IN,India,2,0.833,False,6251.6,human_mobility_transport
+liverpool-gdsl,GB,IR,Iran,2,1.2,False,4603.8,human_mobility_transport
+lse-cities-spatial,GB,IE,Ireland,1,1.0,False,463.6,urban_economics_housing
+ucl-casa,GB,BR,Brazil,1,1.0,False,8793.3,human_mobility_transport
+standrews-cpc,GB,IN,India,1,0.25,False,6794.9,demography_migration
+standrews-cpc,GB,BD,Bangladesh,1,0.25,False,8024.9,demography_migration
+tsinghua-urban,CN,DE,Germany,1,0.25,False,7356.1,gis_geoai_remote_sensing
+bristol-geog,GB,NZ,New Zealand,1,1.0,False,18866.7,social_inequality_health
+hku-usi,HK,RW,Rwanda,1,0.143,False,9480.5,human_mobility_transport
+hku-usi,HK,UG,Uganda,1,0.143,False,9125.8,human_mobility_transport
+mcgill-tram,CA,DE,Germany,1,0.333,False,5999.3,urban_planning_sustainability
+mcgill-tram,CA,AE,United Arab Emirates,1,0.333,False,10625.0,urban_planning_sustainability
+lse-cities-spatial,GB,MX,Mexico,1,1.0,False,8928.9,human_mobility_transport
+hku-usi,HK,BE,Belgium,1,0.5,False,9393.6,urban_economics_housing
+tsinghua-urban,CN,MO,Macao,1,1.0,False,1990.9,urban_planning_sustainability
+columbia-ciesin,US,MM,Myanmar,1,1.0,False,12974.2,urban_planning_sustainability
+uct-acc,ZA,NL,The Netherlands,1,0.5,False,9690.7,urban_planning_sustainability
+edinburgh-geo,GB,CH,Switzerland,1,1.0,False,1240.6,climate_hazards_resilience
+vid-iiasa,AT,LK,Sri Lanka,1,0.25,False,7485.0,demography_migration
+vid-iiasa,AT,CR,Costa Rica,1,0.25,False,9969.3,demography_migration
+ined-paris,FR,MT,Malta,1,0.2,False,1751.6,demography_migration
+mpidr,DE,AM,Armenia,1,0.2,False,2859.6,demography_migration
+mpidr,DE,AZ,Azerbaijan,1,0.2,False,3180.0,demography_migration
+upm-transyt,ES,DK,Denmark,1,1.0,False,2072.6,human_mobility_transport
+vid-iiasa,AT,AF,Afghanistan,1,0.5,False,4562.6,demography_migration
+tu-delft-urban,NL,IL,Israel,1,1.0,False,3358.4,social_inequality_health
+wuhan-liesmars,CN,IQ,Iraq,1,0.5,False,6470.7,climate_hazards_resilience
+cnrs-geocites,FR,QA,Qatar,1,0.5,False,4969.7,urban_planning_sustainability
+ined-paris,FR,GW,Guinea-Bissau,1,0.25,False,4433.2,demography_migration
+ined-paris,FR,GN,Guinea,1,0.25,False,4629.3,demography_migration
+ined-paris,FR,GM,Gambia,1,0.25,False,4309.8,demography_migration
+utokyo-csis,JP,MZ,Mozambique,1,0.5,False,13127.6,human_mobility_transport
+asu-sparc,US,MM,Myanmar,1,1.0,False,13190.5,climate_hazards_resilience
+southampton-worldpop,GB,SL,Sierra Leone,1,1.0,False,4840.5,human_mobility_transport
+tsinghua-urban,CN,CA,Canada,1,0.2,False,10450.6,human_mobility_transport
+uva-cus,NL,IR,Iran,1,0.25,False,4067.6,demography_migration
+uva-cus,NL,IQ,Iraq,1,0.25,False,3783.9,demography_migration
+uva-cus,NL,SO,Somalia,1,0.25,False,6722.7,demography_migration
+eth-ivt,CH,IR,Iran,1,1.0,False,3744.4,urban_economics_housing
+ucl-casa,GB,SN,Senegal,1,1.0,False,4373.2,human_mobility_transport
+santa-fe-institute,US,ZA,South Africa,1,0.5,False,15534.7,urban_planning_sustainability
+uchicago-csds,US,ZA,South Africa,1,0.5,False,13966.9,urban_planning_sustainability
+columbia-ciesin,US,HT,Haiti,1,0.167,False,2470.9,climate_hazards_resilience
+columbia-ciesin,US,MG,Madagascar,1,0.167,False,13950.7,climate_hazards_resilience
+southampton-worldpop,GB,MG,Madagascar,1,0.167,False,9172.8,climate_hazards_resilience
+columbia-ciesin,US,RW,Rwanda,1,0.167,False,11331.5,climate_hazards_resilience
+southampton-worldpop,GB,RW,Rwanda,1,0.167,False,6589.4,climate_hazards_resilience
+columbia-ciesin,US,TH,Thailand,1,0.167,False,13934.8,climate_hazards_resilience
+wuhan-liesmars,CN,KP,North Korea,1,0.25,False,1405.8,climate_hazards_resilience
+southampton-worldpop,GB,PK,Pakistan,1,0.5,False,6358.3,urban_economics_housing
+utoronto-cities,CA,IN,India,1,0.5,False,11625.7,human_mobility_transport
+bristol-geog,GB,MM,Myanmar,1,1.0,False,8686.2,human_mobility_transport
+nidi-hague,NL,AL,Albania,1,0.5,False,1674.9,demography_migration
+turing-urban,GB,FI,Finland,1,1.0,False,1821.1,demography_migration
+vid-iiasa,AT,SY,Syria,1,1.0,False,2319.4,demography_migration
+vid-iiasa,AT,LT,Lithuania,1,0.2,False,960.6,demography_migration
+ined-paris,FR,VN,Vietnam,1,1.0,False,9192.7,demography_migration
+stanford-urban,US,KE,Kenya,1,1.0,False,15455.9,urban_economics_housing
+southampton-worldpop,GB,RO,Romania,1,1.0,False,2165.6,demography_migration
+turing-urban,GB,CN,China,1,1.0,False,8121.7,urban_planning_sustainability
+mpidr,DE,IR,Iran,1,0.25,False,3640.8,demography_migration
+mpidr,DE,IQ,Iraq,1,0.25,False,3418.5,demography_migration
+tu-delft-urban,NL,IR,Iran,1,1.0,False,4098.1,human_mobility_transport
+nidi-hague,NL,JP,Japan,1,0.5,False,9343.6,demography_migration
+cnrs-geocites,FR,SG,Singapore,1,0.2,False,10733.2,gis_geoai_remote_sensing
+cnrs-geocites,FR,PH,Philippines,1,0.2,False,10745.7,gis_geoai_remote_sensing
+cnrs-geocites,FR,AU,Australia,1,0.2,False,16915.6,gis_geoai_remote_sensing
+cnrs-geocites,FR,NP,Nepal,1,1.0,False,7232.7,climate_hazards_resilience
+polimi-dastu,IT,AR,Argentina,1,1.0,False,11192.9,human_mobility_transport
+ined-paris,FR,CR,Costa Rica,1,1.0,False,8938.9,demography_migration
+mpidr,DE,HN,Honduras,1,0.5,False,9260.7,demography_migration
+mpidr,DE,JM,Jamaica,1,0.5,False,8328.0,demography_migration
+ced-barcelona,ES,MA,Morocco,1,0.5,False,1146.8,demography_migration
+cnrs-geocites,FR,MK,North Macedonia,1,1.0,False,1666.7,urban_planning_sustainability
+cnrs-geocites,FR,LU,Luxembourg,1,1.0,False,282.5,human_mobility_transport
+standrews-cpc,GB,BR,Brazil,1,1.0,False,9048.5,demography_migration
+mit-dusp-cityscience,US,SA,Saudi Arabia,1,1.0,False,10209.9,human_mobility_transport
+mit-senseable,US,SA,Saudi Arabia,1,1.0,False,10209.9,human_mobility_transport
+nidi-hague,NL,AR,Argentina,1,1.0,False,11395.9,urban_planning_sustainability
+edinburgh-geo,GB,IN,India,1,1.0,False,6826.2,urban_economics_housing
+ucsb-spatial,US,FI,Finland,1,1.0,False,9012.5,climate_hazards_resilience
+ined-paris,FR,LR,Liberia,1,0.5,False,4897.8,demography_migration
+edinburgh-geo,GB,BE,Belgium,1,0.062,False,757.4,social_inequality_health
+edinburgh-geo,GB,CZ,Czechia,1,0.062,False,1341.3,social_inequality_health
+edinburgh-geo,GB,DK,Denmark,1,0.062,False,983.3,social_inequality_health
+edinburgh-geo,GB,FI,Finland,1,0.062,False,1706.2,social_inequality_health
+edinburgh-geo,GB,FR,France,1,0.062,False,873.5,social_inequality_health
+edinburgh-geo,GB,HU,Hungary,1,0.062,False,1785.1,social_inequality_health
+edinburgh-geo,GB,IE,Ireland,1,0.062,False,350.8,social_inequality_health
+edinburgh-geo,GB,NL,The Netherlands,1,0.062,False,659.3,social_inequality_health
+edinburgh-geo,GB,NO,Norway,1,0.062,False,930.6,social_inequality_health
+edinburgh-geo,GB,PL,Poland,1,0.062,False,1622.0,social_inequality_health
+edinburgh-geo,GB,PT,Portugal,1,0.062,False,1967.3,social_inequality_health
+edinburgh-geo,GB,SE,Sweden,1,0.062,False,1313.5,social_inequality_health
+uva-cus,NL,GB,United Kingdom,1,0.2,False,357.2,human_mobility_transport
+uva-cus,NL,DK,Denmark,1,0.2,False,621.0,human_mobility_transport
+columbia-ciesin,US,BR,Brazil,1,1.0,False,6834.1,demography_migration
+epfl-lasur-luts,CH,CM,Cameroon,1,1.0,False,4765.2,human_mobility_transport
+southampton-worldpop,GB,AU,Australia,1,0.25,False,17090.4,demography_migration
+southampton-worldpop,GB,DE,Germany,1,0.25,False,1034.6,demography_migration
+southampton-worldpop,GB,NO,Norway,1,0.25,False,1257.4,demography_migration
+utokyo-csis,JP,CA,Canada,1,0.5,False,10321.3,urban_planning_sustainability
+lse-cities-spatial,GB,NO,Norway,1,1.0,False,1153.1,urban_economics_housing
+nidi-hague,NL,BY,Belarus,1,0.037,False,1563.8,social_inequality_health
+nidi-hague,NL,IS,Iceland,1,0.037,False,2015.0,social_inequality_health
+nidi-hague,NL,SK,Slovakia,1,0.037,False,1010.6,social_inequality_health
+wuhan-liesmars,CN,EC,Ecuador,1,0.2,False,16379.6,climate_hazards_resilience
+ucsb-spatial,US,FR,France,1,0.333,False,9127.6,spatial_complexity_networks
+columbia-ciesin,US,VN,Vietnam,1,0.333,False,13152.0,climate_hazards_resilience
+southampton-worldpop,GB,VN,Vietnam,1,0.333,False,9344.8,climate_hazards_resilience
+columbia-ciesin,US,KH,Cambodia,1,0.333,False,14201.8,climate_hazards_resilience
+columbia-ciesin,US,LA,Laos,1,0.333,False,13409.8,climate_hazards_resilience
+southampton-worldpop,GB,LA,Laos,1,0.333,False,9324.8,climate_hazards_resilience
+mit-dusp-cityscience,US,JP,Japan,1,0.25,False,10787.3,urban_planning_sustainability
+mit-dusp-cityscience,US,KY,Cayman Islands,1,0.25,False,2741.8,urban_planning_sustainability
+cuhk-iseis,HK,NP,Nepal,1,1.0,False,2963.1,climate_hazards_resilience
+turing-urban,GB,JP,Japan,1,0.143,False,9563.4,human_mobility_transport
+leeds-cdrc,GB,BR,Brazil,1,1.0,False,8901.9,human_mobility_transport
+melbourne-aurin,AU,ES,Spain,1,1.0,False,17310.6,human_mobility_transport
+ucsb-spatial,US,SG,Singapore,1,0.2,False,13988.8,gis_geoai_remote_sensing
+ucsb-spatial,US,AE,United Arab Emirates,1,0.2,False,13436.1,gis_geoai_remote_sensing
+wuhan-liesmars,CN,AE,United Arab Emirates,1,0.2,False,5877.5,gis_geoai_remote_sensing
+helsinki-dgl,FI,IT,Italy,1,0.5,False,2202.1,urban_planning_sustainability
+ucb-iurd,US,GB,United Kingdom,1,1.0,False,8601.1,urban_planning_sustainability
+turing-urban,GB,LU,Luxembourg,1,0.25,False,489.5,spatial_complexity_networks
+ucl-casa,GB,LU,Luxembourg,1,0.25,False,489.5,spatial_complexity_networks
+ucl-casa,GB,HK,Hong Kong,1,0.25,False,9612.2,spatial_complexity_networks
+turing-urban,GB,PA,Panama,1,0.25,False,8492.8,spatial_complexity_networks
+ucl-casa,GB,PA,Panama,1,0.25,False,8492.8,spatial_complexity_networks
+upenn-urban,US,ID,Indonesia,1,1.0,False,16256.4,human_mobility_transport
+colmex-cedua,MX,GT,Guatemala,1,0.167,False,1054.2,demography_migration
+colmex-cedua,MX,HN,Honduras,1,0.167,False,1325.1,demography_migration
+colmex-cedua,MX,SV,El Salvador,1,0.167,False,1229.5,demography_migration
+colmex-cedua,MX,CA,Canada,1,0.167,False,3618.3,demography_migration
+utrecht-geo,NL,NZ,New Zealand,1,1.0,False,18580.8,climate_hazards_resilience
+eth-ivt,CH,BD,Bangladesh,1,1.0,False,7499.5,human_mobility_transport
+columbia-ciesin,US,JM,Jamaica,1,0.5,False,2540.5,climate_hazards_resilience
+mit-dusp-cityscience,US,JM,Jamaica,1,0.5,False,2764.1,climate_hazards_resilience
+upenn-urban,US,EG,Egypt,1,1.0,False,9147.0,urban_planning_sustainability
+ined-paris,FR,BY,Belarus,1,0.25,False,1823.2,social_inequality_health
+dtu-transport,DK,GL,Greenland,1,1.0,False,3525.1,human_mobility_transport
+ifisc-palma,ES,VE,Venezuela,1,1.0,False,7867.6,demography_migration
+turing-urban,GB,ZA,South Africa,1,0.2,False,9025.4,urban_planning_sustainability
+turing-urban,GB,KE,Kenya,1,0.2,False,6818.8,urban_planning_sustainability
+oxford-oii,GB,NG,Nigeria,1,0.2,False,4813.8,urban_planning_sustainability
+turing-urban,GB,NG,Nigeria,1,0.2,False,4771.2,urban_planning_sustainability
+oxford-oii,GB,GH,Ghana,1,0.2,False,5136.1,urban_planning_sustainability
+turing-urban,GB,UG,Uganda,1,0.2,False,6463.4,urban_planning_sustainability
+puc-chile-cedeus,CL,EC,Ecuador,1,1.0,False,3785.2,urban_planning_sustainability
+vid-iiasa,AT,NE,Niger,1,1.0,False,4061.4,demography_migration
+cnrs-geocites,FR,MD,Moldova,1,0.333,False,1971.7,urban_economics_housing
+nidi-hague,NL,CL,Chile,1,0.25,False,11961.8,urban_planning_sustainability
+cuhk-iseis,HK,SN,Senegal,1,0.5,False,13331.6,human_mobility_transport
+vid-iiasa,AT,SN,Senegal,1,0.5,False,4831.5,human_mobility_transport
+harvard-cga-oi,US,AT,Austria,1,0.333,False,6492.3,urban_economics_housing
+harvard-cga-oi,US,NL,The Netherlands,1,0.333,False,5558.5,urban_economics_housing
+mpidr,DE,BO,Bolivia,1,0.167,False,10522.4,demography_migration
+mpidr,DE,PY,Paraguay,1,0.167,False,11049.6,demography_migration
+southampton-worldpop,GB,BG,Bulgaria,1,1.0,False,2077.5,demography_migration
+lse-cities-spatial,GB,KE,Kenya,1,1.0,False,6818.8,urban_planning_sustainability
+glasgow-ubdc,GB,RW,Rwanda,1,1.0,False,7140.4,urban_planning_sustainability
+ced-barcelona,ES,BD,Bangladesh,1,0.5,False,8156.5,social_inequality_health
+uct-acc,ZA,NG,Nigeria,1,0.333,False,4922.3,urban_planning_sustainability
+hku-usi,HK,TR,Turkey,1,1.0,False,7769.8,urban_economics_housing
+standrews-cpc,GB,IT,Italy,1,0.111,False,1944.0,demography_migration
+standrews-cpc,GB,HU,Hungary,1,0.111,False,1779.5,demography_migration
+ced-barcelona,ES,BO,Bolivia,1,0.25,False,9313.6,demography_migration
+ced-barcelona,ES,EC,Ecuador,1,0.25,False,9244.3,demography_migration
+ced-barcelona,ES,KG,Kyrgyzstan,1,0.5,False,5781.0,demography_migration
+wuhan-liesmars,CN,TZ,Tanzania,1,1.0,False,9270.1,climate_hazards_resilience
+vid-iiasa,AT,KG,Kyrgyzstan,1,0.5,False,4468.7,demography_migration
+bristol-geog,GB,JP,Japan,1,0.333,False,9655.9,social_inequality_health
+standrews-cpc,GB,JP,Japan,1,0.333,False,9191.3,social_inequality_health
+harvard-cga-oi,US,ES,Spain,1,0.1,False,5473.5,social_inequality_health
+pku-urban,CN,ES,Spain,1,0.1,False,9221.6,social_inequality_health
+harvard-cga-oi,US,IN,India,1,0.1,False,11478.6,social_inequality_health
+pku-urban,CN,GB,United Kingdom,1,0.1,False,8140.7,social_inequality_health
+wuhan-liesmars,CN,GB,United Kingdom,1,0.1,False,8874.8,social_inequality_health
+harvard-cga-oi,US,IT,Italy,1,0.1,False,6586.9,social_inequality_health
+pku-urban,CN,IT,Italy,1,0.1,False,8125.7,social_inequality_health
+harvard-cga-oi,US,FR,France,1,0.1,False,5533.4,social_inequality_health
+pku-urban,CN,FR,France,1,0.1,False,8216.2,social_inequality_health
+harvard-cga-oi,US,RU,Russia,1,0.1,False,7220.0,social_inequality_health
+nus-ual,SG,BN,Brunei,1,0.091,False,1297.0,gis_geoai_remote_sensing
+nus-ual,SG,TL,Timor Leste,1,0.091,False,2644.7,gis_geoai_remote_sensing
+utoronto-cities,CA,AU,Australia,1,1.0,False,15809.3,human_mobility_transport
+utrecht-geo,NL,IR,Iran,1,1.0,False,4047.4,social_inequality_health
+liverpool-gdsl,GB,PT,Portugal,1,1.0,False,1701.0,climate_hazards_resilience
+asu-sparc,US,CU,Cuba,1,1.0,False,3097.1,climate_hazards_resilience
+oxford-oii,GB,JP,Japan,1,1.0,False,9580.6,climate_hazards_resilience
+jrc-ghsl,IT,JP,Japan,1,0.5,False,9717.5,gis_geoai_remote_sensing
+urv-complex,ES,CO,Colombia,1,1.0,False,8443.4,spatial_complexity_networks
+liverpool-gdsl,GB,TR,Turkey,1,0.125,False,3056.8,human_mobility_transport
+liverpool-gdsl,GB,SG,Singapore,1,0.125,False,10995.5,human_mobility_transport
+melbourne-aurin,AU,FR,France,1,0.5,False,16791.4,urban_planning_sustainability
+polimi-dastu,IT,CR,Costa Rica,1,1.0,False,9492.5,human_mobility_transport
+puc-chile-cedeus,CL,CR,Costa Rica,1,1.0,False,4996.0,human_mobility_transport
+ced-barcelona,ES,TW,Taiwan,1,0.333,False,10344.4,demography_migration
+oxford-lcds,GB,TW,Taiwan,1,0.333,False,9823.4,demography_migration
+uva-cus,NL,NP,Nepal,1,1.0,False,6976.6,urban_economics_housing
+ucb-iurd,US,FR,France,1,0.2,False,8937.3,social_inequality_health
+ifisc-palma,ES,BR,Brazil,1,0.5,False,8080.9,human_mobility_transport
+ced-barcelona,ES,NZ,New Zealand,1,1.0,False,19404.9,demography_migration
+uva-cus,NL,MX,Mexico,1,0.5,False,9215.7,social_inequality_health
+leeds-cdrc,GB,FR,France,1,0.5,False,612.2,urban_planning_sustainability
+isi-turin,IT,MW,Malawi,1,1.0,False,7074.1,spatial_complexity_networks
+southampton-worldpop,GB,MD,Moldova,1,1.0,False,2234.2,demography_migration
+utokyo-csis,JP,CD,Democratic Republic of the Congo,1,1.0,False,13352.2,social_inequality_health
+cnrs-geocites,FR,HN,Honduras,1,1.0,False,8734.8,urban_planning_sustainability
+pku-urban,CN,JP,Japan,1,0.5,False,2100.7,urban_planning_sustainability
+vid-iiasa,AT,MY,Malaysia,1,0.167,False,9402.1,urban_economics_housing
+vid-iiasa,AT,SG,Singapore,1,0.167,False,9714.7,urban_economics_housing
+vid-iiasa,AT,VN,Vietnam,1,0.167,False,8249.4,urban_economics_housing
+cnrs-geocites,FR,BF,Burkina Faso,1,0.5,False,4080.9,urban_planning_sustainability
+cnrs-geocites,FR,KE,Kenya,1,0.5,False,6485.7,urban_planning_sustainability
+barcelona-urban-hub,ES,KR,South Korea,1,1.0,False,9604.2,urban_economics_housing
+southampton-worldpop,GB,SO,Somalia,1,1.0,False,6961.7,climate_hazards_resilience
+jrc-ghsl,IT,CA,Canada,1,0.25,False,6225.9,gis_geoai_remote_sensing
+stanford-urban,US,SG,Singapore,1,1.0,False,13624.4,urban_planning_sustainability
+mit-dusp-cityscience,US,GB,United Kingdom,1,1.0,False,5266.6,urban_planning_sustainability
+uchicago-csds,US,AT,Austria,1,1.0,False,7543.4,human_mobility_transport
+edinburgh-geo,GB,US,United States,1,0.333,False,5570.3,social_inequality_health
+edinburgh-geo,GB,IT,Italy,1,0.333,False,1928.2,social_inequality_health
+upenn-urban,US,IN,India,1,1.0,False,11871.8,human_mobility_transport
+kth-urban,SE,GR,Greece,1,0.5,False,2408.0,climate_hazards_resilience
+tsinghua-urban,CN,IQ,Iraq,1,0.125,False,6293.3,urban_planning_sustainability
+tsinghua-urban,CN,IR,Iran,1,0.125,False,5599.2,urban_planning_sustainability
+tsinghua-urban,CN,AT,Austria,1,0.125,False,7458.5,urban_planning_sustainability
+tsinghua-urban,CN,RU,Russia,1,0.125,False,5792.9,urban_planning_sustainability
+mpidr,DE,BJ,Benin,1,0.167,False,5362.8,demography_migration
+mpidr,DE,MR,Mauritania,1,0.167,False,4654.7,demography_migration
+mpidr,DE,BT,Bhutan,1,0.167,False,6762.0,demography_migration
+nidi-hague,NL,TH,Thailand,1,0.5,False,9225.0,demography_migration
+nidi-hague,NL,EC,Ecuador,1,0.5,False,9538.0,demography_migration
+liverpool-gdsl,GB,CA,Canada,1,0.333,False,5101.0,social_inequality_health
+leeds-cdrc,GB,MM,Myanmar,1,0.167,False,8531.6,social_inequality_health
+leeds-cdrc,GB,AM,Armenia,1,0.167,False,3727.7,social_inequality_health
+southampton-worldpop,GB,AM,Armenia,1,0.167,False,3702.5,social_inequality_health
+leeds-cdrc,GB,AF,Afghanistan,1,0.167,False,5763.5,social_inequality_health
+upenn-urban,US,CA,Canada,1,1.0,False,609.7,human_mobility_transport
+glasgow-ubdc,GB,NL,The Netherlands,1,1.0,False,710.6,human_mobility_transport
+isi-turin,IT,MA,Morocco,1,0.25,False,1748.8,human_mobility_transport
+northeastern-netsi,US,PR,Puerto Rico,1,0.5,False,2725.3,social_inequality_health
+columbia-ciesin,US,CD,Democratic Republic of the Congo,1,1.0,False,10264.6,demography_migration
+mpidr,DE,SL,Sierra Leone,1,1.0,False,5552.1,demography_migration
+utoronto-cities,CA,AE,United Arab Emirates,1,1.0,False,11088.4,demography_migration
+bristol-geog,GB,DK,Denmark,1,1.0,False,1102.9,human_mobility_transport
+unam-igg,MX,CA,Canada,1,0.2,False,3603.7,urban_planning_sustainability
+unam-igg,MX,US,United States,1,0.2,False,3030.9,urban_planning_sustainability
+unam-igg,MX,BO,Bolivia,1,0.2,False,5177.1,urban_planning_sustainability
+unam-igg,MX,CO,Colombia,1,0.2,False,3175.3,urban_planning_sustainability
+isi-turin,IT,SE,Sweden,1,0.333,False,1731.7,social_inequality_health
+columbia-ciesin,US,MZ,Mozambique,1,0.2,False,13197.4,climate_hazards_resilience
+columbia-ciesin,US,ZW,Zimbabwe,1,0.2,False,12541.9,climate_hazards_resilience
+southampton-worldpop,GB,EC,Ecuador,1,0.2,False,9129.0,climate_hazards_resilience
+uct-acc,ZA,DE,Germany,1,0.333,False,9629.5,climate_hazards_resilience
+bristol-geog,GB,SG,Singapore,1,0.333,False,11023.4,climate_hazards_resilience
+uct-acc,ZA,SG,Singapore,1,0.333,False,9661.4,climate_hazards_resilience
+helsinki-dgl,FI,ID,Indonesia,1,1.0,False,10160.0,climate_hazards_resilience
+ined-paris,FR,UZ,Uzbekistan,1,0.333,False,5144.7,demography_migration
+ined-paris,FR,TJ,Tajikistan,1,0.333,False,5280.6,demography_migration
+harvard-cga-oi,US,KR,South Korea,1,0.333,False,10943.4,social_inequality_health
+harvard-cga-oi,US,HK,Hong Kong,1,0.333,False,12792.9,social_inequality_health
+cuhk-iseis,HK,MX,Mexico,1,0.5,False,14133.4,climate_hazards_resilience
+melbourne-aurin,AU,TW,Taiwan,1,0.143,False,7406.5,social_inequality_health
+eth-ivt,CH,HU,Hungary,1,1.0,False,788.6,human_mobility_transport
+jrc-ghsl,IT,HU,Hungary,1,1.0,False,816.9,human_mobility_transport
+usp-cem,BR,FR,France,1,0.333,False,9401.7,urban_planning_sustainability
+usp-cem,BR,IT,Italy,1,0.333,False,9475.2,urban_planning_sustainability
+uct-acc,ZA,IT,Italy,1,1.0,False,8457.3,urban_economics_housing
+nus-ual,SG,NZ,New Zealand,1,1.0,False,8524.8,urban_planning_sustainability
+ined-paris,FR,MY,Malaysia,1,1.0,False,10421.9,urban_planning_sustainability
+puc-chile-cedeus,CL,ZA,South Africa,1,0.5,False,9215.1,human_mobility_transport
+upm-transyt,ES,US,United States,1,0.5,False,6088.7,human_mobility_transport
+uct-acc,ZA,CD,Democratic Republic of the Congo,1,0.5,False,3311.7,demography_migration
+jrc-ghsl,IT,AU,Australia,1,1.0,False,16520.7,demography_migration
+barcelona-urban-hub,ES,MX,Mexico,1,1.0,False,9488.2,urban_economics_housing
+asu-sparc,US,IE,Ireland,1,1.0,False,8016.7,demography_migration
+turing-urban,GB,IN,India,1,1.0,False,6710.5,demography_migration
+southampton-worldpop,GB,DO,Dominican Republic,1,0.333,False,6924.0,social_inequality_health
+mit-dusp-cityscience,US,AU,Australia,1,1.0,False,16476.4,urban_planning_sustainability
+nidi-hague,NL,IL,Israel,1,0.25,False,3365.7,demography_migration
+tsinghua-urban,CN,GB,United Kingdom,1,0.333,False,8140.7,gis_geoai_remote_sensing
+santa-fe-institute,US,KH,Cambodia,1,1.0,False,13845.1,urban_planning_sustainability
+ced-barcelona,ES,PR,Puerto Rico,1,0.167,False,6870.3,demography_migration
+ced-barcelona,ES,NI,Nicaragua,1,0.167,False,8981.3,demography_migration
+columbia-ciesin,US,IS,Iceland,1,0.045,False,4204.6,social_inequality_health
+ined-paris,FR,IS,Iceland,1,0.045,False,2226.6,social_inequality_health
+columbia-ciesin,US,AU,Australia,1,0.045,False,16225.9,social_inequality_health
+columbia-ciesin,US,NZ,New Zealand,1,0.045,False,14403.5,social_inequality_health
+columbia-ciesin,US,KR,South Korea,1,0.045,False,11056.6,social_inequality_health
+columbia-ciesin,US,NO,Norway,1,0.045,False,5914.1,social_inequality_health
+columbia-ciesin,US,CZ,Czechia,1,0.045,False,6570.6,social_inequality_health
+columbia-ciesin,US,SK,Slovakia,1,0.045,False,6846.5,social_inequality_health
+columbia-ciesin,US,PL,Poland,1,0.045,False,6852.8,social_inequality_health
+columbia-ciesin,US,ES,Spain,1,0.045,False,5768.0,social_inequality_health
+columbia-ciesin,US,CA,Canada,1,0.045,False,541.0,social_inequality_health
+columbia-ciesin,US,SE,Sweden,1,0.045,False,6319.5,social_inequality_health
+columbia-ciesin,US,BE,Belgium,1,0.045,False,5890.1,social_inequality_health
+columbia-ciesin,US,NL,The Netherlands,1,0.045,False,5862.0,social_inequality_health
+columbia-ciesin,US,CY,Cyprus,1,0.045,False,8785.6,social_inequality_health
+ined-paris,FR,CY,Cyprus,1,0.045,False,2950.4,social_inequality_health
+columbia-ciesin,US,BG,Bulgaria,1,0.045,False,7583.4,social_inequality_health
+ined-paris,FR,BG,Bulgaria,1,0.045,False,1756.1,social_inequality_health
+columbia-ciesin,US,HR,Croatia,1,0.045,False,6904.8,social_inequality_health
+columbia-ciesin,US,HU,Hungary,1,0.045,False,7007.5,social_inequality_health
+columbia-ciesin,US,LV,Latvia,1,0.045,False,6756.7,social_inequality_health
+columbia-ciesin,US,ME,Montenegro,1,0.045,False,7326.6,social_inequality_health
+ined-paris,FR,ME,Montenegro,1,0.045,False,1489.8,social_inequality_health
+columbia-ciesin,US,SI,Slovenia,1,0.045,False,6793.7,social_inequality_health
+csh-vienna,AT,BR,Brazil,1,0.5,False,9527.1,urban_economics_housing
+mpidr,DE,TW,Taiwan,1,0.077,False,8941.2,demography_migration
+csh-vienna,AT,BJ,Benin,1,0.5,False,4818.8,spatial_complexity_networks
+ucl-casa,GB,BJ,Benin,1,0.5,False,5013.6,spatial_complexity_networks
+csh-vienna,AT,TG,Togo,1,0.5,False,4894.6,spatial_complexity_networks
+ucl-casa,GB,TG,Togo,1,0.5,False,5048.2,spatial_complexity_networks
+mpidr,DE,ET,Ethiopia,1,1.0,False,5541.7,demography_migration
+oxford-lcds,GB,AR,Argentina,1,0.1,False,11094.6,urban_economics_housing
+oxford-lcds,GB,VE,Venezuela,1,0.1,False,7748.5,urban_economics_housing
+oxford-lcds,GB,SR,Suriname,1,0.1,False,7087.6,urban_economics_housing
+oxford-lcds,GB,UY,Uruguay,1,0.1,False,11009.7,urban_economics_housing
+oxford-lcds,GB,PY,Paraguay,1,0.1,False,10171.6,urban_economics_housing
+oxford-lcds,GB,NI,Nicaragua,1,0.1,False,8608.6,urban_economics_housing
+oxford-lcds,GB,GT,Guatemala,1,0.1,False,8686.6,urban_economics_housing
+ced-barcelona,ES,CD,Democratic Republic of the Congo,1,1.0,False,5269.7,social_inequality_health
+ucb-iurd,US,ES,Spain,1,1.0,False,9301.5,human_mobility_transport
+utrecht-geo,NL,NO,Norway,1,1.0,False,936.5,urban_economics_housing
+mit-dusp-cityscience,US,HU,Hungary,1,0.125,False,6703.8,human_mobility_transport
+utrecht-geo,NL,HU,Hungary,1,0.125,False,1119.5,human_mobility_transport
+mit-dusp-cityscience,US,PL,Poland,1,0.125,False,6551.8,human_mobility_transport
+mit-dusp-cityscience,US,BG,Bulgaria,1,0.125,False,7279.5,human_mobility_transport
+mit-dusp-cityscience,US,AT,Austria,1,0.125,False,6492.3,human_mobility_transport
+utrecht-geo,NL,AT,Austria,1,0.125,False,908.8,human_mobility_transport
+mit-dusp-cityscience,US,FI,Finland,1,0.125,False,6329.0,human_mobility_transport
+utoronto-cities,CA,TR,Turkey,1,1.0,False,8493.8,human_mobility_transport
+ucsb-spatial,US,NG,Nigeria,1,1.0,False,12652.9,climate_hazards_resilience
+uct-acc,ZA,GH,Ghana,1,1.0,False,4815.0,urban_planning_sustainability
+nidi-hague,NL,IR,Iran,1,0.2,False,4103.0,demography_migration
+nidi-hague,NL,SO,Somalia,1,0.2,False,6731.0,demography_migration
+bristol-geog,GB,GH,Ghana,1,1.0,False,5106.9,urban_planning_sustainability
+ined-paris,FR,RS,Serbia,1,0.25,False,1444.8,social_inequality_health
+vid-iiasa,AT,BD,Bangladesh,1,1.0,False,6910.6,demography_migration
+hku-usi,HK,SL,Sierra Leone,1,0.091,False,13338.3,climate_hazards_resilience
+tsinghua-urban,CN,SL,Sierra Leone,1,0.091,False,12553.7,climate_hazards_resilience
+tsinghua-urban,CN,MW,Malawi,1,0.091,False,10387.3,climate_hazards_resilience
+hku-usi,HK,TG,Togo,1,0.091,False,12067.2,climate_hazards_resilience
+tsinghua-urban,CN,TG,Togo,1,0.091,False,11656.7,climate_hazards_resilience
+hku-usi,HK,ZM,Zambia,1,0.091,False,10235.9,climate_hazards_resilience
+tsinghua-urban,CN,ZM,Zambia,1,0.091,False,10940.2,climate_hazards_resilience
+hku-usi,HK,AO,Angola,1,0.091,False,11491.2,climate_hazards_resilience
+tsinghua-urban,CN,AO,Angola,1,0.091,False,11754.6,climate_hazards_resilience
+hku-usi,HK,GN,Guinea,1,0.091,False,13322.1,climate_hazards_resilience
+tsinghua-urban,CN,GN,Guinea,1,0.091,False,12499.2,climate_hazards_resilience
+hku-usi,HK,LA,Laos,1,0.091,False,1310.6,climate_hazards_resilience
+tsinghua-urban,CN,LA,Laos,1,0.091,False,2735.1,climate_hazards_resilience
+hku-usi,HK,KH,Cambodia,1,0.091,False,1544.3,climate_hazards_resilience
+tsinghua-urban,CN,KH,Cambodia,1,0.091,False,3350.2,climate_hazards_resilience
+utokyo-csis,JP,LK,Sri Lanka,1,1.0,False,6851.2,human_mobility_transport
+ucsb-spatial,US,KE,Kenya,1,0.5,False,15596.5,urban_planning_sustainability
+ucsb-spatial,US,ZM,Zambia,1,0.5,False,16182.9,urban_planning_sustainability
+standrews-cpc,GB,IE,Ireland,1,1.0,False,400.1,social_inequality_health
+santa-fe-institute,US,HR,Croatia,1,1.0,False,9247.1,social_inequality_health
+glasgow-ubdc,GB,KR,South Korea,1,1.0,False,8652.7,human_mobility_transport
+ucl-casa,GB,SA,Saudi Arabia,1,1.0,False,4943.7,urban_planning_sustainability
+northeastern-netsi,US,IN,India,1,1.0,False,11478.4,social_inequality_health
+helsinki-dgl,FI,RU,Russia,1,1.0,False,892.4,human_mobility_transport
+harvard-cga-oi,US,CA,Canada,1,1.0,False,499.6,human_mobility_transport
+uva-cus,NL,BR,Brazil,1,1.0,False,9114.8,urban_planning_sustainability
+mit-senseable,US,AT,Austria,1,0.25,False,6492.3,human_mobility_transport
+glasgow-ubdc,GB,FR,France,1,1.0,False,898.4,urban_planning_sustainability
+helsinki-dgl,FI,ZA,South Africa,1,1.0,False,9558.0,human_mobility_transport
+ined-paris,FR,TN,Tunisia,1,1.0,False,1489.3,urban_planning_sustainability
+hku-usi,HK,PK,Pakistan,1,0.5,False,4193.5,urban_economics_housing
+dtu-transport,DK,GB,United Kingdom,1,1.0,False,956.5,human_mobility_transport
+hku-usi,HK,PG,Papua New Guinea,1,0.25,False,5044.2,urban_planning_sustainability
+tsinghua-urban,CN,PG,Papua New Guinea,1,0.25,False,6340.4,urban_planning_sustainability
+ucl-casa,GB,VN,Vietnam,1,1.0,False,9235.3,climate_hazards_resilience
+utokyo-csis,JP,CL,Chile,1,0.143,False,17237.7,urban_planning_sustainability
+southampton-worldpop,GB,IR,Iran,1,1.0,False,4487.0,gis_geoai_remote_sensing
+eth-ivt,CH,CD,Democratic Republic of the Congo,1,0.5,False,5786.0,human_mobility_transport
+edinburgh-geo,GB,SG,Singapore,1,1.0,False,10937.5,demography_migration
+turing-urban,GB,TZ,Tanzania,1,1.0,False,7265.1,human_mobility_transport
+vid-iiasa,AT,GU,Guam,1,0.5,False,11493.1,demography_migration
+unam-igg,MX,ZA,South Africa,1,1.0,False,14594.9,climate_hazards_resilience
+oxford-lcds,GB,BO,Bolivia,1,0.333,False,9595.8,demography_migration
+oxford-lcds,GB,PE,Peru,1,0.333,False,10109.1,demography_migration
+hku-usi,HK,PH,Philippines,1,0.091,False,1125.2,human_mobility_transport
+utrecht-geo,NL,KE,Kenya,1,1.0,False,6634.5,urban_planning_sustainability
+asu-sparc,US,IN,India,1,1.0,False,13048.6,social_inequality_health
+ced-barcelona,ES,LT,Lithuania,1,0.167,False,2243.3,demography_migration
+tsinghua-urban,CN,JP,Japan,1,1.0,False,2100.7,climate_hazards_resilience
+glasgow-ubdc,GB,NZ,New Zealand,1,1.0,False,18392.5,climate_hazards_resilience
+unsw-cityfutures,AU,SG,Singapore,1,0.125,False,6298.8,urban_economics_housing
+nidi-hague,NL,HR,Croatia,1,0.5,False,1098.4,social_inequality_health
+cnrs-geocites,FR,GH,Ghana,1,1.0,False,4826.1,human_mobility_transport
+northeastern-netsi,US,CO,Colombia,1,1.0,False,4208.1,social_inequality_health
+puc-chile-cedeus,CL,ID,Indonesia,1,0.333,False,15597.7,social_inequality_health
+utokyo-csis,JP,ES,Spain,1,0.5,False,10762.1,urban_planning_sustainability
+turing-urban,GB,PT,Portugal,1,1.0,False,1586.6,human_mobility_transport
+bristol-geog,GB,KE,Kenya,1,1.0,False,6934.5,urban_economics_housing
+pku-urban,CN,HK,Hong Kong,1,0.333,False,1959.1,urban_economics_housing
+pku-urban,CN,MO,Macao,1,0.333,False,1990.9,urban_economics_housing
+mpidr,DE,EG,Egypt,1,0.333,False,3076.4,demography_migration
+cnrs-geocites,FR,ID,Indonesia,1,1.0,False,11580.3,spatial_complexity_networks
+ced-barcelona,ES,RO,Romania,1,0.25,False,1973.3,demography_migration
+ucb-iurd,US,MX,Mexico,1,0.25,False,3034.3,human_mobility_transport
+kth-urban,SE,SN,Senegal,1,0.333,False,5746.6,climate_hazards_resilience
+kth-urban,SE,KE,Kenya,1,0.333,False,6935.5,climate_hazards_resilience
+ucb-iurd,US,IL,Israel,1,1.0,False,11926.5,human_mobility_transport
+eth-ivt,CH,UA,Ukraine,1,0.5,False,1634.3,human_mobility_transport
+hku-usi,HK,EG,Egypt,1,0.5,False,8138.1,climate_hazards_resilience
+pku-urban,CN,EG,Egypt,1,0.5,False,7539.1,climate_hazards_resilience
+columbia-ciesin,US,NA,Namibia,1,1.0,False,11707.9,climate_hazards_resilience
+southampton-worldpop,GB,PE,Peru,1,0.5,False,10069.2,demography_migration
+southampton-worldpop,GB,BO,Bolivia,1,0.5,False,9542.0,demography_migration
+leeds-cdrc,GB,UG,Uganda,1,0.5,False,6720.2,urban_economics_housing
+jrc-ghsl,IT,CZ,Czechia,1,0.25,False,642.1,human_mobility_transport
+oxford-lcds,GB,BF,Burkina Faso,1,1.0,False,4380.2,climate_hazards_resilience
+southampton-worldpop,GB,BF,Burkina Faso,1,1.0,False,4285.9,climate_hazards_resilience
+ced-barcelona,ES,SI,Slovenia,1,0.25,False,1116.3,demography_migration
+vid-iiasa,AT,GR,Greece,1,0.25,False,1270.0,demography_migration
+cuhk-iseis,HK,IT,Italy,1,1.0,False,9282.4,human_mobility_transport
+nyu-cusp,US,GB,United Kingdom,1,1.0,False,5570.5,urban_economics_housing
+lse-cities-spatial,GB,FR,France,1,0.2,False,343.5,urban_economics_housing
+lse-cities-spatial,GB,PT,Portugal,1,0.2,False,1586.6,urban_economics_housing
+liverpool-gdsl,GB,FI,Finland,1,0.25,False,1841.4,demography_migration
+edinburgh-geo,GB,ZA,South Africa,1,0.333,False,9557.3,social_inequality_health
+leeds-cdrc,GB,HK,Hong Kong,1,0.5,False,9554.8,climate_hazards_resilience
+epfl-lasur-luts,CH,NL,The Netherlands,1,1.0,False,663.4,human_mobility_transport
+liverpool-gdsl,GB,KE,Kenya,1,1.0,False,7105.1,urban_planning_sustainability
+polimi-dastu,IT,RO,Romania,1,1.0,False,1332.8,demography_migration
+isi-turin,IT,ID,Indonesia,1,1.0,False,11212.4,social_inequality_health
+jrc-ghsl,IT,GR,Greece,1,0.5,False,1519.7,urban_economics_housing
+jrc-ghsl,IT,FI,Finland,1,0.5,False,1922.6,urban_economics_housing
+isi-turin,IT,BF,Burkina Faso,1,0.167,False,3741.0,urban_economics_housing
+isi-turin,IT,CM,Cameroon,1,0.167,False,4596.3,urban_economics_housing
+isi-turin,IT,ML,Mali,1,0.167,False,3785.3,urban_economics_housing
+isi-turin,IT,NG,Nigeria,1,0.167,False,4004.5,urban_economics_housing
+isi-turin,IT,SY,Syria,1,0.167,False,2757.9,urban_economics_housing
+isi-turin,IT,YE,Yemen,1,0.167,False,4749.6,urban_economics_housing
+jrc-ghsl,IT,PT,Portugal,1,0.5,False,1655.5,urban_economics_housing
+standrews-cpc,GB,RU,Russia,1,0.5,False,2474.6,demography_migration
+eth-ivt,CH,KR,South Korea,1,0.167,False,8772.3,social_inequality_health
+hku-usi,HK,CH,Switzerland,1,0.167,False,9397.7,social_inequality_health
+oxford-lcds,GB,UA,Ukraine,1,1.0,False,2204.6,human_mobility_transport
+southampton-worldpop,GB,UA,Ukraine,1,1.0,False,2231.2,human_mobility_transport
+ced-barcelona,ES,ML,Mali,1,1.0,False,3241.9,demography_migration
+mpidr,DE,ML,Mali,1,1.0,False,4822.1,demography_migration
+vid-iiasa,AT,TW,Taiwan,1,0.5,False,9005.7,urban_planning_sustainability
+helsinki-dgl,FI,BE,Belgium,1,0.5,False,1647.8,urban_planning_sustainability
+nidi-hague,NL,SY,Syria,1,0.25,False,3284.2,demography_migration
+puc-chile-cedeus,CL,UY,Uruguay,1,0.333,False,1349.6,urban_planning_sustainability
+ucb-iurd,US,UG,Uganda,1,0.333,False,15047.8,human_mobility_transport
+kth-urban,SE,BE,Belgium,1,0.091,False,1280.5,human_mobility_transport
+kth-urban,SE,IT,Italy,1,0.091,False,1976.5,human_mobility_transport
+kth-urban,SE,HU,Hungary,1,0.091,False,1317.1,human_mobility_transport
+kth-urban,SE,EG,Egypt,1,0.091,False,3398.9,human_mobility_transport
+kth-urban,SE,IQ,Iraq,1,0.091,False,3478.7,human_mobility_transport
+kth-urban,SE,JO,Jordan,1,0.091,False,3321.8,human_mobility_transport
+kth-urban,SE,LB,Lebanon,1,0.091,False,3105.4,human_mobility_transport
+kth-urban,SE,SA,Saudi Arabia,1,0.091,False,4449.0,human_mobility_transport
+jrc-ghsl,IT,MX,Mexico,1,1.0,False,9764.0,demography_migration
+tu-delft-urban,NL,MT,Malta,1,0.5,False,1962.2,human_mobility_transport
+csh-vienna,AT,AM,Armenia,1,0.25,False,2398.6,demography_migration
+csh-vienna,AT,CY,Cyprus,1,0.25,False,2015.0,demography_migration
+liverpool-gdsl,GB,HK,Hong Kong,1,1.0,False,9657.1,social_inequality_health
+mit-dusp-cityscience,US,SL,Sierra Leone,1,1.0,False,6761.3,human_mobility_transport
+isi-turin,IT,EC,Ecuador,1,0.333,False,9728.2,social_inequality_health
+isi-turin,IT,SV,El Salvador,1,0.333,False,9463.1,social_inequality_health
+ucl-casa,GB,NZ,New Zealand,1,0.2,False,18813.8,social_inequality_health
+northeastern-netsi,US,RU,Russia,1,0.5,False,7219.3,urban_economics_housing
+santa-fe-institute,US,RU,Russia,1,0.5,False,9276.1,urban_economics_housing
+northeastern-netsi,US,UA,Ukraine,1,0.5,False,7209.3,urban_economics_housing
+kth-urban,SE,KH,Cambodia,1,0.333,False,8723.7,climate_hazards_resilience
+kth-urban,SE,BO,Bolivia,1,0.333,False,11021.4,climate_hazards_resilience
+jrc-ghsl,IT,EE,Estonia,1,1.0,False,1855.6,gis_geoai_remote_sensing
+utrecht-geo,NL,MZ,Mozambique,1,0.5,False,9082.1,climate_hazards_resilience
+utrecht-geo,NL,ZA,South Africa,1,0.5,False,8942.1,climate_hazards_resilience
+mpidr,DE,ZM,Zambia,1,1.0,False,7877.8,social_inequality_health
+polimi-dastu,IT,DE,Germany,1,0.333,False,842.9,urban_planning_sustainability
+puc-chile-cedeus,CL,DE,Germany,1,0.333,False,12525.3,urban_planning_sustainability
+cuhk-iseis,HK,PH,Philippines,1,1.0,False,1122.9,urban_planning_sustainability
+turing-urban,GB,GR,Greece,1,0.333,False,2391.3,human_mobility_transport
+ucl-casa,GB,GR,Greece,1,0.333,False,2391.3,human_mobility_transport
+eth-ivt,CH,TH,Thailand,1,0.111,False,9035.4,human_mobility_transport
+eth-ivt,CH,TR,Turkey,1,0.111,False,2088.4,human_mobility_transport
+eth-ivt,CH,AU,Australia,1,0.111,False,16505.3,human_mobility_transport
+stanford-urban,US,EC,Ecuador,1,1.0,False,6125.9,human_mobility_transport
+utokyo-csis,JP,AU,Australia,1,1.0,False,7952.0,urban_planning_sustainability
+southampton-worldpop,GB,MX,Mexico,1,1.0,False,8866.1,social_inequality_health
+jrc-ghsl,IT,NL,The Netherlands,1,0.25,False,777.8,human_mobility_transport
+edinburgh-geo,GB,MO,Macao,1,0.333,False,9502.0,climate_hazards_resilience
+mpidr,DE,MD,Moldova,1,0.167,False,1413.0,demography_migration
+polimi-dastu,IT,EG,Egypt,1,1.0,False,2568.2,human_mobility_transport
+ucb-iurd,US,AU,Australia,1,1.0,False,12209.8,social_inequality_health
+isi-turin,IT,BE,Belgium,1,0.143,False,687.0,social_inequality_health
+isi-turin,IT,NL,The Netherlands,1,0.143,False,837.4,social_inequality_health
+isi-turin,IT,PT,Portugal,1,0.143,False,1557.8,social_inequality_health
+sciencespo-cities,FR,JP,Japan,1,0.167,False,9717.6,social_inequality_health
+ced-barcelona,ES,NP,Nepal,1,1.0,False,7481.7,social_inequality_health
+vid-iiasa,AT,DZ,Algeria,1,0.25,False,1662.6,climate_hazards_resilience
+vid-iiasa,AT,MA,Morocco,1,0.25,False,2482.1,climate_hazards_resilience
+wuhan-liesmars,CN,EG,Egypt,1,1.0,False,7759.0,gis_geoai_remote_sensing
+unsw-cityfutures,AU,SA,Saudi Arabia,1,1.0,False,12780.8,climate_hazards_resilience
+utrecht-geo,NL,IL,Israel,1,1.0,False,3318.0,human_mobility_transport
+hku-usi,HK,AR,Argentina,1,0.2,False,18462.4,climate_hazards_resilience
+dtu-transport,DK,ES,Spain,1,1.0,False,2077.8,human_mobility_transport
+lse-cities-spatial,GB,KR,South Korea,1,1.0,False,8859.5,demography_migration
+isi-turin,IT,PH,Philippines,1,1.0,False,10601.1,climate_hazards_resilience
+uchicago-csds,US,SE,Sweden,1,1.0,False,6883.3,social_inequality_health
+wuhan-liesmars,CN,PH,Philippines,1,0.333,False,1912.1,gis_geoai_remote_sensing
+bristol-geog,GB,VN,Vietnam,1,1.0,False,9391.5,climate_hazards_resilience
+hku-usi,HK,CO,Colombia,1,0.125,False,16895.7,urban_planning_sustainability
+tsinghua-urban,CN,CO,Colombia,1,0.125,False,14950.1,urban_planning_sustainability
+hku-usi,HK,CI,Côte d'Ivoire,1,0.125,False,12626.7,urban_planning_sustainability
+tsinghua-urban,CN,CI,Côte d'Ivoire,1,0.125,False,12131.2,urban_planning_sustainability
+csh-vienna,AT,AU,Australia,1,0.143,False,15915.0,human_mobility_transport
+csh-vienna,AT,NZ,New Zealand,1,0.143,False,18152.3,human_mobility_transport
+csh-vienna,AT,NL,The Netherlands,1,0.143,False,936.4,human_mobility_transport
+nyu-cusp,US,CZ,Czechia,1,1.0,False,6570.6,human_mobility_transport
+asu-sparc,US,TW,Taiwan,1,1.0,False,11402.9,human_mobility_transport
+hku-usi,HK,AE,United Arab Emirates,1,0.5,False,6056.2,climate_hazards_resilience
+tsinghua-urban,CN,AE,United Arab Emirates,1,0.5,False,5961.2,climate_hazards_resilience
+mpidr,DE,CI,Côte d'Ivoire,1,0.25,False,5614.7,demography_migration
+mpidr,DE,DZ,Algeria,1,0.25,False,2051.5,demography_migration
+cnrs-geocites,FR,KZ,Kazakhstan,1,1.0,False,4751.3,urban_planning_sustainability
+columbia-ciesin,US,SV,El Salvador,1,0.333,False,3346.9,climate_hazards_resilience
+ced-barcelona,ES,UG,Uganda,1,1.0,False,5507.8,demography_migration
+utokyo-csis,JP,UA,Ukraine,1,1.0,False,8200.2,human_mobility_transport
+standrews-cpc,GB,ZA,South Africa,1,1.0,False,9583.8,social_inequality_health
+unsw-cityfutures,AU,KE,Kenya,1,0.125,False,12152.9,urban_economics_housing
+unsw-cityfutures,AU,MY,Malaysia,1,0.125,False,6614.0,urban_economics_housing
+unsw-cityfutures,AU,TZ,Tanzania,1,0.125,False,11915.7,urban_economics_housing
+unsw-cityfutures,AU,UG,Uganda,1,0.125,False,12636.0,urban_economics_housing
+standrews-cpc,GB,CR,Costa Rica,1,0.333,False,8575.8,social_inequality_health
+standrews-cpc,GB,MX,Mexico,1,0.333,False,8599.5,social_inequality_health
+pku-urban,CN,TW,Taiwan,1,1.0,False,1719.5,climate_hazards_resilience
+santa-fe-institute,US,IS,Iceland,1,1.0,False,6207.7,climate_hazards_resilience
+ucsb-spatial,US,IL,Israel,1,1.0,False,12200.5,human_mobility_transport
+southampton-worldpop,GB,BE,Belgium,1,0.5,False,405.0,human_mobility_transport
+cuhk-iseis,HK,BD,Bangladesh,1,1.0,False,2434.8,climate_hazards_resilience
+mit-dusp-cityscience,US,CA,Canada,1,1.0,False,499.6,human_mobility_transport
+utoronto-cities,CA,TZ,Tanzania,1,1.0,False,12488.3,human_mobility_transport
+northeastern-netsi,US,MX,Mexico,1,1.0,False,3665.4,social_inequality_health
+mcgill-tram,CA,PS,Palestine,1,0.5,False,8831.5,urban_planning_sustainability
+eth-ivt,CH,MY,Malaysia,1,0.2,False,9987.6,climate_hazards_resilience
+eth-ivt,CH,SS,South Sudan,1,0.2,False,5215.7,climate_hazards_resilience
+santa-fe-institute,US,ES,Spain,1,1.0,False,8416.3,climate_hazards_resilience
+utrecht-geo,NL,DK,Denmark,1,0.5,False,629.6,human_mobility_transport
+hku-usi,HK,FR,France,1,0.5,False,9628.4,urban_planning_sustainability
+wuhan-liesmars,CN,PS,Palestine,1,0.5,False,7335.6,gis_geoai_remote_sensing
+wuhan-liesmars,CN,IL,Israel,1,0.5,False,7338.7,gis_geoai_remote_sensing
+epfl-lasur-luts,CH,RW,Rwanda,1,1.0,False,5857.2,climate_hazards_resilience
+helsinki-dgl,FI,IS,Iceland,1,1.0,False,2414.1,human_mobility_transport
+nyu-cusp,US,FR,France,1,0.5,False,5837.1,human_mobility_transport
+nyu-cusp,US,RU,Russia,1,1.0,False,7510.1,human_mobility_transport
+santa-fe-institute,US,EC,Ecuador,1,1.0,False,4898.7,spatial_complexity_networks
+leeds-cdrc,GB,IE,Ireland,1,1.0,False,315.6,human_mobility_transport
+utokyo-csis,JP,KR,South Korea,1,0.5,False,1154.0,urban_planning_sustainability
+unsw-cityfutures,AU,GR,Greece,1,0.2,False,15327.2,climate_hazards_resilience
+unsw-cityfutures,AU,BE,Belgium,1,0.2,False,16744.0,climate_hazards_resilience
+ined-paris,FR,PE,Peru,1,0.25,False,10262.5,demography_migration
+ined-paris,FR,BJ,Benin,1,0.333,False,4718.4,social_inequality_health
+leeds-cdrc,GB,FI,Finland,1,0.5,False,1739.5,human_mobility_transport
+upm-transyt,ES,MA,Morocco,1,0.5,False,767.5,human_mobility_transport
+ucsb-spatial,US,MX,Mexico,1,1.0,False,2624.4,demography_migration
+oxford-lcds,GB,GR,Greece,1,0.167,False,2472.6,demography_migration
+ced-barcelona,ES,PG,Papua New Guinea,1,0.2,False,15082.6,demography_migration
+ced-barcelona,ES,BI,Burundi,1,0.2,False,5702.7,demography_migration
+ced-barcelona,ES,RW,Rwanda,1,0.2,False,5595.6,demography_migration
+ced-barcelona,ES,HT,Haiti,1,0.2,False,7375.7,demography_migration
+ced-barcelona,ES,ZW,Zimbabwe,1,0.2,False,7240.7,demography_migration
+ucl-casa,GB,SE,Sweden,1,1.0,False,1432.6,social_inequality_health
+hku-usi,HK,SA,Saudi Arabia,1,1.0,False,6811.1,human_mobility_transport
+mit-dusp-cityscience,US,TH,Thailand,1,0.25,False,13717.9,demography_migration
+mit-dusp-cityscience,US,TW,Taiwan,1,0.25,False,12406.0,demography_migration
+colmex-cedua,MX,ES,Spain,1,0.5,False,9074.8,demography_migration
+upenn-urban,US,HK,Hong Kong,1,1.0,False,13015.8,urban_planning_sustainability
+unsw-cityfutures,AU,IR,Iran,1,1.0,False,12906.3,urban_planning_sustainability
+dtu-transport,DK,CL,Chile,1,1.0,False,12629.9,human_mobility_transport
+kth-urban,SE,NL,The Netherlands,1,0.25,False,1125.4,gis_geoai_remote_sensing
+kth-urban,SE,CH,Switzerland,1,0.25,False,1544.0,gis_geoai_remote_sensing
+kth-urban,SE,EE,Estonia,1,0.25,False,378.9,gis_geoai_remote_sensing
+kth-urban,SE,DE,Germany,1,0.25,False,810.0,gis_geoai_remote_sensing
+cnrs-geocites,FR,RO,Romania,1,1.0,False,1867.5,urban_planning_sustainability
+oxford-lcds,GB,AT,Austria,1,0.045,False,1316.8,demography_migration
+oxford-lcds,GB,HR,Croatia,1,0.045,False,1419.4,demography_migration
+oxford-lcds,GB,CZ,Czechia,1,0.045,False,1112.1,demography_migration
+oxford-lcds,GB,HU,Hungary,1,0.045,False,1530.7,demography_migration
+oxford-lcds,GB,LV,Latvia,1,0.045,False,1730.1,demography_migration
+oxford-lcds,GB,CH,Switzerland,1,0.045,False,825.4,demography_migration
+dtu-transport,DK,AT,Austria,1,0.5,False,880.1,human_mobility_transport
+hku-usi,HK,IR,Iran,1,1.0,False,6174.6,climate_hazards_resilience
+jrc-ghsl,IT,RO,Romania,1,0.2,False,1377.2,urban_economics_housing
+hku-usi,HK,CU,Cuba,1,1.0,False,14660.4,human_mobility_transport
+mpidr,DE,CY,Cyprus,1,0.2,False,2670.7,demography_migration
+mpidr,DE,IE,Ireland,1,0.2,False,1210.7,demography_migration
+mpidr,DE,MT,Malta,1,0.2,False,2030.4,demography_migration
+cnr-isti-kdd,IT,AU,Australia,1,1.0,False,16391.9,human_mobility_transport
+ined-paris,FR,PS,Palestine,1,1.0,False,3332.2,demography_migration
+wuhan-liesmars,CN,BY,Belarus,1,0.25,False,7100.0,climate_hazards_resilience
+standrews-cpc,GB,NA,Namibia,1,1.0,False,8971.4,social_inequality_health
+mit-dusp-cityscience,US,SE,Sweden,1,1.0,False,6025.0,human_mobility_transport
+santa-fe-institute,US,BR,Brazil,1,0.333,False,8361.9,social_inequality_health
+csh-vienna,AT,CL,Chile,1,0.5,False,12507.0,social_inequality_health
+ced-barcelona,ES,RS,Serbia,1,0.143,False,1531.7,demography_migration
+utoronto-cities,CA,AT,Austria,1,0.5,False,6913.6,human_mobility_transport
+utoronto-cities,CA,DE,Germany,1,0.5,False,6472.8,human_mobility_transport
+epfl-lasur-luts,CH,SA,Saudi Arabia,1,0.143,False,4292.7,climate_hazards_resilience
+nus-ual,SG,SA,Saudi Arabia,1,0.143,False,6655.9,climate_hazards_resilience
+epfl-lasur-luts,CH,NG,Nigeria,1,0.143,False,4165.9,climate_hazards_resilience
+nus-ual,SG,NG,Nigeria,1,0.143,False,10683.1,climate_hazards_resilience
+epfl-lasur-luts,CH,JP,Japan,1,0.143,False,9747.3,climate_hazards_resilience
+ucl-casa,GB,ID,Indonesia,1,0.333,False,11715.9,climate_hazards_resilience
+polimi-dastu,IT,IN,India,1,1.0,False,6129.2,social_inequality_health
+tu-delft-urban,NL,NO,Norway,1,1.0,False,963.8,human_mobility_transport
+eth-ivt,CH,UY,Uruguay,1,1.0,False,11178.3,climate_hazards_resilience
+nidi-hague,NL,ID,Indonesia,1,1.0,False,11405.9,demography_migration
+leeds-cdrc,GB,LU,Luxembourg,1,1.0,False,704.0,urban_economics_housing
+upm-transyt,ES,LU,Luxembourg,1,1.0,False,1279.3,urban_economics_housing
+tsinghua-urban,CN,SN,Senegal,1,0.5,False,12293.0,human_mobility_transport
+uct-acc,ZA,SL,Sierra Leone,1,0.333,False,5782.5,climate_hazards_resilience
+uct-acc,ZA,GM,Gambia,1,0.333,False,6446.4,climate_hazards_resilience
+standrews-cpc,GB,SY,Syria,1,0.25,False,3903.0,demography_migration
+standrews-cpc,GB,AF,Afghanistan,1,0.25,False,5803.5,demography_migration
+standrews-cpc,GB,IQ,Iraq,1,0.25,False,4388.1,demography_migration
+mpidr,DE,SG,Singapore,1,0.167,False,10002.9,demography_migration
+southampton-worldpop,GB,PG,Papua New Guinea,1,1.0,False,14588.5,climate_hazards_resilience
+pku-urban,CN,UA,Ukraine,1,0.5,False,6451.1,human_mobility_transport
+cuhk-iseis,HK,DE,Germany,1,0.2,False,8752.5,urban_planning_sustainability
+hku-usi,HK,DE,Germany,1,0.2,False,8750.5,urban_planning_sustainability
+melbourne-aurin,AU,JP,Japan,1,0.333,False,8188.5,climate_hazards_resilience
+mpidr,DE,TH,Thailand,1,0.167,False,8670.4,demography_migration
+mpidr,DE,ID,Indonesia,1,0.167,False,10871.0,demography_migration
+cuhk-iseis,HK,NZ,New Zealand,1,0.167,False,9425.8,gis_geoai_remote_sensing
+csh-vienna,AT,PL,Poland,1,0.5,False,558.5,urban_planning_sustainability
+epfl-lasur-luts,CH,IT,Italy,1,0.25,False,693.4,human_mobility_transport
+wuhan-liesmars,CN,TR,Turkey,1,0.5,False,7257.7,climate_hazards_resilience
+wuhan-liesmars,CN,GH,Ghana,1,0.25,False,11986.1,urban_planning_sustainability
+wuhan-liesmars,CN,ZA,South Africa,1,0.25,False,11082.9,urban_planning_sustainability
+wuhan-liesmars,CN,KE,Kenya,1,0.25,False,8883.0,urban_planning_sustainability
+wuhan-liesmars,CN,TN,Tunisia,1,0.25,False,9130.3,urban_planning_sustainability
+southampton-worldpop,GB,SN,Senegal,1,1.0,False,4273.5,social_inequality_health
+cnrs-geocites,FR,DK,Denmark,1,1.0,False,1020.1,urban_planning_sustainability
+ced-barcelona,ES,KE,Kenya,1,1.0,False,5903.1,demography_migration
+melbourne-aurin,AU,CL,Chile,1,1.0,False,11274.5,climate_hazards_resilience
+melbourne-aurin,AU,CD,Democratic Republic of the Congo,1,0.5,False,13026.6,urban_economics_housing
+csh-vienna,AT,BE,Belgium,1,1.0,False,913.2,social_inequality_health
+tsinghua-urban,CN,NL,The Netherlands,1,1.0,False,7821.5,urban_planning_sustainability
+uct-acc,ZA,CM,Cameroon,1,1.0,False,4270.0,urban_planning_sustainability
+glasgow-ubdc,GB,RO,Romania,1,0.5,False,2478.3,urban_planning_sustainability
+utoronto-cities,CA,GB,United Kingdom,1,1.0,False,5710.2,human_mobility_transport
+unsw-cityfutures,AU,KR,South Korea,1,1.0,False,8326.2,urban_planning_sustainability
+ucsb-spatial,US,PL,Poland,1,1.0,False,9649.4,climate_hazards_resilience
+csh-vienna,AT,PT,Portugal,1,1.0,False,2299.1,human_mobility_transport
+cnrs-geocites,FR,SN,Senegal,1,1.0,False,4211.3,urban_economics_housing
+csh-vienna,AT,RO,Romania,1,0.2,False,855.0,demography_migration
+csh-vienna,AT,RS,Serbia,1,0.2,False,491.4,demography_migration
+leeds-cdrc,GB,RO,Romania,1,0.333,False,2244.6,urban_planning_sustainability
+ucl-casa,GB,RO,Romania,1,0.333,False,2089.8,urban_planning_sustainability
+leeds-cdrc,GB,TR,Turkey,1,1.0,False,2978.7,human_mobility_transport
+utokyo-csis,JP,DE,Germany,1,1.0,False,8915.5,human_mobility_transport
+nus-ual,SG,NO,Norway,1,1.0,False,10056.8,urban_planning_sustainability
+utrecht-geo,NL,LU,Luxembourg,1,1.0,False,284.8,urban_planning_sustainability
+epfl-lasur-luts,CH,FI,Finland,1,0.333,False,1930.9,human_mobility_transport
+glasgow-ubdc,GB,ZA,South Africa,1,1.0,False,9580.4,urban_planning_sustainability
+nidi-hague,NL,LK,Sri Lanka,1,0.2,False,8415.7,demography_migration
+nidi-hague,NL,TN,Tunisia,1,0.2,False,1762.0,demography_migration
+nus-ual,SG,FI,Finland,1,0.333,False,9271.3,gis_geoai_remote_sensing
+sciencespo-cities,FR,GA,Gabon,1,0.5,False,5431.9,urban_economics_housing
+sciencespo-cities,FR,KE,Kenya,1,0.5,False,6482.1,urban_economics_housing
+ucl-casa,GB,AR,Argentina,1,0.333,False,11130.5,human_mobility_transport
+ucsb-spatial,US,TZ,Tanzania,1,1.0,False,15987.1,climate_hazards_resilience
+utrecht-geo,NL,BE,Belgium,1,1.0,False,148.9,urban_planning_sustainability
+columbia-ciesin,US,BD,Bangladesh,1,1.0,False,12672.9,demography_migration
+nus-ual,SG,MO,Macao,1,0.333,False,2547.6,gis_geoai_remote_sensing
+utokyo-csis,JP,CH,Switzerland,1,1.0,False,9666.2,human_mobility_transport
+utoronto-cities,CA,KR,South Korea,1,1.0,False,10599.2,demography_migration
+utrecht-geo,NL,CH,Switzerland,1,0.5,False,595.9,urban_planning_sustainability
+cnrs-geocites,FR,RS,Serbia,1,1.0,False,1444.8,urban_planning_sustainability
+ced-barcelona,ES,SV,El Salvador,1,0.333,False,9109.2,demography_migration
+csh-vienna,AT,FI,Finland,1,1.0,False,1438.8,social_inequality_health
+ifisc-palma,ES,FI,Finland,1,1.0,False,2763.1,social_inequality_health
+stanford-urban,US,FR,France,1,1.0,False,8973.7,climate_hazards_resilience
+utoronto-cities,CA,GH,Ghana,1,1.0,False,8711.7,urban_planning_sustainability
+ined-paris,FR,BI,Burundi,1,1.0,False,6371.3,social_inequality_health
+nyu-cusp,US,SS,South Sudan,1,0.5,False,10954.1,human_mobility_transport
+ined-paris,FR,LB,Lebanon,1,1.0,False,3191.7,demography_migration
+mit-dusp-cityscience,US,EG,Egypt,1,0.5,False,8716.4,human_mobility_transport
+puc-chile-cedeus,CL,JP,Japan,1,0.5,False,17230.0,human_mobility_transport
+puc-chile-cedeus,CL,CN,China,1,0.5,False,19057.1,human_mobility_transport
+puc-chile-cedeus,CL,FI,Finland,1,0.143,False,13482.1,human_mobility_transport
+puc-chile-cedeus,CL,NZ,New Zealand,1,0.143,False,9349.9,human_mobility_transport
+puc-chile-cedeus,CL,GB,United Kingdom,1,0.143,False,11671.9,human_mobility_transport
+usp-cem,BR,PT,Portugal,1,0.5,False,7947.7,human_mobility_transport
+mit-dusp-cityscience,US,NL,The Netherlands,1,0.5,False,5558.5,human_mobility_transport
+cuhk-iseis,HK,KE,Kenya,1,0.333,False,8764.1,gis_geoai_remote_sensing
+cuhk-iseis,HK,CO,Colombia,1,0.333,False,16893.3,gis_geoai_remote_sensing
+glasgow-ubdc,GB,CO,Colombia,1,0.333,False,8335.5,gis_geoai_remote_sensing
+glasgow-ubdc,GB,ID,Indonesia,1,0.333,False,11882.6,gis_geoai_remote_sensing
+southampton-worldpop,GB,CI,Côte d'Ivoire,1,1.0,False,5073.3,urban_economics_housing
+ced-barcelona,ES,EG,Egypt,1,1.0,False,2900.5,social_inequality_health
+epfl-lasur-luts,CH,HK,Hong Kong,1,0.5,False,9462.9,climate_hazards_resilience
+uct-acc,ZA,SO,Somalia,1,1.0,False,4893.2,urban_planning_sustainability
+lse-cities-spatial,GB,RU,Russia,1,0.333,False,2500.4,urban_planning_sustainability
+glasgow-ubdc,GB,MX,Mexico,1,1.0,False,8526.5,human_mobility_transport
+vid-iiasa,AT,PT,Portugal,1,0.5,False,2293.2,climate_hazards_resilience
+mit-senseable,US,DK,Denmark,1,0.333,False,5887.7,social_inequality_health
+tu-delft-urban,NL,IN,India,1,1.0,False,6397.4,urban_planning_sustainability
+isi-turin,IT,ZA,South Africa,1,1.0,False,8144.3,social_inequality_health
+stanford-urban,US,MG,Madagascar,1,1.0,False,17795.9,urban_economics_housing
+uva-cus,NL,CO,Colombia,1,1.0,False,8854.1,urban_planning_sustainability
+santa-fe-institute,US,HU,Hungary,1,1.0,False,9270.0,spatial_complexity_networks
+cnrs-geocites,FR,CU,Cuba,1,0.5,False,7719.8,urban_planning_sustainability
+ined-paris,FR,LS,Lesotho,1,0.125,False,9077.1,urban_economics_housing
+southampton-worldpop,GB,LS,Lesotho,1,0.125,False,9388.7,urban_economics_housing
+southampton-worldpop,GB,UG,Uganda,1,0.125,False,6469.7,urban_economics_housing
+ined-paris,FR,ZW,Zimbabwe,1,0.125,False,7945.2,urban_economics_housing
+tu-delft-urban,NL,CU,Cuba,1,0.5,False,7783.9,urban_planning_sustainability
+ucsb-spatial,US,SN,Senegal,1,1.0,False,10168.5,urban_economics_housing
+mpidr,DE,AF,Afghanistan,1,1.0,False,4868.5,demography_migration
+northeastern-netsi,US,ES,Spain,1,0.2,False,5470.7,urban_economics_housing
+ifisc-palma,ES,DE,Germany,1,0.2,False,1658.6,urban_economics_housing
+northeastern-netsi,US,DE,Germany,1,0.2,False,6081.1,urban_economics_housing
+northeastern-netsi,US,IT,Italy,1,0.2,False,6584.6,urban_economics_housing
+oxford-lcds,GB,PS,Palestine,1,1.0,False,3692.2,human_mobility_transport
+mcgill-tram,CA,NO,Norway,1,0.333,False,5482.9,human_mobility_transport
+helsinki-dgl,FI,TW,Taiwan,1,1.0,False,7961.7,urban_planning_sustainability
+melbourne-aurin,AU,CH,Switzerland,1,1.0,False,16429.1,climate_hazards_resilience
+upm-transyt,ES,PL,Poland,1,0.5,False,2291.7,human_mobility_transport
+upm-transyt,ES,UA,Ukraine,1,0.5,False,2861.2,human_mobility_transport
+southampton-worldpop,GB,IT,Italy,1,1.0,False,1457.5,climate_hazards_resilience
+ced-barcelona,ES,VN,Vietnam,1,1.0,False,9551.5,urban_economics_housing
+utrecht-geo,NL,EE,Estonia,1,1.0,False,1466.7,gis_geoai_remote_sensing
+tu-delft-urban,NL,KE,Kenya,1,1.0,False,6659.3,urban_planning_sustainability
+mcgill-tram,CA,IN,India,1,1.0,False,11258.7,urban_planning_sustainability
+bristol-geog,GB,TH,Thailand,1,1.0,False,9699.9,demography_migration
+csh-vienna,AT,FR,France,1,0.5,False,1033.4,human_mobility_transport
+upm-transyt,ES,PT,Portugal,1,0.5,False,502.9,human_mobility_transport
+polimi-dastu,IT,HK,Hong Kong,1,0.25,False,9339.7,human_mobility_transport
+polimi-dastu,IT,BR,Brazil,1,0.25,False,8902.6,human_mobility_transport
+nus-ual,SG,MG,Madagascar,1,1.0,False,6769.7,climate_hazards_resilience
+ced-barcelona,ES,DO,Dominican Republic,1,1.0,False,7177.2,social_inequality_health
+jrc-ghsl,IT,PK,Pakistan,1,1.0,False,5701.5,climate_hazards_resilience
+jrc-ghsl,IT,NG,Nigeria,1,0.5,False,4088.6,social_inequality_health
+jrc-ghsl,IT,ZM,Zambia,1,0.5,False,7088.6,social_inequality_health
+mpidr,DE,HT,Haiti,1,0.333,False,7992.0,demography_migration
+mpidr,DE,MZ,Mozambique,1,0.333,False,9115.7,demography_migration
+mpidr,DE,SD,Sudan,1,0.333,False,4631.1,demography_migration
+glasgow-ubdc,GB,AU,Australia,1,0.5,False,16965.8,urban_economics_housing
+epfl-lasur-luts,CH,PK,Pakistan,1,0.333,False,5844.0,urban_planning_sustainability
+nus-ual,SG,PK,Pakistan,1,0.333,False,4611.4,urban_planning_sustainability
+tsinghua-urban,CN,PK,Pakistan,1,0.333,False,4053.4,urban_planning_sustainability
+epfl-lasur-luts,CH,BD,Bangladesh,1,0.333,False,7661.4,urban_planning_sustainability
+nus-ual,SG,BD,Bangladesh,1,0.333,False,2882.6,urban_planning_sustainability
+tsinghua-urban,CN,BD,Bangladesh,1,0.333,False,3026.4,urban_planning_sustainability
+glasgow-ubdc,GB,IN,India,1,0.333,False,6893.0,urban_planning_sustainability
+glasgow-ubdc,GB,BD,Bangladesh,1,0.333,False,8126.7,urban_planning_sustainability
+glasgow-ubdc,GB,PH,Philippines,1,0.333,False,10683.1,urban_planning_sustainability
+nidi-hague,NL,ZA,South Africa,1,0.25,False,8961.1,social_inequality_health
+mit-senseable,US,MO,Macao,1,0.5,False,12822.4,urban_planning_sustainability
+epfl-lasur-luts,CH,UA,Ukraine,1,0.5,False,1804.4,gis_geoai_remote_sensing
+epfl-lasur-luts,CH,MM,Myanmar,1,0.5,False,8210.6,gis_geoai_remote_sensing
+wuhan-liesmars,CN,MM,Myanmar,1,0.5,False,2060.9,gis_geoai_remote_sensing
+oxford-oii,GB,IE,Ireland,1,1.0,False,382.2,urban_economics_housing
+glasgow-ubdc,GB,CH,Switzerland,1,0.333,False,1278.0,climate_hazards_resilience
+utokyo-csis,JP,GH,Ghana,1,1.0,False,13807.4,urban_planning_sustainability
+harvard-cga-oi,US,AU,Australia,1,1.0,False,16476.4,human_mobility_transport
+cnrs-geocites,FR,MG,Madagascar,1,1.0,False,8826.8,urban_planning_sustainability
+cnrs-geocites,FR,LB,Lebanon,1,1.0,False,3191.8,urban_planning_sustainability
+nus-ual,SG,RU,Russia,1,0.25,False,8428.4,climate_hazards_resilience
+upenn-urban,US,MN,Mongolia,1,1.0,False,10242.7,urban_planning_sustainability
+utokyo-csis,JP,NL,The Netherlands,1,0.5,False,9288.3,human_mobility_transport
+utokyo-csis,JP,AE,United Arab Emirates,1,0.5,False,8052.9,human_mobility_transport
+nus-ual,SG,ES,Spain,1,0.333,False,11387.9,climate_hazards_resilience
+leeds-cdrc,GB,EC,Ecuador,1,1.0,False,9177.8,gis_geoai_remote_sensing
+epfl-lasur-luts,CH,BR,Brazil,1,1.0,False,8811.4,climate_hazards_resilience
+helsinki-dgl,FI,US,United States,1,0.5,False,6931.0,urban_planning_sustainability
+columbia-ciesin,US,BF,Burkina Faso,1,0.167,False,7643.4,climate_hazards_resilience
+columbia-ciesin,US,ML,Mali,1,0.167,False,7056.9,climate_hazards_resilience
+columbia-ciesin,US,NE,Niger,1,0.167,False,7869.6,climate_hazards_resilience
+columbia-ciesin,US,MR,Mauritania,1,0.167,False,6023.6,climate_hazards_resilience
+columbia-ciesin,US,GM,Gambia,1,0.167,False,6307.2,climate_hazards_resilience
+utokyo-csis,JP,AT,Austria,1,1.0,False,9126.5,urban_planning_sustainability
+uva-cus,NL,IE,Ireland,1,0.333,False,756.0,urban_economics_housing
+uva-cus,NL,PT,Portugal,1,0.333,False,1864.4,urban_economics_housing
+eth-ivt,CH,CA,Canada,1,0.333,False,6130.1,human_mobility_transport
+southampton-worldpop,GB,SE,Sweden,1,0.25,False,1543.2,demography_migration
+southampton-worldpop,GB,FR,France,1,0.25,False,352.4,demography_migration
+mpidr,DE,HR,Croatia,1,0.5,False,960.3,demography_migration
+mpidr,DE,RS,Serbia,1,0.5,False,1193.3,demography_migration
+nyu-cusp,US,TW,Taiwan,1,0.5,False,12527.9,human_mobility_transport
+ined-paris,FR,RW,Rwanda,1,0.25,False,6251.4,demography_migration
+barcelona-urban-hub,ES,CN,China,1,1.0,False,8785.3,social_inequality_health
+barcelona-urban-hub,ES,AT,Austria,1,0.083,False,1351.5,urban_economics_housing
+barcelona-urban-hub,ES,FR,France,1,0.083,False,830.5,urban_economics_housing
+barcelona-urban-hub,ES,NL,The Netherlands,1,0.083,False,1238.8,urban_economics_housing
+barcelona-urban-hub,ES,SK,Slovakia,1,0.083,False,1395.4,urban_economics_housing
+barcelona-urban-hub,ES,SE,Sweden,1,0.083,False,2278.8,urban_economics_housing
+barcelona-urban-hub,ES,CH,Switzerland,1,0.083,False,748.0,urban_economics_housing
+cnrs-geocites,FR,VN,Vietnam,1,0.5,False,9192.4,climate_hazards_resilience
+cnrs-geocites,FR,CO,Colombia,1,0.2,False,8634.3,social_inequality_health
+uct-acc,ZA,MW,Malawi,1,0.077,False,2702.9,social_inequality_health
+uct-acc,ZA,BW,Botswana,1,0.077,False,1260.9,social_inequality_health
+uct-acc,ZA,SZ,Eswatini,1,0.077,False,1495.1,social_inequality_health
+uct-acc,ZA,MZ,Mozambique,1,0.077,False,1620.5,social_inequality_health
+uct-acc,ZA,LS,Lesotho,1,0.077,False,1003.1,social_inequality_health
+uct-acc,ZA,NA,Namibia,1,0.077,False,1274.6,social_inequality_health
+uct-acc,ZA,JM,Jamaica,1,0.077,False,11584.5,social_inequality_health
+uct-acc,ZA,MX,Mexico,1,0.077,False,13704.4,social_inequality_health
+standrews-cpc,GB,CA,Canada,1,1.0,False,5002.0,social_inequality_health
+ined-paris,FR,IR,Iran,1,0.25,False,4210.5,demography_migration
+ined-paris,FR,IQ,Iraq,1,0.25,False,3858.6,demography_migration
+southampton-worldpop,GB,PT,Portugal,1,0.5,False,1485.1,demography_migration
+vid-iiasa,AT,NZ,New Zealand,1,0.333,False,18157.8,demography_migration
+southampton-worldpop,GB,BR,Brazil,1,1.0,False,8682.5,social_inequality_health
+liverpool-gdsl,GB,SK,Slovakia,1,0.111,False,1522.1,demography_migration
+vid-iiasa,AT,SK,Slovakia,1,0.111,False,56.5,demography_migration
+liverpool-gdsl,GB,HU,Hungary,1,0.111,False,1683.1,demography_migration
+jrc-ghsl,IT,RU,Russia,1,0.5,False,2295.4,human_mobility_transport
+csh-vienna,AT,NG,Nigeria,1,0.5,False,4432.4,climate_hazards_resilience
+csh-vienna,AT,SO,Somalia,1,0.5,False,5829.8,climate_hazards_resilience
+cnr-isti-kdd,IT,DE,Germany,1,0.2,False,1005.1,human_mobility_transport
+cnr-isti-kdd,IT,JP,Japan,1,0.2,False,9813.5,human_mobility_transport
+cnr-isti-kdd,IT,CN,China,1,0.2,False,8111.8,human_mobility_transport
+vid-iiasa,AT,AR,Argentina,1,0.333,False,11803.2,human_mobility_transport
+vid-iiasa,AT,CL,Chile,1,0.333,False,12499.2,human_mobility_transport
+cnrs-geocites,FR,UY,Uruguay,1,1.0,False,10961.5,urban_economics_housing
+dtu-transport,DK,VN,Vietnam,1,0.5,False,8292.4,urban_planning_sustainability
+wuhan-liesmars,CN,MX,Mexico,1,0.167,False,13406.9,climate_hazards_resilience
+ced-barcelona,ES,IL,Israel,1,0.5,False,3123.7,demography_migration
+kth-urban,SE,MX,Mexico,1,1.0,False,9585.4,climate_hazards_resilience
+sciencespo-cities,FR,PT,Portugal,1,0.5,False,1453.7,demography_migration
+ined-paris,FR,GT,Guatemala,1,0.333,False,8997.0,demography_migration
+ined-paris,FR,CU,Cuba,1,0.333,False,7719.8,demography_migration
+oxford-oii,GB,AU,Australia,1,0.333,False,17040.2,urban_economics_housing
+mit-dusp-cityscience,US,CO,Colombia,1,1.0,False,4209.6,urban_planning_sustainability
+csh-vienna,AT,CH,Switzerland,1,1.0,False,683.5,urban_economics_housing
+turing-urban,GB,EC,Ecuador,1,1.0,False,9228.1,urban_planning_sustainability
+ucl-casa,GB,EC,Ecuador,1,1.0,False,9228.1,urban_planning_sustainability
+stanford-urban,US,SY,Syria,1,1.0,False,11818.3,urban_economics_housing
+ced-barcelona,ES,LS,Lesotho,1,0.5,False,8324.8,social_inequality_health
+cnrs-geocites,FR,IE,Ireland,1,0.25,False,778.0,urban_planning_sustainability
+asu-sparc,US,IL,Israel,1,0.5,False,11988.5,climate_hazards_resilience
+usp-cem,BR,US,United States,1,0.5,False,7629.5,climate_hazards_resilience
+southampton-worldpop,GB,PH,Philippines,1,1.0,False,10853.7,human_mobility_transport
+wuhan-liesmars,CN,MY,Malaysia,1,0.143,False,3327.3,climate_hazards_resilience
+turing-urban,GB,CO,Colombia,1,1.0,False,8500.4,human_mobility_transport
+liverpool-gdsl,GB,AM,Armenia,1,0.2,False,3818.9,human_mobility_transport
+liverpool-gdsl,GB,AZ,Azerbaijan,1,0.2,False,4160.1,human_mobility_transport
+liverpool-gdsl,GB,AF,Afghanistan,1,0.2,False,5863.5,human_mobility_transport
+dtu-transport,DK,MX,Mexico,1,0.5,False,9500.9,human_mobility_transport
+dtu-transport,DK,IN,India,1,0.5,False,5851.5,human_mobility_transport
+bristol-geog,GB,PT,Portugal,1,0.143,False,1506.1,social_inequality_health
+bristol-geog,GB,FR,France,1,0.143,False,455.6,social_inequality_health
+bristol-geog,GB,IT,Italy,1,0.143,False,1560.8,social_inequality_health
+helsinki-dgl,FI,UA,Ukraine,1,1.0,False,1135.4,gis_geoai_remote_sensing
+oxford-lcds,GB,NG,Nigeria,1,1.0,False,4813.8,demography_migration
+mcgill-tram,CA,EE,Estonia,1,0.5,False,6201.1,gis_geoai_remote_sensing
+mcgill-tram,CA,AT,Austria,1,0.5,False,6432.0,gis_geoai_remote_sensing
+asu-sparc,US,DE,Germany,1,0.333,False,9090.7,gis_geoai_remote_sensing
+liverpool-gdsl,GB,DO,Dominican Republic,1,0.111,False,6845.6,demography_migration
+liverpool-gdsl,GB,UY,Uruguay,1,0.111,False,11068.1,demography_migration
+liverpool-gdsl,GB,SV,El Salvador,1,0.111,False,8540.1,demography_migration
+liverpool-gdsl,GB,BO,Bolivia,1,0.111,False,9583.4,demography_migration
+liverpool-gdsl,GB,PE,Peru,1,0.111,False,10060.0,demography_migration
+liverpool-gdsl,GB,BR,Brazil,1,0.111,False,8805.2,demography_migration
+ucl-casa,GB,BD,Bangladesh,1,0.333,False,8003.9,urban_planning_sustainability
+ucl-casa,GB,KE,Kenya,1,1.0,False,6818.8,human_mobility_transport
+nidi-hague,NL,BR,Brazil,1,1.0,False,9062.8,social_inequality_health
+cnrs-geocites,FR,IL,Israel,1,0.5,False,3331.3,gis_geoai_remote_sensing
+mpidr,DE,SY,Syria,1,0.25,False,2969.3,demography_migration
+mpidr,DE,LB,Lebanon,1,0.25,False,2894.9,demography_migration
+mpidr,DE,JO,Jordan,1,0.25,False,3099.2,demography_migration
+csh-vienna,AT,IN,India,1,1.0,False,5564.7,demography_migration
+urv-complex,ES,CN,China,1,0.5,False,8860.5,social_inequality_health
+sciencespo-cities,FR,HU,Hungary,1,0.111,False,1244.3,urban_economics_housing
+sciencespo-cities,FR,NO,Norway,1,0.111,False,1342.0,urban_economics_housing
+sciencespo-cities,FR,PL,Poland,1,0.111,False,1367.9,urban_economics_housing
+sciencespo-cities,FR,CH,Switzerland,1,0.111,False,435.1,urban_economics_housing

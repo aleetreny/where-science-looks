@@ -10,9 +10,13 @@ __pycache__/
 .idea/
 .vscode/
 
-# Data artifacts
+# Data artifacts (raw corpora stay excluded; verified registry & geo references stay tracked for CI)
 /data/**
 !/data/.gitkeep
+!/data/atlas/
+!/data/atlas/registry_verified.json
+!/data/atlas/geo_ref/
+!/data/atlas/geo_ref/*.json
 
 # Prefect
 .prefect/

@@ -1,0 +1,5963 @@
+[
+  {
+    "city_id": "CN:shanghai",
+    "geoname_id": 1796236,
+    "name": "Shanghai",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 31.22222,
+    "lon": 121.45806,
+    "population": 24874500,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Shanghai"
+    ]
+  },
+  {
+    "city_id": "CN:chongqing",
+    "geoname_id": 1814906,
+    "name": "Chongqing",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 29.56026,
+    "lon": 106.55771,
+    "population": 22000000,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Chongqing"
+    ]
+  },
+  {
+    "city_id": "CN:chengdu",
+    "geoname_id": 1815286,
+    "name": "Chengdu",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 30.66667,
+    "lon": 104.06667,
+    "population": 20937757,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Chengdu"
+    ]
+  },
+  {
+    "city_id": "CN:beijing",
+    "geoname_id": 1816670,
+    "name": "Beijing",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 39.9075,
+    "lon": 116.39723,
+    "population": 18960744,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Beijing",
+      "Peking"
+    ]
+  },
+  {
+    "city_id": "CN:guangzhou",
+    "geoname_id": 1809858,
+    "name": "Guangzhou",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 23.11667,
+    "lon": 113.25,
+    "population": 18676605,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Guangzhou",
+      "Canton"
+    ]
+  },
+  {
+    "city_id": "CN:shenzhen",
+    "geoname_id": 1795565,
+    "name": "Shenzhen",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 22.54554,
+    "lon": 114.0683,
+    "population": 17494398,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Shenzhen"
+    ]
+  },
+  {
+    "city_id": "CD:kinshasa",
+    "geoname_id": 2314302,
+    "name": "Kinshasa",
+    "country_iso2": "CD",
+    "country_name": "Democratic Republic of the Congo",
+    "region": "Sub-Saharan Africa",
+    "lat": -4.32758,
+    "lon": 15.31357,
+    "population": 16000000,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Kinshasa"
+    ]
+  },
+  {
+    "city_id": "TR:istanbul",
+    "geoname_id": 745044,
+    "name": "Istanbul",
+    "country_iso2": "TR",
+    "country_name": "Turkey",
+    "region": "Europe & Central Asia",
+    "lat": 41.01384,
+    "lon": 28.94966,
+    "population": 15701602,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Istanbul",
+      "İstanbul"
+    ]
+  },
+  {
+    "city_id": "NG:lagos",
+    "geoname_id": 2332459,
+    "name": "Lagos",
+    "country_iso2": "NG",
+    "country_name": "Nigeria",
+    "region": "Sub-Saharan Africa",
+    "lat": 6.45407,
+    "lon": 3.39467,
+    "population": 15388000,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Lagos",
+      "Lagos Metropolitan"
+    ]
+  },
+  {
+    "city_id": "VN:ho-chi-minh-city",
+    "geoname_id": 1566083,
+    "name": "Ho Chi Minh City",
+    "country_iso2": "VN",
+    "country_name": "Vietnam",
+    "region": "East Asia & Pacific",
+    "lat": 10.82302,
+    "lon": 106.62965,
+    "population": 14002598,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Ho Chi Minh City",
+      "Saigon",
+      "HCMC"
+    ]
+  },
+  {
+    "city_id": "CN:tianjin",
+    "geoname_id": 1792947,
+    "name": "Tianjin",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 39.14222,
+    "lon": 117.17667,
+    "population": 13866009,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Tianjin"
+    ]
+  },
+  {
+    "city_id": "CN:wuhan",
+    "geoname_id": 1791247,
+    "name": "Wuhan",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 30.58333,
+    "lon": 114.26667,
+    "population": 13739000,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Wuhan"
+    ]
+  },
+  {
+    "city_id": "PK:lahore",
+    "geoname_id": 1172451,
+    "name": "Lahore",
+    "country_iso2": "PK",
+    "country_name": "Pakistan",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 31.558,
+    "lon": 74.35071,
+    "population": 13004135,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Lahore"
+    ]
+  },
+  {
+    "city_id": "CN:xi-an",
+    "geoname_id": 1790630,
+    "name": "Xi'an",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 34.25833,
+    "lon": 108.92861,
+    "population": 12952907,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Xi'an",
+      "Xian"
+    ]
+  },
+  {
+    "city_id": "IN:mumbai",
+    "geoname_id": 1275339,
+    "name": "Mumbai",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 19.07283,
+    "lon": 72.88261,
+    "population": 12691836,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Mumbai",
+      "Bombay",
+      "Greater Mumbai"
+    ]
+  },
+  {
+    "city_id": "BR:sao-paulo",
+    "geoname_id": 3448439,
+    "name": "São Paulo",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -23.5475,
+    "lon": -46.63611,
+    "population": 12400232,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "São Paulo",
+      "Sao Paulo",
+      "Greater São Paulo",
+      "Greater Sao Paulo"
+    ]
+  },
+  {
+    "city_id": "MX:mexico-city",
+    "geoname_id": 3530597,
+    "name": "Mexico City",
+    "country_iso2": "MX",
+    "country_name": "Mexico",
+    "region": "Latin America & Caribbean",
+    "lat": 19.42847,
+    "lon": -99.12766,
+    "population": 12294193,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Mexico City",
+      "Ciudad de México",
+      "Ciudad de Mexico",
+      "CDMX"
+    ]
+  },
+  {
+    "city_id": "CN:hangzhou",
+    "geoname_id": 1808926,
+    "name": "Hangzhou",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 30.29365,
+    "lon": 120.16142,
+    "population": 11936010,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Hangzhou"
+    ]
+  },
+  {
+    "city_id": "PK:karachi",
+    "geoname_id": 1174872,
+    "name": "Karachi",
+    "country_iso2": "PK",
+    "country_name": "Pakistan",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 24.8608,
+    "lon": 67.0104,
+    "population": 11624219,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Karachi"
+    ]
+  },
+  {
+    "city_id": "IN:delhi",
+    "geoname_id": 1273294,
+    "name": "Delhi",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 28.65195,
+    "lon": 77.23149,
+    "population": 11034555,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Delhi",
+      "New Delhi",
+      "Delhi NCR",
+      "National Capital Region"
+    ]
+  },
+  {
+    "city_id": "RU:moscow",
+    "geoname_id": 524901,
+    "name": "Moscow",
+    "country_iso2": "RU",
+    "country_name": "Russia",
+    "region": "Europe & Central Asia",
+    "lat": 55.75204,
+    "lon": 37.61781,
+    "population": 10381222,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Moscow",
+      "Moskva"
+    ]
+  },
+  {
+    "city_id": "BD:dhaka",
+    "geoname_id": 1185241,
+    "name": "Dhaka",
+    "country_iso2": "BD",
+    "country_name": "Bangladesh",
+    "region": "South Asia",
+    "lat": 23.7104,
+    "lon": 90.40744,
+    "population": 10356500,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Dhaka",
+      "Greater Dhaka"
+    ]
+  },
+  {
+    "city_id": "KR:seoul",
+    "geoname_id": 1835848,
+    "name": "Seoul",
+    "country_iso2": "KR",
+    "country_name": "South Korea",
+    "region": "East Asia & Pacific",
+    "lat": 37.566,
+    "lon": 126.9784,
+    "population": 10349312,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Seoul",
+      "Seoul Metropolitan Area",
+      "Greater Seoul"
+    ]
+  },
+  {
+    "city_id": "CN:harbin",
+    "geoname_id": 2037013,
+    "name": "Harbin",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 45.75,
+    "lon": 126.65,
+    "population": 10009854,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Harbin"
+    ]
+  },
+  {
+    "city_id": "JP:tokyo",
+    "geoname_id": 1850147,
+    "name": "Tokyo",
+    "country_iso2": "JP",
+    "country_name": "Japan",
+    "region": "East Asia & Pacific",
+    "lat": 35.6895,
+    "lon": 139.69171,
+    "population": 9733276,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Tokyo",
+      "Greater Tokyo",
+      "Tokyo metropolitan"
+    ]
+  },
+  {
+    "city_id": "EG:cairo",
+    "geoname_id": 360630,
+    "name": "Cairo",
+    "country_iso2": "EG",
+    "country_name": "Egypt",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 30.06263,
+    "lon": 31.24967,
+    "population": 9606916,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Cairo",
+      "Greater Cairo"
+    ]
+  },
+  {
+    "city_id": "CN:hefei",
+    "geoname_id": 1808722,
+    "name": "Hefei",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 31.86389,
+    "lon": 117.28083,
+    "population": 9465881,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Hefei"
+    ]
+  },
+  {
+    "city_id": "ZA:johannesburg",
+    "geoname_id": 993800,
+    "name": "Johannesburg",
+    "country_iso2": "ZA",
+    "country_name": "South Africa",
+    "region": "Sub-Saharan Africa",
+    "lat": -26.20227,
+    "lon": 28.04363,
+    "population": 9418183,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Johannesburg",
+      "Gauteng"
+    ]
+  },
+  {
+    "city_id": "CN:nanjing",
+    "geoname_id": 1799962,
+    "name": "Nanjing",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 32.06167,
+    "lon": 118.77778,
+    "population": 9314685,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Nanjing"
+    ]
+  },
+  {
+    "city_id": "CN:shenyang",
+    "geoname_id": 2034937,
+    "name": "Shenyang",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 41.79222,
+    "lon": 123.43278,
+    "population": 9070093,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Shenyang"
+    ]
+  },
+  {
+    "city_id": "GB:london",
+    "geoname_id": 2643743,
+    "name": "London",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "population": 8961989,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "London",
+      "Greater London",
+      "Inner London"
+    ]
+  },
+  {
+    "city_id": "US:new-york-city",
+    "geoname_id": 5128581,
+    "name": "New York City",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 40.71427,
+    "lon": -74.00597,
+    "population": 8804190,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "New York City",
+      "New York",
+      "NYC",
+      "Manhattan",
+      "Brooklyn",
+      "Queens",
+      "Bronx",
+      "New York metropolitan"
+    ]
+  },
+  {
+    "city_id": "ID:jakarta",
+    "geoname_id": 1642911,
+    "name": "Jakarta",
+    "country_iso2": "ID",
+    "country_name": "Indonesia",
+    "region": "East Asia & Pacific",
+    "lat": -6.21462,
+    "lon": 106.84513,
+    "population": 8540121,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Jakarta",
+      "Greater Jakarta",
+      "Jabodetabek"
+    ]
+  },
+  {
+    "city_id": "IN:bengaluru",
+    "geoname_id": 1277333,
+    "name": "Bengaluru",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 12.97194,
+    "lon": 77.59369,
+    "population": 8495492,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Bengaluru",
+      "Bangalore"
+    ]
+  },
+  {
+    "city_id": "CN:jinan",
+    "geoname_id": 1805753,
+    "name": "Jinan",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 36.66833,
+    "lon": 116.99722,
+    "population": 8352574,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Jinan"
+    ]
+  },
+  {
+    "city_id": "VN:hanoi",
+    "geoname_id": 1581130,
+    "name": "Hanoi",
+    "country_iso2": "VN",
+    "country_name": "Vietnam",
+    "region": "East Asia & Pacific",
+    "lat": 21.0245,
+    "lon": 105.84117,
+    "population": 8053663,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Hanoi",
+      "Ha Noi"
+    ]
+  },
+  {
+    "city_id": "TW:taipei",
+    "geoname_id": 1668341,
+    "name": "Taipei",
+    "country_iso2": "TW",
+    "country_name": "Taiwan",
+    "region": "East Asia & Pacific",
+    "lat": 25.05306,
+    "lon": 121.52639,
+    "population": 7871900,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Taipei",
+      "Greater Taipei",
+      "New Taipei"
+    ]
+  },
+  {
+    "city_id": "PE:lima",
+    "geoname_id": 3936456,
+    "name": "Lima",
+    "country_iso2": "PE",
+    "country_name": "Peru",
+    "region": "Latin America & Caribbean",
+    "lat": -12.04318,
+    "lon": -77.02824,
+    "population": 7737002,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Lima",
+      "Metropolitan Lima"
+    ]
+  },
+  {
+    "city_id": "CO:bogota",
+    "geoname_id": 3688689,
+    "name": "Bogotá",
+    "country_iso2": "CO",
+    "country_name": "Colombia",
+    "region": "Latin America & Caribbean",
+    "lat": 4.60971,
+    "lon": -74.08175,
+    "population": 7674366,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Bogotá",
+      "Bogota"
+    ]
+  },
+  {
+    "city_id": "CN:dalian",
+    "geoname_id": 1814087,
+    "name": "Dalian",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 38.91222,
+    "lon": 121.60222,
+    "population": 7450785,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Dalian"
+    ]
+  },
+  {
+    "city_id": "HK:hong-kong",
+    "geoname_id": 1819729,
+    "name": "Hong Kong",
+    "country_iso2": "HK",
+    "country_name": "Hong Kong",
+    "region": "East Asia & Pacific",
+    "lat": 22.27832,
+    "lon": 114.17469,
+    "population": 7396076,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Hong Kong"
+    ]
+  },
+  {
+    "city_id": "IQ:baghdad",
+    "geoname_id": 98182,
+    "name": "Baghdad",
+    "country_iso2": "IQ",
+    "country_name": "Iraq",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 33.34058,
+    "lon": 44.40088,
+    "population": 7216000,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Baghdad"
+    ]
+  },
+  {
+    "city_id": "CN:qingdao",
+    "geoname_id": 1797929,
+    "name": "Qingdao",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 36.06488,
+    "lon": 120.38042,
+    "population": 7172451,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Qingdao"
+    ]
+  },
+  {
+    "city_id": "IR:tehran",
+    "geoname_id": 112931,
+    "name": "Tehran",
+    "country_iso2": "IR",
+    "country_name": "Iran",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 35.69439,
+    "lon": 51.42151,
+    "population": 7153309,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Tehran"
+    ]
+  },
+  {
+    "city_id": "IN:hyderabad",
+    "geoname_id": 1269843,
+    "name": "Hyderabad",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 17.38405,
+    "lon": 78.45636,
+    "population": 6993262,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Hyderabad"
+    ]
+  },
+  {
+    "city_id": "BR:rio-de-janeiro",
+    "geoname_id": 3451190,
+    "name": "Rio de Janeiro",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -22.90642,
+    "lon": -43.18223,
+    "population": 6747815,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Rio de Janeiro"
+    ]
+  },
+  {
+    "city_id": "CN:suzhou",
+    "geoname_id": 1886760,
+    "name": "Suzhou",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 31.30408,
+    "lon": 120.59538,
+    "population": 6715559,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Suzhou"
+    ]
+  },
+  {
+    "city_id": "CN:zhengzhou",
+    "geoname_id": 1784658,
+    "name": "Zhengzhou",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 34.75778,
+    "lon": 113.64861,
+    "population": 6650532,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Zhengzhou"
+    ]
+  },
+  {
+    "city_id": "IN:ahmedabad",
+    "geoname_id": 1279233,
+    "name": "Ahmedabad",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 23.02579,
+    "lon": 72.58727,
+    "population": 6357693,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Ahmedabad"
+    ]
+  },
+  {
+    "city_id": "CI:abidjan",
+    "geoname_id": 2293538,
+    "name": "Abidjan",
+    "country_iso2": "CI",
+    "country_name": "Côte d'Ivoire",
+    "region": "Sub-Saharan Africa",
+    "lat": 5.35444,
+    "lon": -4.00167,
+    "population": 6321017,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Abidjan"
+    ]
+  },
+  {
+    "city_id": "CN:kunming",
+    "geoname_id": 1804651,
+    "name": "Kunming",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 25.03889,
+    "lon": 102.71833,
+    "population": 5950578,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Kunming"
+    ]
+  },
+  {
+    "city_id": "AU:sydney",
+    "geoname_id": 2147714,
+    "name": "Sydney",
+    "country_iso2": "AU",
+    "country_name": "Australia",
+    "region": "East Asia & Pacific",
+    "lat": -33.86785,
+    "lon": 151.20732,
+    "population": 5638830,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Sydney",
+      "Greater Sydney"
+    ]
+  },
+  {
+    "city_id": "SG:singapore",
+    "geoname_id": 1880252,
+    "name": "Singapore",
+    "country_iso2": "SG",
+    "country_name": "Singapore",
+    "region": "East Asia & Pacific",
+    "lat": 1.28967,
+    "lon": 103.85007,
+    "population": 5638700,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Singapore"
+    ]
+  },
+  {
+    "city_id": "AU:melbourne",
+    "geoname_id": 2158177,
+    "name": "Melbourne",
+    "country_iso2": "AU",
+    "country_name": "Australia",
+    "region": "East Asia & Pacific",
+    "lat": -37.814,
+    "lon": 144.96332,
+    "population": 5435590,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Melbourne",
+      "Greater Melbourne"
+    ]
+  },
+  {
+    "city_id": "TZ:dar-es-salaam",
+    "geoname_id": 160263,
+    "name": "Dar es Salaam",
+    "country_iso2": "TZ",
+    "country_name": "Tanzania",
+    "region": "Sub-Saharan Africa",
+    "lat": -6.82349,
+    "lon": 39.26951,
+    "population": 5383728,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Dar es Salaam"
+    ]
+  },
+  {
+    "city_id": "RU:saint-petersburg",
+    "geoname_id": 498817,
+    "name": "Saint Petersburg",
+    "country_iso2": "RU",
+    "country_name": "Russia",
+    "region": "Europe & Central Asia",
+    "lat": 59.93863,
+    "lon": 30.31413,
+    "population": 5351935,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Saint Petersburg",
+      "St. Petersburg",
+      "St Petersburg"
+    ]
+  },
+  {
+    "city_id": "EG:alexandria",
+    "geoname_id": 361058,
+    "name": "Alexandria",
+    "country_iso2": "EG",
+    "country_name": "Egypt",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 31.20176,
+    "lon": 29.91582,
+    "population": 5263542,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Alexandria"
+    ]
+  },
+  {
+    "city_id": "TH:bangkok",
+    "geoname_id": 1609350,
+    "name": "Bangkok",
+    "country_iso2": "TH",
+    "country_name": "Thailand",
+    "region": "East Asia & Pacific",
+    "lat": 13.75398,
+    "lon": 100.50144,
+    "population": 5104476,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Bangkok",
+      "Bangkok Metropolitan"
+    ]
+  },
+  {
+    "city_id": "NG:kano",
+    "geoname_id": 2335204,
+    "name": "Kano",
+    "country_iso2": "NG",
+    "country_name": "Nigeria",
+    "region": "Sub-Saharan Africa",
+    "lat": 12.00012,
+    "lon": 8.51672,
+    "population": 4910000,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Kano"
+    ]
+  },
+  {
+    "city_id": "CL:santiago",
+    "geoname_id": 3871336,
+    "name": "Santiago",
+    "country_iso2": "CL",
+    "country_name": "Chile",
+    "region": "Latin America & Caribbean",
+    "lat": -33.45694,
+    "lon": -70.64827,
+    "population": 4837295,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Santiago",
+      "Santiago de Chile",
+      "Greater Santiago"
+    ]
+  },
+  {
+    "city_id": "ZA:cape-town",
+    "geoname_id": 3369157,
+    "name": "Cape Town",
+    "country_iso2": "ZA",
+    "country_name": "South Africa",
+    "region": "Sub-Saharan Africa",
+    "lat": -33.92584,
+    "lon": 18.42322,
+    "population": 4772846,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Cape Town"
+    ]
+  },
+  {
+    "city_id": "SA:jeddah",
+    "geoname_id": 105343,
+    "name": "Jeddah",
+    "country_iso2": "SA",
+    "country_name": "Saudi Arabia",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "population": 4697000,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Jeddah"
+    ]
+  },
+  {
+    "city_id": "IN:chennai",
+    "geoname_id": 1264527,
+    "name": "Chennai",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 13.08784,
+    "lon": 80.27847,
+    "population": 4681087,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Chennai",
+      "Madras"
+    ]
+  },
+  {
+    "city_id": "IN:kolkata",
+    "geoname_id": 1275004,
+    "name": "Kolkata",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 22.56263,
+    "lon": 88.36304,
+    "population": 4631392,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Kolkata",
+      "Calcutta"
+    ]
+  },
+  {
+    "city_id": "CN:xiamen",
+    "geoname_id": 1790645,
+    "name": "Xiamen",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 24.47979,
+    "lon": 118.08187,
+    "population": 4617251,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Xiamen"
+    ]
+  },
+  {
+    "city_id": "MM:yangon",
+    "geoname_id": 1298824,
+    "name": "Yangon",
+    "country_iso2": "MM",
+    "country_name": "Myanmar",
+    "region": "East Asia & Pacific",
+    "lat": 16.80528,
+    "lon": 96.15611,
+    "population": 4477638,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Yangon",
+      "Rangoon"
+    ]
+  },
+  {
+    "city_id": "AF:kabul",
+    "geoname_id": 1138958,
+    "name": "Kabul",
+    "country_iso2": "AF",
+    "country_name": "Afghanistan",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 34.52813,
+    "lon": 69.17233,
+    "population": 4434550,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Kabul"
+    ]
+  },
+  {
+    "city_id": "KE:nairobi",
+    "geoname_id": 184745,
+    "name": "Nairobi",
+    "country_iso2": "KE",
+    "country_name": "Kenya",
+    "region": "Sub-Saharan Africa",
+    "lat": -1.28333,
+    "lon": 36.81667,
+    "population": 4397073,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Nairobi",
+      "Nairobi Metropolitan"
+    ]
+  },
+  {
+    "city_id": "ML:bamako",
+    "geoname_id": 2460596,
+    "name": "Bamako",
+    "country_iso2": "ML",
+    "country_name": "Mali",
+    "region": "Sub-Saharan Africa",
+    "lat": 12.60915,
+    "lon": -7.97522,
+    "population": 4227569,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Bamako"
+    ]
+  },
+  {
+    "city_id": "SA:riyadh",
+    "geoname_id": 108410,
+    "name": "Riyadh",
+    "country_iso2": "SA",
+    "country_name": "Saudi Arabia",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 24.68773,
+    "lon": 46.72185,
+    "population": 4205961,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Riyadh"
+    ]
+  },
+  {
+    "city_id": "CN:fuzhou",
+    "geoname_id": 1810821,
+    "name": "Fuzhou",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 26.06139,
+    "lon": 119.30611,
+    "population": 4094491,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Fuzhou"
+    ]
+  },
+  {
+    "city_id": "ET:addis-ababa",
+    "geoname_id": 344979,
+    "name": "Addis Ababa",
+    "country_iso2": "ET",
+    "country_name": "Ethiopia",
+    "region": "Sub-Saharan Africa",
+    "lat": 9.02497,
+    "lon": 38.74689,
+    "population": 3860000,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Addis Ababa"
+    ]
+  },
+  {
+    "city_id": "US:los-angeles",
+    "geoname_id": 5368361,
+    "name": "Los Angeles",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "population": 3820914,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Los Angeles",
+      "Greater Los Angeles",
+      "LA County",
+      "Los Angeles County"
+    ]
+  },
+  {
+    "city_id": "AE:dubai",
+    "geoname_id": 292223,
+    "name": "Dubai",
+    "country_iso2": "AE",
+    "country_name": "United Arab Emirates",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 25.07725,
+    "lon": 55.30927,
+    "population": 3790000,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Dubai"
+    ]
+  },
+  {
+    "city_id": "JP:yokohama",
+    "geoname_id": 1848354,
+    "name": "Yokohama",
+    "country_iso2": "JP",
+    "country_name": "Japan",
+    "region": "East Asia & Pacific",
+    "lat": 35.43333,
+    "lon": 139.65,
+    "population": 3777491,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Yokohama"
+    ]
+  },
+  {
+    "city_id": "CN:ningbo",
+    "geoname_id": 1799397,
+    "name": "Ningbo",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 29.87819,
+    "lon": 121.54945,
+    "population": 3731203,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Ningbo"
+    ]
+  },
+  {
+    "city_id": "MA:casablanca",
+    "geoname_id": 2553604,
+    "name": "Casablanca",
+    "country_iso2": "MA",
+    "country_name": "Morocco",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 33.58831,
+    "lon": -7.61138,
+    "population": 3665954,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Casablanca"
+    ]
+  },
+  {
+    "city_id": "TR:ankara",
+    "geoname_id": 323786,
+    "name": "Ankara",
+    "country_iso2": "TR",
+    "country_name": "Turkey",
+    "region": "Europe & Central Asia",
+    "lat": 39.91987,
+    "lon": 32.85427,
+    "population": 3517182,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Ankara"
+    ]
+  },
+  {
+    "city_id": "DE:berlin",
+    "geoname_id": 2950159,
+    "name": "Berlin",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 52.52437,
+    "lon": 13.41053,
+    "population": 3426354,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Berlin",
+      "Berlin-Brandenburg"
+    ]
+  },
+  {
+    "city_id": "ZA:durban",
+    "geoname_id": 1007311,
+    "name": "Durban",
+    "country_iso2": "ZA",
+    "country_name": "South Africa",
+    "region": "Sub-Saharan Africa",
+    "lat": -29.8579,
+    "lon": 31.0292,
+    "population": 3338026,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Durban",
+      "eThekwini"
+    ]
+  },
+  {
+    "city_id": "KR:busan",
+    "geoname_id": 1838524,
+    "name": "Busan",
+    "country_iso2": "KR",
+    "country_name": "South Korea",
+    "region": "East Asia & Pacific",
+    "lat": 35.10168,
+    "lon": 129.03004,
+    "population": 3285147,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Busan",
+      "Pusan"
+    ]
+  },
+  {
+    "city_id": "ES:madrid",
+    "geoname_id": 3117735,
+    "name": "Madrid",
+    "country_iso2": "ES",
+    "country_name": "Spain",
+    "region": "Europe & Central Asia",
+    "lat": 40.4165,
+    "lon": -3.70256,
+    "population": 3255944,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Madrid",
+      "Greater Madrid",
+      "Comunidad de Madrid"
+    ]
+  },
+  {
+    "city_id": "KP:pyongyang",
+    "geoname_id": 1871859,
+    "name": "Pyongyang",
+    "country_iso2": "KP",
+    "country_name": "North Korea",
+    "region": "East Asia & Pacific",
+    "lat": 39.03385,
+    "lon": 125.75432,
+    "population": 3222000,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Pyongyang"
+    ]
+  },
+  {
+    "city_id": "IN:pune",
+    "geoname_id": 1259229,
+    "name": "Pune",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 18.51957,
+    "lon": 73.85535,
+    "population": 3124458,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Pune"
+    ]
+  },
+  {
+    "city_id": "CN:changsha",
+    "geoname_id": 1815577,
+    "name": "Changsha",
+    "country_iso2": "CN",
+    "country_name": "China",
+    "region": "East Asia & Pacific",
+    "lat": 28.19874,
+    "lon": 112.97087,
+    "population": 3093980,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Changsha"
+    ]
+  },
+  {
+    "city_id": "IN:jaipur",
+    "geoname_id": 1269515,
+    "name": "Jaipur",
+    "country_iso2": "IN",
+    "country_name": "India",
+    "region": "South Asia",
+    "lat": 26.91962,
+    "lon": 75.78781,
+    "population": 3046163,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Jaipur"
+    ]
+  },
+  {
+    "city_id": "ID:surabaya",
+    "geoname_id": 1625822,
+    "name": "Surabaya",
+    "country_iso2": "ID",
+    "country_name": "Indonesia",
+    "region": "East Asia & Pacific",
+    "lat": -7.24917,
+    "lon": 112.75083,
+    "population": 3018022,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Surabaya"
+    ]
+  },
+  {
+    "city_id": "KR:incheon",
+    "geoname_id": 1843564,
+    "name": "Incheon",
+    "country_iso2": "KR",
+    "country_name": "South Korea",
+    "region": "East Asia & Pacific",
+    "lat": 37.45646,
+    "lon": 126.70515,
+    "population": 3015482,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Incheon"
+    ]
+  },
+  {
+    "city_id": "VE:caracas",
+    "geoname_id": 3646738,
+    "name": "Caracas",
+    "country_iso2": "VE",
+    "country_name": "Venezuela",
+    "region": "Latin America & Caribbean",
+    "lat": 10.48801,
+    "lon": -66.87919,
+    "population": 3000000,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Caracas"
+    ]
+  },
+  {
+    "city_id": "UA:kyiv",
+    "geoname_id": 703448,
+    "name": "Kyiv",
+    "country_iso2": "UA",
+    "country_name": "Ukraine",
+    "region": "Europe & Central Asia",
+    "lat": 50.45466,
+    "lon": 30.5238,
+    "population": 2952301,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Kyiv",
+      "Kiev"
+    ]
+  },
+  {
+    "city_id": "TR:izmir",
+    "geoname_id": 311046,
+    "name": "Izmir",
+    "country_iso2": "TR",
+    "country_name": "Turkey",
+    "region": "Europe & Central Asia",
+    "lat": 38.41273,
+    "lon": 27.13838,
+    "population": 2938292,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Izmir",
+      "İzmir"
+    ]
+  },
+  {
+    "city_id": "AR:buenos-aires",
+    "geoname_id": 3435910,
+    "name": "Buenos Aires",
+    "country_iso2": "AR",
+    "country_name": "Argentina",
+    "region": "Latin America & Caribbean",
+    "lat": -34.61315,
+    "lon": -58.37723,
+    "population": 2891082,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Buenos Aires",
+      "Greater Buenos Aires",
+      "AMBA"
+    ]
+  },
+  {
+    "city_id": "CA:toronto",
+    "geoname_id": 6167865,
+    "name": "Toronto",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 43.65333,
+    "lon": -79.38389,
+    "population": 2794356,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Toronto",
+      "Greater Toronto Area",
+      "Greater Toronto",
+      "GTA"
+    ]
+  },
+  {
+    "city_id": "EC:quito",
+    "geoname_id": 3652462,
+    "name": "Quito",
+    "country_iso2": "EC",
+    "country_name": "Ecuador",
+    "region": "Latin America & Caribbean",
+    "lat": -0.22985,
+    "lon": -78.52495,
+    "population": 2781641,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Quito"
+    ]
+  },
+  {
+    "city_id": "AU:brisbane",
+    "geoname_id": 2174003,
+    "name": "Brisbane",
+    "country_iso2": "AU",
+    "country_name": "Australia",
+    "region": "East Asia & Pacific",
+    "lat": -27.46794,
+    "lon": 153.02809,
+    "population": 2780063,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Brisbane",
+      "South East Queensland"
+    ]
+  },
+  {
+    "city_id": "AO:luanda",
+    "geoname_id": 2240449,
+    "name": "Luanda",
+    "country_iso2": "AO",
+    "country_name": "Angola",
+    "region": "Sub-Saharan Africa",
+    "lat": -8.83682,
+    "lon": 13.23432,
+    "population": 2776168,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Luanda"
+    ]
+  },
+  {
+    "city_id": "JP:osaka",
+    "geoname_id": 1853909,
+    "name": "Osaka",
+    "country_iso2": "JP",
+    "country_name": "Japan",
+    "region": "East Asia & Pacific",
+    "lat": 34.69379,
+    "lon": 135.50107,
+    "population": 2753862,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Osaka",
+      "Osaka-Kobe-Kyoto",
+      "Keihanshin"
+    ]
+  },
+  {
+    "city_id": "EC:guayaquil",
+    "geoname_id": 3657509,
+    "name": "Guayaquil",
+    "country_iso2": "EC",
+    "country_name": "Ecuador",
+    "region": "Latin America & Caribbean",
+    "lat": -2.19616,
+    "lon": -79.88621,
+    "population": 2723665,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Guayaquil"
+    ]
+  },
+  {
+    "city_id": "BR:belo-horizonte",
+    "geoname_id": 3470127,
+    "name": "Belo Horizonte",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -19.92083,
+    "lon": -43.93778,
+    "population": 2721564,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Belo Horizonte"
+    ]
+  },
+  {
+    "city_id": "BR:salvador",
+    "geoname_id": 3450554,
+    "name": "Salvador",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -12.97563,
+    "lon": -38.49096,
+    "population": 2711840,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Salvador da Bahia",
+      "Salvador, Brazil"
+    ]
+  },
+  {
+    "city_id": "NG:abuja",
+    "geoname_id": 2352778,
+    "name": "Abuja",
+    "country_iso2": "NG",
+    "country_name": "Nigeria",
+    "region": "Sub-Saharan Africa",
+    "lat": 9.05785,
+    "lon": 7.49508,
+    "population": 2690000,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Abuja"
+    ]
+  },
+  {
+    "city_id": "US:chicago",
+    "geoname_id": 4887398,
+    "name": "Chicago",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 41.85003,
+    "lon": -87.65005,
+    "population": 2664452,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Chicago",
+      "Chicagoland",
+      "Greater Chicago"
+    ]
+  },
+  {
+    "city_id": "SN:dakar",
+    "geoname_id": 2253354,
+    "name": "Dakar",
+    "country_iso2": "SN",
+    "country_name": "Senegal",
+    "region": "Sub-Saharan Africa",
+    "lat": 14.6937,
+    "lon": -17.44406,
+    "population": 2646503,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Dakar"
+    ]
+  },
+  {
+    "city_id": "SO:mogadishu",
+    "geoname_id": 53654,
+    "name": "Mogadishu",
+    "country_iso2": "SO",
+    "country_name": "Somalia",
+    "region": "Sub-Saharan Africa",
+    "lat": 2.03711,
+    "lon": 45.34375,
+    "population": 2587183,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Mogadishu"
+    ]
+  },
+  {
+    "city_id": "GH:kumasi",
+    "geoname_id": 2298890,
+    "name": "Kumasi",
+    "country_iso2": "GH",
+    "country_name": "Ghana",
+    "region": "Sub-Saharan Africa",
+    "lat": 6.68848,
+    "lon": -1.62443,
+    "population": 2544530,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Kumasi"
+    ]
+  },
+  {
+    "city_id": "ID:bandung",
+    "geoname_id": 1650357,
+    "name": "Bandung",
+    "country_iso2": "ID",
+    "country_name": "Indonesia",
+    "region": "East Asia & Pacific",
+    "lat": -6.92222,
+    "lon": 107.60694,
+    "population": 2528163,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Bandung"
+    ]
+  },
+  {
+    "city_id": "BF:ouagadougou",
+    "geoname_id": 2357048,
+    "name": "Ouagadougou",
+    "country_iso2": "BF",
+    "country_name": "Burkina Faso",
+    "region": "Sub-Saharan Africa",
+    "lat": 12.36566,
+    "lon": -1.53388,
+    "population": 2415266,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Ouagadougou"
+    ]
+  },
+  {
+    "city_id": "BR:fortaleza",
+    "geoname_id": 3399415,
+    "name": "Fortaleza",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -3.71722,
+    "lon": -38.54306,
+    "population": 2400000,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Fortaleza"
+    ]
+  },
+  {
+    "city_id": "CO:cali",
+    "geoname_id": 3687925,
+    "name": "Cali",
+    "country_iso2": "CO",
+    "country_name": "Colombia",
+    "region": "Latin America & Caribbean",
+    "lat": 3.43054,
+    "lon": -76.5199,
+    "population": 2392877,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Cali"
+    ]
+  },
+  {
+    "city_id": "AU:perth",
+    "geoname_id": 2063523,
+    "name": "Perth",
+    "country_iso2": "AU",
+    "country_name": "Australia",
+    "region": "East Asia & Pacific",
+    "lat": -31.95224,
+    "lon": 115.8614,
+    "population": 2384371,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Perth"
+    ]
+  },
+  {
+    "city_id": "DZ:algiers",
+    "geoname_id": 2507480,
+    "name": "Algiers",
+    "country_iso2": "DZ",
+    "country_name": "Algeria",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 36.73225,
+    "lon": 3.08746,
+    "population": 2364230,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Algiers"
+    ]
+  },
+  {
+    "city_id": "AZ:baku",
+    "geoname_id": 587084,
+    "name": "Baku",
+    "country_iso2": "AZ",
+    "country_name": "Azerbaijan",
+    "region": "Europe & Central Asia",
+    "lat": 40.37767,
+    "lon": 49.89201,
+    "population": 2351300,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Baku"
+    ]
+  },
+  {
+    "city_id": "JP:nagoya",
+    "geoname_id": 1856057,
+    "name": "Nagoya",
+    "country_iso2": "JP",
+    "country_name": "Japan",
+    "region": "East Asia & Pacific",
+    "lat": 35.18147,
+    "lon": 136.90641,
+    "population": 2332176,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Nagoya"
+    ]
+  },
+  {
+    "city_id": "IT:rome",
+    "geoname_id": 3169070,
+    "name": "Rome",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 41.89193,
+    "lon": 12.51133,
+    "population": 2318895,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Rome",
+      "Roma"
+    ]
+  },
+  {
+    "city_id": "US:houston",
+    "geoname_id": 4699066,
+    "name": "Houston",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 29.76328,
+    "lon": -95.36327,
+    "population": 2314157,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Houston",
+      "Greater Houston"
+    ]
+  },
+  {
+    "city_id": "BR:manaus",
+    "geoname_id": 3663517,
+    "name": "Manaus",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -3.10194,
+    "lon": -60.025,
+    "population": 2219580,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Manaus"
+    ]
+  },
+  {
+    "city_id": "ZM:lusaka",
+    "geoname_id": 909137,
+    "name": "Lusaka",
+    "country_iso2": "ZM",
+    "country_name": "Zambia",
+    "region": "Sub-Saharan Africa",
+    "lat": -15.40669,
+    "lon": 28.28713,
+    "population": 2212301,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Lusaka"
+    ]
+  },
+  {
+    "city_id": "BR:brasilia",
+    "geoname_id": 3469058,
+    "name": "Brasília",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -15.77972,
+    "lon": -47.92972,
+    "population": 2207718,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Brasília",
+      "Brasilia"
+    ]
+  },
+  {
+    "city_id": "DO:santo-domingo",
+    "geoname_id": 3492908,
+    "name": "Santo Domingo",
+    "country_iso2": "DO",
+    "country_name": "Dominican Republic",
+    "region": "Latin America & Caribbean",
+    "lat": 18.47186,
+    "lon": -69.89232,
+    "population": 2201941,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Santo Domingo"
+    ]
+  },
+  {
+    "city_id": "TG:lome",
+    "geoname_id": 2365267,
+    "name": "Lome",
+    "country_iso2": "TG",
+    "country_name": "Togo",
+    "region": "Sub-Saharan Africa",
+    "lat": 6.12874,
+    "lon": 1.22154,
+    "population": 2188376,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Lomé",
+      "Lome"
+    ]
+  },
+  {
+    "city_id": "CU:havana",
+    "geoname_id": 3553478,
+    "name": "Havana",
+    "country_iso2": "CU",
+    "country_name": "Cuba",
+    "region": "Latin America & Caribbean",
+    "lat": 23.13302,
+    "lon": -82.38304,
+    "population": 2163824,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Havana",
+      "La Habana"
+    ]
+  },
+  {
+    "city_id": "FR:paris",
+    "geoname_id": 2988507,
+    "name": "Paris",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 48.85341,
+    "lon": 2.3488,
+    "population": 2138551,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Paris",
+      "Greater Paris",
+      "Île-de-France",
+      "Ile-de-France",
+      "Grand Paris"
+    ]
+  },
+  {
+    "city_id": "ZA:pretoria",
+    "geoname_id": 964137,
+    "name": "Pretoria",
+    "country_iso2": "ZA",
+    "country_name": "South Africa",
+    "region": "Sub-Saharan Africa",
+    "lat": -25.74486,
+    "lon": 28.18783,
+    "population": 2112693,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Pretoria",
+      "Tshwane"
+    ]
+  },
+  {
+    "city_id": "AR:cordoba",
+    "geoname_id": 3860259,
+    "name": "Córdoba",
+    "country_iso2": "AR",
+    "country_name": "Argentina",
+    "region": "Latin America & Caribbean",
+    "lat": -31.40648,
+    "lon": -64.18853,
+    "population": 2106734,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Córdoba",
+      "Cordoba"
+    ]
+  },
+  {
+    "city_id": "BO:la-paz",
+    "geoname_id": 3911925,
+    "name": "La Paz",
+    "country_iso2": "BO",
+    "country_name": "Bolivia",
+    "region": "Latin America & Caribbean",
+    "lat": -16.5,
+    "lon": -68.15,
+    "population": 2004652,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "La Paz"
+    ]
+  },
+  {
+    "city_id": "CO:medellin",
+    "geoname_id": 3674962,
+    "name": "Medellín",
+    "country_iso2": "CO",
+    "country_name": "Colombia",
+    "region": "Latin America & Caribbean",
+    "lat": 6.245,
+    "lon": -75.57151,
+    "population": 1999979,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Medellín",
+      "Medellin"
+    ]
+  },
+  {
+    "city_id": "CG:brazzaville",
+    "geoname_id": 2260535,
+    "name": "Brazzaville",
+    "country_iso2": "CG",
+    "country_name": "Republic of the Congo",
+    "region": "Sub-Saharan Africa",
+    "lat": -4.26613,
+    "lon": 15.28318,
+    "population": 1982000,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Brazzaville"
+    ]
+  },
+  {
+    "city_id": "UZ:tashkent",
+    "geoname_id": 1512569,
+    "name": "Tashkent",
+    "country_iso2": "UZ",
+    "country_name": "Uzbekistan",
+    "region": "Europe & Central Asia",
+    "lat": 41.26465,
+    "lon": 69.21627,
+    "population": 1978028,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Tashkent"
+    ]
+  },
+  {
+    "city_id": "SD:khartoum",
+    "geoname_id": 379252,
+    "name": "Khartoum",
+    "country_iso2": "SD",
+    "country_name": "Sudan",
+    "region": "Sub-Saharan Africa",
+    "lat": 15.55177,
+    "lon": 32.53241,
+    "population": 1974647,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Khartoum"
+    ]
+  },
+  {
+    "city_id": "DE:hamburg",
+    "geoname_id": 2911298,
+    "name": "Hamburg",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 53.55073,
+    "lon": 9.99302,
+    "population": 1973896,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Hamburg"
+    ]
+  },
+  {
+    "city_id": "JP:sapporo",
+    "geoname_id": 2128295,
+    "name": "Sapporo",
+    "country_iso2": "JP",
+    "country_name": "Japan",
+    "region": "East Asia & Pacific",
+    "lat": 43.06667,
+    "lon": 141.35,
+    "population": 1973832,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Sapporo"
+    ]
+  },
+  {
+    "city_id": "GH:accra",
+    "geoname_id": 2306104,
+    "name": "Accra",
+    "country_iso2": "GH",
+    "country_name": "Ghana",
+    "region": "Sub-Saharan Africa",
+    "lat": 5.55602,
+    "lon": -0.1969,
+    "population": 1963264,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Accra",
+      "Greater Accra"
+    ]
+  },
+  {
+    "city_id": "BR:curitiba",
+    "geoname_id": 3464975,
+    "name": "Curitiba",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -25.42778,
+    "lon": -49.27306,
+    "population": 1948626,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Curitiba"
+    ]
+  },
+  {
+    "city_id": "YE:sanaa",
+    "geoname_id": 71137,
+    "name": "Sanaa",
+    "country_iso2": "YE",
+    "country_name": "Yemen",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 15.35452,
+    "lon": 44.20646,
+    "population": 1937451,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Sanaa"
+    ]
+  },
+  {
+    "city_id": "GN:conakry",
+    "geoname_id": 2422465,
+    "name": "Conakry",
+    "country_iso2": "GN",
+    "country_name": "Guinea",
+    "region": "Sub-Saharan Africa",
+    "lat": 9.53795,
+    "lon": -13.67729,
+    "population": 1928389,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Conakry"
+    ]
+  },
+  {
+    "city_id": "MX:tijuana",
+    "geoname_id": 3981609,
+    "name": "Tijuana",
+    "country_iso2": "MX",
+    "country_name": "Mexico",
+    "region": "Latin America & Caribbean",
+    "lat": 32.5027,
+    "lon": -117.00371,
+    "population": 1922523,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Tijuana"
+    ]
+  },
+  {
+    "city_id": "LB:beirut",
+    "geoname_id": 276781,
+    "name": "Beirut",
+    "country_iso2": "LB",
+    "country_name": "Lebanon",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 33.89332,
+    "lon": 35.50157,
+    "population": 1916100,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Beirut"
+    ]
+  },
+  {
+    "city_id": "RO:bucharest",
+    "geoname_id": 683506,
+    "name": "Bucharest",
+    "country_iso2": "RO",
+    "country_name": "Romania",
+    "region": "Europe & Central Asia",
+    "lat": 44.43225,
+    "lon": 26.10626,
+    "population": 1877155,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Bucharest",
+      "București"
+    ]
+  },
+  {
+    "city_id": "AE:abu-dhabi",
+    "geoname_id": 292968,
+    "name": "Abu Dhabi",
+    "country_iso2": "AE",
+    "country_name": "United Arab Emirates",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 24.45118,
+    "lon": 54.39696,
+    "population": 1807000,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Abu Dhabi"
+    ]
+  },
+  {
+    "city_id": "CA:montreal",
+    "geoname_id": 6077243,
+    "name": "Montreal",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 45.50884,
+    "lon": -73.58781,
+    "population": 1762949,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Montreal",
+      "Montréal",
+      "Greater Montreal"
+    ]
+  },
+  {
+    "city_id": "BY:minsk",
+    "geoname_id": 625144,
+    "name": "Minsk",
+    "country_iso2": "BY",
+    "country_name": "Belarus",
+    "region": "Europe & Central Asia",
+    "lat": 53.90019,
+    "lon": 27.56653,
+    "population": 1742124,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Minsk"
+    ]
+  },
+  {
+    "city_id": "HU:budapest",
+    "geoname_id": 3054643,
+    "name": "Budapest",
+    "country_iso2": "HU",
+    "country_name": "Hungary",
+    "region": "Europe & Central Asia",
+    "lat": 47.49835,
+    "lon": 19.04045,
+    "population": 1741041,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Budapest"
+    ]
+  },
+  {
+    "city_id": "PL:warsaw",
+    "geoname_id": 756135,
+    "name": "Warsaw",
+    "country_iso2": "PL",
+    "country_name": "Poland",
+    "region": "Europe & Central Asia",
+    "lat": 52.22977,
+    "lon": 21.01178,
+    "population": 1702139,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Warsaw",
+      "Warszawa"
+    ]
+  },
+  {
+    "city_id": "AT:vienna",
+    "geoname_id": 2761369,
+    "name": "Vienna",
+    "country_iso2": "AT",
+    "country_name": "Austria",
+    "region": "Europe & Central Asia",
+    "lat": 48.20849,
+    "lon": 16.37208,
+    "population": 1691468,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Vienna",
+      "Wien"
+    ]
+  },
+  {
+    "city_id": "ES:barcelona",
+    "geoname_id": 3128760,
+    "name": "Barcelona",
+    "country_iso2": "ES",
+    "country_name": "Spain",
+    "region": "Europe & Central Asia",
+    "lat": 41.38879,
+    "lon": 2.15899,
+    "population": 1686208,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Barcelona",
+      "Greater Barcelona",
+      "Barcelona metropolitan"
+    ]
+  },
+  {
+    "city_id": "UG:kampala",
+    "geoname_id": 232422,
+    "name": "Kampala",
+    "country_iso2": "UG",
+    "country_name": "Uganda",
+    "region": "Sub-Saharan Africa",
+    "lat": 0.31628,
+    "lon": 32.58219,
+    "population": 1680600,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Kampala"
+    ]
+  },
+  {
+    "city_id": "MA:rabat",
+    "geoname_id": 2538475,
+    "name": "Rabat",
+    "country_iso2": "MA",
+    "country_name": "Morocco",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 34.01325,
+    "lon": -6.83255,
+    "population": 1655753,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Rabat"
+    ]
+  },
+  {
+    "city_id": "BR:recife",
+    "geoname_id": 3390760,
+    "name": "Recife",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -8.05389,
+    "lon": -34.88111,
+    "population": 1653461,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Recife"
+    ]
+  },
+  {
+    "city_id": "US:phoenix",
+    "geoname_id": 5308655,
+    "name": "Phoenix",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 33.44838,
+    "lon": -112.07404,
+    "population": 1650070,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Phoenix",
+      "Phoenix metropolitan"
+    ]
+  },
+  {
+    "city_id": "JP:fukuoka",
+    "geoname_id": 1863967,
+    "name": "Fukuoka",
+    "country_iso2": "JP",
+    "country_name": "Japan",
+    "region": "East Asia & Pacific",
+    "lat": 33.6,
+    "lon": 130.41667,
+    "population": 1612392,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Fukuoka"
+    ]
+  },
+  {
+    "city_id": "PH:manila",
+    "geoname_id": 1701668,
+    "name": "Manila",
+    "country_iso2": "PH",
+    "country_name": "Philippines",
+    "region": "East Asia & Pacific",
+    "lat": 14.6042,
+    "lon": 120.9822,
+    "population": 1600000,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Manila",
+      "Metro Manila"
+    ]
+  },
+  {
+    "city_id": "US:philadelphia",
+    "geoname_id": 4560349,
+    "name": "Philadelphia",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 39.95238,
+    "lon": -75.16362,
+    "population": 1573916,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Philadelphia",
+      "Greater Philadelphia"
+    ]
+  },
+  {
+    "city_id": "KH:phnom-penh",
+    "geoname_id": 1821306,
+    "name": "Phnom Penh",
+    "country_iso2": "KH",
+    "country_name": "Cambodia",
+    "region": "East Asia & Pacific",
+    "lat": 11.56245,
+    "lon": 104.91601,
+    "population": 1573544,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Phnom Penh"
+    ]
+  },
+  {
+    "city_id": "SY:damascus",
+    "geoname_id": 170654,
+    "name": "Damascus",
+    "country_iso2": "SY",
+    "country_name": "Syria",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 33.5102,
+    "lon": 36.29128,
+    "population": 1569394,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Damascus"
+    ]
+  },
+  {
+    "city_id": "NZ:auckland",
+    "geoname_id": 2193733,
+    "name": "Auckland",
+    "country_iso2": "NZ",
+    "country_name": "New Zealand",
+    "region": "East Asia & Pacific",
+    "lat": -36.84853,
+    "lon": 174.76349,
+    "population": 1547200,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Auckland"
+    ]
+  },
+  {
+    "city_id": "KZ:astana",
+    "geoname_id": 1526273,
+    "name": "Astana",
+    "country_iso2": "KZ",
+    "country_name": "Kazakhstan",
+    "region": "Europe & Central Asia",
+    "lat": 51.1801,
+    "lon": 71.44598,
+    "population": 1544142,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Astana"
+    ]
+  },
+  {
+    "city_id": "ZW:harare",
+    "geoname_id": 890299,
+    "name": "Harare",
+    "country_iso2": "ZW",
+    "country_name": "Zimbabwe",
+    "region": "Sub-Saharan Africa",
+    "lat": -17.82772,
+    "lon": 31.05337,
+    "population": 1542813,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Harare"
+    ]
+  },
+  {
+    "city_id": "LR:monrovia",
+    "geoname_id": 2274895,
+    "name": "Monrovia",
+    "country_iso2": "LR",
+    "country_name": "Liberia",
+    "region": "Sub-Saharan Africa",
+    "lat": 6.30054,
+    "lon": -10.7969,
+    "population": 1542549,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Monrovia"
+    ]
+  },
+  {
+    "city_id": "US:san-antonio",
+    "geoname_id": 4726206,
+    "name": "San Antonio",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 29.42412,
+    "lon": -98.49363,
+    "population": 1526656,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "San Antonio"
+    ]
+  },
+  {
+    "city_id": "SE:stockholm",
+    "geoname_id": 2673730,
+    "name": "Stockholm",
+    "country_iso2": "SE",
+    "country_name": "Sweden",
+    "region": "Europe & Central Asia",
+    "lat": 59.32938,
+    "lon": 18.06871,
+    "population": 1515017,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Stockholm",
+      "Greater Stockholm"
+    ]
+  },
+  {
+    "city_id": "DE:munich",
+    "geoname_id": 2867714,
+    "name": "Munich",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 48.13743,
+    "lon": 11.57549,
+    "population": 1505005,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Munich",
+      "München",
+      "Muenchen"
+    ]
+  },
+  {
+    "city_id": "BR:porto-alegre",
+    "geoname_id": 3452925,
+    "name": "Porto Alegre",
+    "country_iso2": "BR",
+    "country_name": "Brazil",
+    "region": "Latin America & Caribbean",
+    "lat": -30.03283,
+    "lon": -51.23019,
+    "population": 1488252,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Porto Alegre"
+    ]
+  },
+  {
+    "city_id": "PY:asuncion",
+    "geoname_id": 3439389,
+    "name": "Asunción",
+    "country_iso2": "PY",
+    "country_name": "Paraguay",
+    "region": "Latin America & Caribbean",
+    "lat": -25.28646,
+    "lon": -57.647,
+    "population": 1482200,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Asunción",
+      "Asuncion"
+    ]
+  },
+  {
+    "city_id": "AU:adelaide",
+    "geoname_id": 2078025,
+    "name": "Adelaide",
+    "country_iso2": "AU",
+    "country_name": "Australia",
+    "region": "East Asia & Pacific",
+    "lat": -34.92866,
+    "lon": 138.59863,
+    "population": 1469163,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Adelaide"
+    ]
+  },
+  {
+    "city_id": "JP:kyoto",
+    "geoname_id": 1857910,
+    "name": "Kyoto",
+    "country_iso2": "JP",
+    "country_name": "Japan",
+    "region": "East Asia & Pacific",
+    "lat": 35.02107,
+    "lon": 135.75385,
+    "population": 1463723,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Kyoto"
+    ]
+  },
+  {
+    "city_id": "MY:kuala-lumpur",
+    "geoname_id": 1735161,
+    "name": "Kuala Lumpur",
+    "country_iso2": "MY",
+    "country_name": "Malaysia",
+    "region": "East Asia & Pacific",
+    "lat": 3.1412,
+    "lon": 101.68653,
+    "population": 1453975,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Kuala Lumpur",
+      "Greater Kuala Lumpur",
+      "Klang Valley"
+    ]
+  },
+  {
+    "city_id": "NP:kathmandu",
+    "geoname_id": 1283240,
+    "name": "Kathmandu",
+    "country_iso2": "NP",
+    "country_name": "Nepal",
+    "region": "South Asia",
+    "lat": 27.70169,
+    "lon": 85.3206,
+    "population": 1442271,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Kathmandu",
+      "Kathmandu Valley"
+    ]
+  },
+  {
+    "city_id": "US:san-diego",
+    "geoname_id": 5391811,
+    "name": "San Diego",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 32.71571,
+    "lon": -117.16472,
+    "population": 1404452,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "San Diego",
+      "San Diego County"
+    ]
+  },
+  {
+    "city_id": "MX:guadalajara",
+    "geoname_id": 4005539,
+    "name": "Guadalajara",
+    "country_iso2": "MX",
+    "country_name": "Mexico",
+    "region": "Latin America & Caribbean",
+    "lat": 20.67738,
+    "lon": -103.34749,
+    "population": 1385629,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Guadalajara"
+    ]
+  },
+  {
+    "city_id": "IT:milan",
+    "geoname_id": 3173435,
+    "name": "Milan",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 45.46427,
+    "lon": 9.18951,
+    "population": 1371498,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Milan",
+      "Milano",
+      "Greater Milan"
+    ]
+  },
+  {
+    "city_id": "TD:n-djamena",
+    "geoname_id": 2427123,
+    "name": "N'Djamena",
+    "country_iso2": "TD",
+    "country_name": "Chad",
+    "region": "Sub-Saharan Africa",
+    "lat": 12.10672,
+    "lon": 15.0444,
+    "population": 1359526,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "N'Djamena"
+    ]
+  },
+  {
+    "city_id": "MG:antananarivo",
+    "geoname_id": 1070940,
+    "name": "Antananarivo",
+    "country_iso2": "MG",
+    "country_name": "Madagascar",
+    "region": "Sub-Saharan Africa",
+    "lat": -18.91368,
+    "lon": 47.53613,
+    "population": 1349501,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Antananarivo"
+    ]
+  },
+  {
+    "city_id": "CM:douala",
+    "geoname_id": 2232593,
+    "name": "Douala",
+    "country_iso2": "CM",
+    "country_name": "Cameroon",
+    "region": "Sub-Saharan Africa",
+    "lat": 4.04827,
+    "lon": 9.70428,
+    "population": 1338082,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Douala"
+    ]
+  },
+  {
+    "city_id": "GE:tbilisi",
+    "geoname_id": 611717,
+    "name": "Tbilisi",
+    "country_iso2": "GE",
+    "country_name": "Georgia",
+    "region": "Europe & Central Asia",
+    "lat": 41.69143,
+    "lon": 44.83412,
+    "population": 1331485,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Tbilisi"
+    ]
+  },
+  {
+    "city_id": "US:dallas",
+    "geoname_id": 4684888,
+    "name": "Dallas",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 32.78306,
+    "lon": -96.80667,
+    "population": 1326087,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Dallas",
+      "Dallas-Fort Worth",
+      "Dallas–Fort Worth",
+      "DFW"
+    ]
+  },
+  {
+    "city_id": "NE:niamey",
+    "geoname_id": 2440485,
+    "name": "Niamey",
+    "country_iso2": "NE",
+    "country_name": "Niger",
+    "region": "Sub-Saharan Africa",
+    "lat": 13.51366,
+    "lon": 2.1098,
+    "population": 1323691,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Niamey"
+    ]
+  },
+  {
+    "city_id": "CA:calgary",
+    "geoname_id": 5913490,
+    "name": "Calgary",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 51.05011,
+    "lon": -114.08529,
+    "population": 1306784,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Calgary"
+    ]
+  },
+  {
+    "city_id": "CM:yaounde",
+    "geoname_id": 2220957,
+    "name": "Yaoundé",
+    "country_iso2": "CM",
+    "country_name": "Cameroon",
+    "region": "Sub-Saharan Africa",
+    "lat": 3.86667,
+    "lon": 11.51667,
+    "population": 1299369,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Yaoundé",
+      "Yaounde"
+    ]
+  },
+  {
+    "city_id": "JO:amman",
+    "geoname_id": 250441,
+    "name": "Amman",
+    "country_iso2": "JO",
+    "country_name": "Jordan",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 31.95522,
+    "lon": 35.94503,
+    "population": 1275857,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Amman"
+    ]
+  },
+  {
+    "city_id": "RS:belgrade",
+    "geoname_id": 792680,
+    "name": "Belgrade",
+    "country_iso2": "RS",
+    "country_name": "Serbia",
+    "region": "Europe & Central Asia",
+    "lat": 44.80401,
+    "lon": 20.46513,
+    "population": 1273651,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Belgrade",
+      "Beograd"
+    ]
+  },
+  {
+    "city_id": "UY:montevideo",
+    "geoname_id": 3441575,
+    "name": "Montevideo",
+    "country_iso2": "UY",
+    "country_name": "Uruguay",
+    "region": "Latin America & Caribbean",
+    "lat": -34.90328,
+    "lon": -56.18816,
+    "population": 1270737,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Montevideo"
+    ]
+  },
+  {
+    "city_id": "MZ:maputo",
+    "geoname_id": 1040652,
+    "name": "Maputo",
+    "country_iso2": "MZ",
+    "country_name": "Mozambique",
+    "region": "Sub-Saharan Africa",
+    "lat": -25.96553,
+    "lon": 32.58322,
+    "population": 1254837,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Maputo"
+    ]
+  },
+  {
+    "city_id": "HT:port-au-prince",
+    "geoname_id": 3718426,
+    "name": "Port-au-Prince",
+    "country_iso2": "HT",
+    "country_name": "Haiti",
+    "region": "Latin America & Caribbean",
+    "lat": 18.54349,
+    "lon": -72.33881,
+    "population": 1234742,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Port-au-Prince"
+    ]
+  },
+  {
+    "city_id": "KE:mombasa",
+    "geoname_id": 186301,
+    "name": "Mombasa",
+    "country_iso2": "KE",
+    "country_name": "Kenya",
+    "region": "Sub-Saharan Africa",
+    "lat": -4.05466,
+    "lon": 39.66359,
+    "population": 1208333,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Mombasa"
+    ]
+  },
+  {
+    "city_id": "CO:barranquilla",
+    "geoname_id": 3689147,
+    "name": "Barranquilla",
+    "country_iso2": "CO",
+    "country_name": "Colombia",
+    "region": "Latin America & Caribbean",
+    "lat": 10.96854,
+    "lon": -74.78132,
+    "population": 1206319,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Barranquilla"
+    ]
+  },
+  {
+    "city_id": "MR:nouakchott",
+    "geoname_id": 2377450,
+    "name": "Nouakchott",
+    "country_iso2": "MR",
+    "country_name": "Mauritania",
+    "region": "Sub-Saharan Africa",
+    "lat": 18.08581,
+    "lon": -15.9785,
+    "population": 1184530,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Nouakchott"
+    ]
+  },
+  {
+    "city_id": "CZ:prague",
+    "geoname_id": 3067696,
+    "name": "Prague",
+    "country_iso2": "CZ",
+    "country_name": "Czechia",
+    "region": "Europe & Central Asia",
+    "lat": 50.08804,
+    "lon": 14.42076,
+    "population": 1165581,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Prague",
+      "Praha"
+    ]
+  },
+  {
+    "city_id": "GB:birmingham",
+    "geoname_id": 2655603,
+    "name": "Birmingham",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 52.48142,
+    "lon": -1.89983,
+    "population": 1157603,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Birmingham"
+    ]
+  },
+  {
+    "city_id": "DK:copenhagen",
+    "geoname_id": 2618425,
+    "name": "Copenhagen",
+    "country_iso2": "DK",
+    "country_name": "Denmark",
+    "region": "Europe & Central Asia",
+    "lat": 55.67594,
+    "lon": 12.56553,
+    "population": 1153615,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Copenhagen",
+      "København",
+      "Greater Copenhagen"
+    ]
+  },
+  {
+    "city_id": "BG:sofia",
+    "geoname_id": 727011,
+    "name": "Sofia",
+    "country_iso2": "BG",
+    "country_name": "Bulgaria",
+    "region": "Europe & Central Asia",
+    "lat": 42.69751,
+    "lon": 23.32415,
+    "population": 1152556,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Sofia"
+    ]
+  },
+  {
+    "city_id": "AM:yerevan",
+    "geoname_id": 616052,
+    "name": "Yerevan",
+    "country_iso2": "AM",
+    "country_name": "Armenia",
+    "region": "Europe & Central Asia",
+    "lat": 40.17765,
+    "lon": 44.5126,
+    "population": 1144700,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Yerevan"
+    ]
+  },
+  {
+    "city_id": "MX:monterrey",
+    "geoname_id": 3995465,
+    "name": "Monterrey",
+    "country_iso2": "MX",
+    "country_name": "Mexico",
+    "region": "Latin America & Caribbean",
+    "lat": 25.68435,
+    "lon": -100.31721,
+    "population": 1135512,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Monterrey"
+    ]
+  },
+  {
+    "city_id": "RW:kigali",
+    "geoname_id": 202061,
+    "name": "Kigali",
+    "country_iso2": "RW",
+    "country_name": "Rwanda",
+    "region": "Sub-Saharan Africa",
+    "lat": -1.94995,
+    "lon": 30.05885,
+    "population": 1132686,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Kigali"
+    ]
+  },
+  {
+    "city_id": "MW:lilongwe",
+    "geoname_id": 927967,
+    "name": "Lilongwe",
+    "country_iso2": "MW",
+    "country_name": "Malawi",
+    "region": "Sub-Saharan Africa",
+    "lat": -13.96692,
+    "lon": 33.78725,
+    "population": 1115815,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Lilongwe"
+    ]
+  },
+  {
+    "city_id": "NO:oslo",
+    "geoname_id": 3143244,
+    "name": "Oslo",
+    "country_iso2": "NO",
+    "country_name": "Norway",
+    "region": "Europe & Central Asia",
+    "lat": 59.91273,
+    "lon": 10.74609,
+    "population": 1082575,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Oslo",
+      "Greater Oslo"
+    ]
+  },
+  {
+    "city_id": "TM:ashgabat",
+    "geoname_id": 162183,
+    "name": "Ashgabat",
+    "country_iso2": "TM",
+    "country_name": "Turkmenistan",
+    "region": "Europe & Central Asia",
+    "lat": 37.95,
+    "lon": 58.38333,
+    "population": 1030063,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Ashgabat"
+    ]
+  },
+  {
+    "city_id": "DE:cologne",
+    "geoname_id": 2886242,
+    "name": "Cologne",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 50.93333,
+    "lon": 6.95,
+    "population": 1024621,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Cologne",
+      "Köln",
+      "Koeln"
+    ]
+  },
+  {
+    "city_id": "IE:dublin",
+    "geoname_id": 2964574,
+    "name": "Dublin",
+    "country_iso2": "IE",
+    "country_name": "Ireland",
+    "region": "Europe & Central Asia",
+    "lat": 53.33306,
+    "lon": -6.24889,
+    "population": 1024027,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Dublin",
+      "Greater Dublin"
+    ]
+  },
+  {
+    "city_id": "BE:brussels",
+    "geoname_id": 2800866,
+    "name": "Brussels",
+    "country_iso2": "BE",
+    "country_name": "Belgium",
+    "region": "Europe & Central Asia",
+    "lat": 50.85045,
+    "lon": 4.34878,
+    "population": 1019022,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Brussels",
+      "Bruxelles",
+      "Brussels-Capital"
+    ]
+  },
+  {
+    "city_id": "CA:ottawa",
+    "geoname_id": 6094817,
+    "name": "Ottawa",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 45.41117,
+    "lon": -75.69812,
+    "population": 1017449,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Ottawa",
+      "Ottawa-Gatineau"
+    ]
+  },
+  {
+    "city_id": "CA:edmonton",
+    "geoname_id": 5946768,
+    "name": "Edmonton",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 53.55014,
+    "lon": -113.46871,
+    "population": 1010899,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Edmonton"
+    ]
+  },
+  {
+    "city_id": "US:san-jose",
+    "geoname_id": 5392171,
+    "name": "San Jose",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 37.33939,
+    "lon": -121.89496,
+    "population": 997368,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "San Jose"
+    ]
+  },
+  {
+    "city_id": "GT:guatemala-city",
+    "geoname_id": 3598132,
+    "name": "Guatemala City",
+    "country_iso2": "GT",
+    "country_name": "Guatemala",
+    "region": "Latin America & Caribbean",
+    "lat": 14.64072,
+    "lon": -90.51327,
+    "population": 994938,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Guatemala City"
+    ]
+  },
+  {
+    "city_id": "US:austin",
+    "geoname_id": 4671654,
+    "name": "Austin",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 30.26715,
+    "lon": -97.74306,
+    "population": 974447,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Austin",
+      "Austin metropolitan"
+    ]
+  },
+  {
+    "city_id": "NI:managua",
+    "geoname_id": 3617763,
+    "name": "Managua",
+    "country_iso2": "NI",
+    "country_name": "Nicaragua",
+    "region": "Latin America & Caribbean",
+    "lat": 12.13282,
+    "lon": -86.2504,
+    "population": 973087,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Managua"
+    ]
+  },
+  {
+    "city_id": "IL:jerusalem",
+    "geoname_id": 281184,
+    "name": "Jerusalem",
+    "country_iso2": "IL",
+    "country_name": "Israel",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 31.76904,
+    "lon": 35.21633,
+    "population": 971800,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Jerusalem"
+    ]
+  },
+  {
+    "city_id": "AR:rosario",
+    "geoname_id": 3838583,
+    "name": "Rosario",
+    "country_iso2": "AR",
+    "country_name": "Argentina",
+    "region": "Latin America & Caribbean",
+    "lat": -32.94682,
+    "lon": -60.63932,
+    "population": 948312,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Rosario"
+    ]
+  },
+  {
+    "city_id": "MM:nay-pyi-taw",
+    "geoname_id": 6611854,
+    "name": "Nay Pyi Taw",
+    "country_iso2": "MM",
+    "country_name": "Myanmar",
+    "region": "East Asia & Pacific",
+    "lat": 19.745,
+    "lon": 96.12972,
+    "population": 925000,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Nay Pyi Taw"
+    ]
+  },
+  {
+    "city_id": "US:columbus",
+    "geoname_id": 4509177,
+    "name": "Columbus",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 39.96118,
+    "lon": -82.99879,
+    "population": 913175,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Columbus"
+    ]
+  },
+  {
+    "city_id": "US:charlotte",
+    "geoname_id": 4460243,
+    "name": "Charlotte",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 35.22709,
+    "lon": -80.84313,
+    "population": 911311,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Charlotte"
+    ]
+  },
+  {
+    "city_id": "IT:naples",
+    "geoname_id": 3172394,
+    "name": "Naples",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 40.85216,
+    "lon": 14.26811,
+    "population": 909048,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Naples",
+      "Napoli"
+    ]
+  },
+  {
+    "city_id": "KG:bishkek",
+    "geoname_id": 1528675,
+    "name": "Bishkek",
+    "country_iso2": "KG",
+    "country_name": "Kyrgyzstan",
+    "region": "Europe & Central Asia",
+    "lat": 42.87,
+    "lon": 74.59,
+    "population": 900000,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Bishkek"
+    ]
+  },
+  {
+    "city_id": "US:indianapolis",
+    "geoname_id": 4259418,
+    "name": "Indianapolis",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 39.76838,
+    "lon": -86.15804,
+    "population": 887642,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Indianapolis"
+    ]
+  },
+  {
+    "city_id": "FR:marseille",
+    "geoname_id": 2995469,
+    "name": "Marseille",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 43.29695,
+    "lon": 5.38107,
+    "population": 877215,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Marseille",
+      "Aix-Marseille"
+    ]
+  },
+  {
+    "city_id": "NL:rotterdam",
+    "geoname_id": 2747891,
+    "name": "Rotterdam",
+    "country_iso2": "NL",
+    "country_name": "The Netherlands",
+    "region": "Europe & Central Asia",
+    "lat": 51.9225,
+    "lon": 4.47917,
+    "population": 868135,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Rotterdam"
+    ]
+  },
+  {
+    "city_id": "HN:tegucigalpa",
+    "geoname_id": 3600949,
+    "name": "Tegucigalpa",
+    "country_iso2": "HN",
+    "country_name": "Honduras",
+    "region": "Latin America & Caribbean",
+    "lat": 14.0818,
+    "lon": -87.20681,
+    "population": 850848,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Tegucigalpa"
+    ]
+  },
+  {
+    "city_id": "IT:turin",
+    "geoname_id": 3165524,
+    "name": "Turin",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 45.07049,
+    "lon": 7.68682,
+    "population": 847287,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Turin",
+      "Torino"
+    ]
+  },
+  {
+    "city_id": "GA:libreville",
+    "geoname_id": 2399697,
+    "name": "Libreville",
+    "country_iso2": "GA",
+    "country_name": "Gabon",
+    "region": "Sub-Saharan Africa",
+    "lat": 0.39241,
+    "lon": 9.45356,
+    "population": 846090,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Libreville"
+    ]
+  },
+  {
+    "city_id": "MN:ulan-bator",
+    "geoname_id": 2028462,
+    "name": "Ulan Bator",
+    "country_iso2": "MN",
+    "country_name": "Mongolia",
+    "region": "East Asia & Pacific",
+    "lat": 47.90771,
+    "lon": 106.88324,
+    "population": 844818,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Ulan Bator"
+    ]
+  },
+  {
+    "city_id": "LA:vientiane",
+    "geoname_id": 1651944,
+    "name": "Vientiane",
+    "country_iso2": "LA",
+    "country_name": "Laos",
+    "region": "East Asia & Pacific",
+    "lat": 17.96667,
+    "lon": 102.6,
+    "population": 840940,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Vientiane"
+    ]
+  },
+  {
+    "city_id": "US:san-francisco",
+    "geoname_id": 5391959,
+    "name": "San Francisco",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 37.77493,
+    "lon": -122.41942,
+    "population": 827526,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "San Francisco",
+      "San Francisco Bay Area",
+      "Bay Area",
+      "Silicon Valley"
+    ]
+  },
+  {
+    "city_id": "ES:valencia",
+    "geoname_id": 2509954,
+    "name": "Valencia",
+    "country_iso2": "ES",
+    "country_name": "Spain",
+    "region": "Europe & Central Asia",
+    "lat": 39.47391,
+    "lon": -0.37966,
+    "population": 824340,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Valencia",
+      "València"
+    ]
+  },
+  {
+    "city_id": "PL:krakow",
+    "geoname_id": 3094802,
+    "name": "Krakow",
+    "country_iso2": "PL",
+    "country_name": "Poland",
+    "region": "Europe & Central Asia",
+    "lat": 50.06143,
+    "lon": 19.93658,
+    "population": 816614,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Krakow",
+      "Kraków",
+      "Cracow"
+    ]
+  },
+  {
+    "city_id": "CF:bangui",
+    "geoname_id": 2389853,
+    "name": "Bangui",
+    "country_iso2": "CF",
+    "country_name": "Central African Republic",
+    "region": "Sub-Saharan Africa",
+    "lat": 4.36122,
+    "lon": 18.55496,
+    "population": 812407,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Bangui"
+    ]
+  },
+  {
+    "city_id": "SL:freetown",
+    "geoname_id": 2409306,
+    "name": "Freetown",
+    "country_iso2": "SL",
+    "country_name": "Sierra Leone",
+    "region": "Sub-Saharan Africa",
+    "lat": 8.48714,
+    "lon": -13.2356,
+    "population": 802639,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Freetown"
+    ]
+  },
+  {
+    "city_id": "OM:muscat",
+    "geoname_id": 287286,
+    "name": "Muscat",
+    "country_iso2": "OM",
+    "country_name": "Oman",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 23.58413,
+    "lon": 58.40778,
+    "population": 797000,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Muscat"
+    ]
+  },
+  {
+    "city_id": "US:seattle",
+    "geoname_id": 5809844,
+    "name": "Seattle",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "population": 780995,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Seattle",
+      "Puget Sound",
+      "Greater Seattle"
+    ]
+  },
+  {
+    "city_id": "TZ:dodoma",
+    "geoname_id": 160196,
+    "name": "Dodoma",
+    "country_iso2": "TZ",
+    "country_name": "Tanzania",
+    "region": "Sub-Saharan Africa",
+    "lat": -6.17221,
+    "lon": 35.73947,
+    "population": 765179,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Dodoma"
+    ]
+  },
+  {
+    "city_id": "CA:winnipeg",
+    "geoname_id": 6183235,
+    "name": "Winnipeg",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 49.8844,
+    "lon": -97.14704,
+    "population": 749607,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Winnipeg"
+    ]
+  },
+  {
+    "city_id": "LV:riga",
+    "geoname_id": 456172,
+    "name": "Riga",
+    "country_iso2": "LV",
+    "country_name": "Latvia",
+    "region": "Europe & Central Asia",
+    "lat": 56.946,
+    "lon": 24.10589,
+    "population": 742572,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Riga"
+    ]
+  },
+  {
+    "city_id": "NL:amsterdam",
+    "geoname_id": 2759794,
+    "name": "Amsterdam",
+    "country_iso2": "NL",
+    "country_name": "The Netherlands",
+    "region": "Europe & Central Asia",
+    "lat": 52.37403,
+    "lon": 4.88969,
+    "population": 741636,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Amsterdam",
+      "Greater Amsterdam",
+      "Amsterdam metropolitan"
+    ]
+  },
+  {
+    "city_id": "US:denver",
+    "geoname_id": 5419384,
+    "name": "Denver",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 39.73915,
+    "lon": -104.9847,
+    "population": 729019,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Denver",
+      "Denver metropolitan"
+    ]
+  },
+  {
+    "city_id": "BA:sarajevo",
+    "geoname_id": 3191281,
+    "name": "Sarajevo",
+    "country_iso2": "BA",
+    "country_name": "Bosnia and Herzegovina",
+    "region": "Europe & Central Asia",
+    "lat": 43.84864,
+    "lon": 18.35644,
+    "population": 696731,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Sarajevo"
+    ]
+  },
+  {
+    "city_id": "TN:tunis",
+    "geoname_id": 2464470,
+    "name": "Tunis",
+    "country_iso2": "TN",
+    "country_name": "Tunisia",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 36.81897,
+    "lon": 10.16579,
+    "population": 693210,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Tunis"
+    ]
+  },
+  {
+    "city_id": "US:washington-d-c",
+    "geoname_id": 4140963,
+    "name": "Washington, D.C.",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 38.89511,
+    "lon": -77.03637,
+    "population": 689545,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Washington, D.C.",
+      "Washington D.C.",
+      "Washington DC",
+      "Washington, DC",
+      "District of Columbia"
+    ]
+  },
+  {
+    "city_id": "US:nashville",
+    "geoname_id": 4644585,
+    "name": "Nashville",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "population": 689447,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Nashville"
+    ]
+  },
+  {
+    "city_id": "ES:zaragoza",
+    "geoname_id": 3104324,
+    "name": "Zaragoza",
+    "country_iso2": "ES",
+    "country_name": "Spain",
+    "region": "Europe & Central Asia",
+    "lat": 41.65606,
+    "lon": -0.87734,
+    "population": 686986,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Zaragoza"
+    ]
+  },
+  {
+    "city_id": "ES:seville",
+    "geoname_id": 2510911,
+    "name": "Seville",
+    "country_iso2": "ES",
+    "country_name": "Spain",
+    "region": "Europe & Central Asia",
+    "lat": 37.38283,
+    "lon": -5.97317,
+    "population": 686741,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Seville",
+      "Sevilla"
+    ]
+  },
+  {
+    "city_id": "TJ:dushanbe",
+    "geoname_id": 1221874,
+    "name": "Dushanbe",
+    "country_iso2": "TJ",
+    "country_name": "Tajikistan",
+    "region": "Europe & Central Asia",
+    "lat": 38.53575,
+    "lon": 68.77905,
+    "population": 679400,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Dushanbe"
+    ]
+  },
+  {
+    "city_id": "PL:wroclaw",
+    "geoname_id": 3081368,
+    "name": "Wroclaw",
+    "country_iso2": "PL",
+    "country_name": "Poland",
+    "region": "Europe & Central Asia",
+    "lat": 51.10286,
+    "lon": 17.03006,
+    "population": 672545,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Wroclaw",
+      "Wrocław"
+    ]
+  },
+  {
+    "city_id": "GR:athens",
+    "geoname_id": 264371,
+    "name": "Athens",
+    "country_iso2": "GR",
+    "country_name": "Greece",
+    "region": "Europe & Central Asia",
+    "lat": 37.98376,
+    "lon": 23.72784,
+    "population": 664046,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Athens",
+      "Greater Athens"
+    ]
+  },
+  {
+    "city_id": "HR:zagreb",
+    "geoname_id": 3186886,
+    "name": "Zagreb",
+    "country_iso2": "HR",
+    "country_name": "Croatia",
+    "region": "Europe & Central Asia",
+    "lat": 45.81444,
+    "lon": 15.97798,
+    "population": 663592,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Zagreb"
+    ]
+  },
+  {
+    "city_id": "CA:vancouver",
+    "geoname_id": 6173331,
+    "name": "Vancouver",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "population": 662248,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Vancouver",
+      "Metro Vancouver",
+      "Greater Vancouver"
+    ]
+  },
+  {
+    "city_id": "FI:helsinki",
+    "geoname_id": 658225,
+    "name": "Helsinki",
+    "country_iso2": "FI",
+    "country_name": "Finland",
+    "region": "Europe & Central Asia",
+    "lat": 60.16952,
+    "lon": 24.93545,
+    "population": 658864,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Helsinki",
+      "Helsinki metropolitan",
+      "Greater Helsinki"
+    ]
+  },
+  {
+    "city_id": "US:boston",
+    "geoname_id": 4930956,
+    "name": "Boston",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 42.35843,
+    "lon": -71.05977,
+    "population": 653833,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Boston",
+      "Greater Boston",
+      "Metro Boston"
+    ]
+  },
+  {
+    "city_id": "US:portland",
+    "geoname_id": 5746545,
+    "name": "Portland",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 45.52345,
+    "lon": -122.67621,
+    "population": 652503,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Portland",
+      "Portland metropolitan"
+    ]
+  },
+  {
+    "city_id": "DE:frankfurt",
+    "geoname_id": 2925533,
+    "name": "Frankfurt",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 50.11552,
+    "lon": 8.68417,
+    "population": 650000,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Frankfurt",
+      "Frankfurt am Main",
+      "Frankfurt/Main"
+    ]
+  },
+  {
+    "city_id": "MO:macau",
+    "geoname_id": 1821274,
+    "name": "Macau",
+    "country_iso2": "MO",
+    "country_name": "Macao",
+    "region": "East Asia & Pacific",
+    "lat": 22.20056,
+    "lon": 113.54611,
+    "population": 649335,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Macau"
+    ]
+  },
+  {
+    "city_id": "IT:palermo",
+    "geoname_id": 2523920,
+    "name": "Palermo",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 38.1166,
+    "lon": 13.3636,
+    "population": 648260,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Palermo"
+    ]
+  },
+  {
+    "city_id": "LK:colombo",
+    "geoname_id": 1248991,
+    "name": "Colombo",
+    "country_iso2": "LK",
+    "country_name": "Sri Lanka",
+    "region": "South Asia",
+    "lat": 6.93548,
+    "lon": 79.84868,
+    "population": 648034,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Colombo"
+    ]
+  },
+  {
+    "city_id": "US:detroit",
+    "geoname_id": 4990729,
+    "name": "Detroit",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 42.33143,
+    "lon": -83.04575,
+    "population": 645705,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Detroit",
+      "Metro Detroit"
+    ]
+  },
+  {
+    "city_id": "US:las-vegas",
+    "geoname_id": 5506956,
+    "name": "Las Vegas",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 36.17497,
+    "lon": -115.13722,
+    "population": 641903,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Las Vegas"
+    ]
+  },
+  {
+    "city_id": "MD:chisinau",
+    "geoname_id": 618426,
+    "name": "Chisinau",
+    "country_iso2": "MD",
+    "country_name": "Moldova",
+    "region": "Europe & Central Asia",
+    "lat": 47.00902,
+    "lon": 28.85938,
+    "population": 635994,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Chisinau"
+    ]
+  },
+  {
+    "city_id": "DJ:djibouti",
+    "geoname_id": 223817,
+    "name": "Djibouti",
+    "country_iso2": "DJ",
+    "country_name": "Djibouti",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "population": 626512,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Djibouti"
+    ]
+  },
+  {
+    "city_id": "GB:glasgow",
+    "geoname_id": 2648579,
+    "name": "Glasgow",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 55.86515,
+    "lon": -4.25763,
+    "population": 626410,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Glasgow",
+      "Greater Glasgow"
+    ]
+  },
+  {
+    "city_id": "DE:dusseldorf",
+    "geoname_id": 2934246,
+    "name": "Düsseldorf",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 51.22319,
+    "lon": 6.77927,
+    "population": 618685,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Düsseldorf",
+      "Dusseldorf"
+    ]
+  },
+  {
+    "city_id": "DE:stuttgart",
+    "geoname_id": 2825297,
+    "name": "Stuttgart",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 48.78232,
+    "lon": 9.17702,
+    "population": 612663,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Stuttgart"
+    ]
+  },
+  {
+    "city_id": "SE:gothenburg",
+    "geoname_id": 2711537,
+    "name": "Gothenburg",
+    "country_iso2": "SE",
+    "country_name": "Sweden",
+    "region": "Europe & Central Asia",
+    "lat": 57.70716,
+    "lon": 11.96679,
+    "population": 608462,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Gothenburg",
+      "Göteborg"
+    ]
+  },
+  {
+    "city_id": "PK:islamabad",
+    "geoname_id": 1176615,
+    "name": "Islamabad",
+    "country_iso2": "PK",
+    "country_name": "Pakistan",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 33.72148,
+    "lon": 73.04329,
+    "population": 601600,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Islamabad"
+    ]
+  },
+  {
+    "city_id": "ES:malaga",
+    "geoname_id": 2514256,
+    "name": "Malaga",
+    "country_iso2": "ES",
+    "country_name": "Spain",
+    "region": "Europe & Central Asia",
+    "lat": 36.72016,
+    "lon": -4.42034,
+    "population": 592346,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Malaga",
+      "Málaga"
+    ]
+  },
+  {
+    "city_id": "DE:dortmund",
+    "geoname_id": 2935517,
+    "name": "Dortmund",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 51.51494,
+    "lon": 7.466,
+    "population": 588462,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Dortmund"
+    ]
+  },
+  {
+    "city_id": "US:baltimore",
+    "geoname_id": 4347778,
+    "name": "Baltimore",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 39.29038,
+    "lon": -76.61219,
+    "population": 585708,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Baltimore",
+      "Baltimore metropolitan"
+    ]
+  },
+  {
+    "city_id": "IT:genoa",
+    "geoname_id": 3176219,
+    "name": "Genoa",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 44.40478,
+    "lon": 8.94439,
+    "population": 580097,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Genoa",
+      "Genova"
+    ]
+  },
+  {
+    "city_id": "GB:manchester",
+    "geoname_id": 2643123,
+    "name": "Manchester",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 53.48095,
+    "lon": -2.23743,
+    "population": 568996,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Manchester",
+      "Greater Manchester"
+    ]
+  },
+  {
+    "city_id": "DE:dresden",
+    "geoname_id": 2935022,
+    "name": "Dresden",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 51.05089,
+    "lon": 13.73832,
+    "population": 564904,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Dresden"
+    ]
+  },
+  {
+    "city_id": "ER:asmara",
+    "geoname_id": 343300,
+    "name": "Asmara",
+    "country_iso2": "ER",
+    "country_name": "Eritrea",
+    "region": "Sub-Saharan Africa",
+    "lat": 15.33805,
+    "lon": 38.93184,
+    "population": 563930,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Asmara"
+    ]
+  },
+  {
+    "city_id": "US:milwaukee",
+    "geoname_id": 5263045,
+    "name": "Milwaukee",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 43.0389,
+    "lon": -87.90647,
+    "population": 563531,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Milwaukee"
+    ]
+  },
+  {
+    "city_id": "GB:sheffield",
+    "geoname_id": 2638077,
+    "name": "Sheffield",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 53.38297,
+    "lon": -1.4659,
+    "population": 556500,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Sheffield"
+    ]
+  },
+  {
+    "city_id": "XK:pristina",
+    "geoname_id": 786714,
+    "name": "Pristina",
+    "country_iso2": "XK",
+    "country_name": "Kosovo",
+    "region": "Europe & Central Asia",
+    "lat": 42.67272,
+    "lon": 21.16688,
+    "population": 550000,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Pristina"
+    ]
+  },
+  {
+    "city_id": "LT:vilnius",
+    "geoname_id": 593116,
+    "name": "Vilnius",
+    "country_iso2": "LT",
+    "country_name": "Lithuania",
+    "region": "Europe & Central Asia",
+    "lat": 54.68916,
+    "lon": 25.2798,
+    "population": 542366,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Vilnius"
+    ]
+  },
+  {
+    "city_id": "GB:leeds",
+    "geoname_id": 2644688,
+    "name": "Leeds",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 53.79648,
+    "lon": -1.54785,
+    "population": 536280,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Leeds"
+    ]
+  },
+  {
+    "city_id": "PL:poznan",
+    "geoname_id": 3088171,
+    "name": "Poznan",
+    "country_iso2": "PL",
+    "country_name": "Poland",
+    "region": "Europe & Central Asia",
+    "lat": 52.40692,
+    "lon": 16.92993,
+    "population": 536151,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Poznan",
+      "Poznań"
+    ]
+  },
+  {
+    "city_id": "CA:quebec-city",
+    "geoname_id": 6325494,
+    "name": "Quebec City",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 46.81228,
+    "lon": -71.21454,
+    "population": 531902,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Quebec City",
+      "Québec City"
+    ]
+  },
+  {
+    "city_id": "BE:antwerp",
+    "geoname_id": 2803138,
+    "name": "Antwerp",
+    "country_iso2": "BE",
+    "country_name": "Belgium",
+    "region": "Europe & Central Asia",
+    "lat": 51.22047,
+    "lon": 4.40026,
+    "population": 529247,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Antwerp",
+      "Antwerpen"
+    ]
+  },
+  {
+    "city_id": "SV:san-salvador",
+    "geoname_id": 3583361,
+    "name": "San Salvador",
+    "country_iso2": "SV",
+    "country_name": "El Salvador",
+    "region": "Latin America & Caribbean",
+    "lat": 13.68935,
+    "lon": -89.18718,
+    "population": 525990,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "San Salvador"
+    ]
+  },
+  {
+    "city_id": "US:sacramento",
+    "geoname_id": 5389489,
+    "name": "Sacramento",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 38.58157,
+    "lon": -121.4944,
+    "population": 524943,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Sacramento"
+    ]
+  },
+  {
+    "city_id": "FR:lyon",
+    "geoname_id": 2996944,
+    "name": "Lyon",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 45.74906,
+    "lon": 4.84789,
+    "population": 520774,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Lyon",
+      "Greater Lyon"
+    ]
+  },
+  {
+    "city_id": "PT:lisbon",
+    "geoname_id": 2267057,
+    "name": "Lisbon",
+    "country_iso2": "PT",
+    "country_name": "Portugal",
+    "region": "Europe & Central Asia",
+    "lat": 38.72509,
+    "lon": -9.1498,
+    "population": 517802,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Lisbon",
+      "Lisboa",
+      "Lisbon metropolitan"
+    ]
+  },
+  {
+    "city_id": "GB:edinburgh",
+    "geoname_id": 2650225,
+    "name": "Edinburgh",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 55.95206,
+    "lon": -3.19648,
+    "population": 514990,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Edinburgh"
+    ]
+  },
+  {
+    "city_id": "FR:toulouse",
+    "geoname_id": 2972315,
+    "name": "Toulouse",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 43.60426,
+    "lon": 1.44367,
+    "population": 511684,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Toulouse"
+    ]
+  },
+  {
+    "city_id": "US:atlanta",
+    "geoname_id": 4180439,
+    "name": "Atlanta",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 33.749,
+    "lon": -84.38798,
+    "population": 510823,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Atlanta",
+      "Metro Atlanta",
+      "Greater Atlanta"
+    ]
+  },
+  {
+    "city_id": "DE:leipzig",
+    "geoname_id": 2879139,
+    "name": "Leipzig",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 51.33962,
+    "lon": 12.37129,
+    "population": 504971,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Leipzig"
+    ]
+  },
+  {
+    "city_id": "GB:liverpool",
+    "geoname_id": 2644210,
+    "name": "Liverpool",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 53.41058,
+    "lon": -2.97794,
+    "population": 496770,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Liverpool",
+      "Liverpool City Region"
+    ]
+  },
+  {
+    "city_id": "PL:gdansk",
+    "geoname_id": 3099434,
+    "name": "Gdansk",
+    "country_iso2": "PL",
+    "country_name": "Poland",
+    "region": "Europe & Central Asia",
+    "lat": 54.35227,
+    "lon": 18.64912,
+    "population": 487371,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Gdansk",
+      "Gdańsk"
+    ]
+  },
+  {
+    "city_id": "US:miami",
+    "geoname_id": 4164138,
+    "name": "Miami",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 25.77427,
+    "lon": -80.19366,
+    "population": 487014,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Miami",
+      "Miami-Dade",
+      "Greater Miami"
+    ]
+  },
+  {
+    "city_id": "US:raleigh",
+    "geoname_id": 4487042,
+    "name": "Raleigh",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 35.7721,
+    "lon": -78.63861,
+    "population": 482295,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Raleigh",
+      "Raleigh-Durham"
+    ]
+  },
+  {
+    "city_id": "GB:bristol",
+    "geoname_id": 2654675,
+    "name": "Bristol",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 51.45523,
+    "lon": -2.59665,
+    "population": 479024,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Bristol"
+    ]
+  },
+  {
+    "city_id": "US:kansas-city",
+    "geoname_id": 4393217,
+    "name": "Kansas City",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 39.09973,
+    "lon": -94.57857,
+    "population": 475378,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Kansas City"
+    ]
+  },
+  {
+    "city_id": "MK:skopje",
+    "geoname_id": 785842,
+    "name": "Skopje",
+    "country_iso2": "MK",
+    "country_name": "North Macedonia",
+    "region": "Europe & Central Asia",
+    "lat": 41.99646,
+    "lon": 21.43141,
+    "population": 474889,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Skopje"
+    ]
+  },
+  {
+    "city_id": "NL:the-hague",
+    "geoname_id": 2747373,
+    "name": "The Hague",
+    "country_iso2": "NL",
+    "country_name": "The Netherlands",
+    "region": "Europe & Central Asia",
+    "lat": 52.07667,
+    "lon": 4.29861,
+    "population": 474292,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "The Hague",
+      "Den Haag"
+    ]
+  },
+  {
+    "city_id": "CA:halifax",
+    "geoname_id": 6324729,
+    "name": "Halifax",
+    "country_iso2": "CA",
+    "country_name": "Canada",
+    "region": "North America",
+    "lat": 44.64269,
+    "lon": -63.57688,
+    "population": 471559,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Halifax"
+    ]
+  },
+  {
+    "city_id": "SS:juba",
+    "geoname_id": 373303,
+    "name": "Juba",
+    "country_iso2": "SS",
+    "country_name": "South Sudan",
+    "region": "Sub-Saharan Africa",
+    "lat": 4.85165,
+    "lon": 31.58247,
+    "population": 450000,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Juba"
+    ]
+  },
+  {
+    "city_id": "GW:bissau",
+    "geoname_id": 2374775,
+    "name": "Bissau",
+    "country_iso2": "GW",
+    "country_name": "Guinea-Bissau",
+    "region": "Sub-Saharan Africa",
+    "lat": 11.86357,
+    "lon": -15.59767,
+    "population": 439704,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Bissau"
+    ]
+  },
+  {
+    "city_id": "ES:palma",
+    "geoname_id": 2512989,
+    "name": "Palma",
+    "country_iso2": "ES",
+    "country_name": "Spain",
+    "region": "Europe & Central Asia",
+    "lat": 39.56939,
+    "lon": 2.65024,
+    "population": 438234,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Palma de Mallorca",
+      "Mallorca"
+    ]
+  },
+  {
+    "city_id": "IL:tel-aviv",
+    "geoname_id": 293397,
+    "name": "Tel Aviv",
+    "country_iso2": "IL",
+    "country_name": "Israel",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 32.08088,
+    "lon": 34.78057,
+    "population": 432892,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Tel Aviv",
+      "Tel-Aviv",
+      "Tel Aviv-Yafo"
+    ]
+  },
+  {
+    "city_id": "SK:bratislava",
+    "geoname_id": 3060972,
+    "name": "Bratislava",
+    "country_iso2": "SK",
+    "country_name": "Slovakia",
+    "region": "Europe & Central Asia",
+    "lat": 48.14816,
+    "lon": 17.10674,
+    "population": 423737,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Bratislava"
+    ]
+  },
+  {
+    "city_id": "NZ:christchurch",
+    "geoname_id": 2192362,
+    "name": "Christchurch",
+    "country_iso2": "NZ",
+    "country_name": "New Zealand",
+    "region": "East Asia & Pacific",
+    "lat": -43.53333,
+    "lon": 172.63333,
+    "population": 419200,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Christchurch"
+    ]
+  },
+  {
+    "city_id": "AL:tirana",
+    "geoname_id": 3183875,
+    "name": "Tirana",
+    "country_iso2": "AL",
+    "country_name": "Albania",
+    "region": "Europe & Central Asia",
+    "lat": 41.32744,
+    "lon": 19.81866,
+    "population": 418495,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Tirana"
+    ]
+  },
+  {
+    "city_id": "PR:san-juan",
+    "geoname_id": 4568127,
+    "name": "San Juan",
+    "country_iso2": "PR",
+    "country_name": "Puerto Rico",
+    "region": "Latin America & Caribbean",
+    "lat": 18.46633,
+    "lon": -66.10572,
+    "population": 418140,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "San Juan"
+    ]
+  },
+  {
+    "city_id": "CH:zurich",
+    "geoname_id": 2657896,
+    "name": "Zurich",
+    "country_iso2": "CH",
+    "country_name": "Switzerland",
+    "region": "Europe & Central Asia",
+    "lat": 47.36667,
+    "lon": 8.55,
+    "population": 415367,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Zurich",
+      "Zürich",
+      "Zuerich"
+    ]
+  },
+  {
+    "city_id": "US:tampa",
+    "geoname_id": 4174757,
+    "name": "Tampa",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "population": 414547,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Tampa",
+      "Tampa Bay"
+    ]
+  },
+  {
+    "city_id": "US:minneapolis",
+    "geoname_id": 5037649,
+    "name": "Minneapolis",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 44.97997,
+    "lon": -93.26384,
+    "population": 410939,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Minneapolis",
+      "Twin Cities",
+      "Minneapolis-St. Paul",
+      "Minneapolis–Saint Paul"
+    ]
+  },
+  {
+    "city_id": "PA:panama-city",
+    "geoname_id": 3703443,
+    "name": "Panama City",
+    "country_iso2": "PA",
+    "country_name": "Panama",
+    "region": "Latin America & Caribbean",
+    "lat": 8.9936,
+    "lon": -79.51973,
+    "population": 408168,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Panama City"
+    ]
+  },
+  {
+    "city_id": "CZ:brno",
+    "geoname_id": 3078610,
+    "name": "Brno",
+    "country_iso2": "CZ",
+    "country_name": "Czechia",
+    "region": "Europe & Central Asia",
+    "lat": 49.19522,
+    "lon": 16.60796,
+    "population": 404296,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Brno"
+    ]
+  },
+  {
+    "city_id": "IT:bologna",
+    "geoname_id": 3181928,
+    "name": "Bologna",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 44.49381,
+    "lon": 11.33875,
+    "population": 394843,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Bologna"
+    ]
+  },
+  {
+    "city_id": "EE:tallinn",
+    "geoname_id": 588409,
+    "name": "Tallinn",
+    "country_iso2": "EE",
+    "country_name": "Estonia",
+    "region": "Europe & Central Asia",
+    "lat": 59.43696,
+    "lon": 24.75353,
+    "population": 394024,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Tallinn"
+    ]
+  },
+  {
+    "city_id": "NA:windhoek",
+    "geoname_id": 3352136,
+    "name": "Windhoek",
+    "country_iso2": "NA",
+    "country_name": "Namibia",
+    "region": "Sub-Saharan Africa",
+    "lat": -22.55941,
+    "lon": 17.08323,
+    "population": 386219,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Windhoek"
+    ]
+  },
+  {
+    "city_id": "NZ:wellington",
+    "geoname_id": 2179537,
+    "name": "Wellington",
+    "country_iso2": "NZ",
+    "country_name": "New Zealand",
+    "region": "East Asia & Pacific",
+    "lat": -41.28664,
+    "lon": 174.77557,
+    "population": 381900,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Wellington"
+    ]
+  },
+  {
+    "city_id": "NL:utrecht",
+    "geoname_id": 2745912,
+    "name": "Utrecht",
+    "country_iso2": "NL",
+    "country_name": "The Netherlands",
+    "region": "Europe & Central Asia",
+    "lat": 52.09083,
+    "lon": 5.12222,
+    "population": 376435,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Utrecht"
+    ]
+  },
+  {
+    "city_id": "GB:cardiff",
+    "geoname_id": 2653822,
+    "name": "Cardiff",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 51.48,
+    "lon": -3.18,
+    "population": 372089,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Cardiff"
+    ]
+  },
+  {
+    "city_id": "AU:canberra",
+    "geoname_id": 2172517,
+    "name": "Canberra",
+    "country_iso2": "AU",
+    "country_name": "Australia",
+    "region": "East Asia & Pacific",
+    "lat": -35.28346,
+    "lon": 149.12807,
+    "population": 367752,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Canberra"
+    ]
+  },
+  {
+    "city_id": "IT:florence",
+    "geoname_id": 3176959,
+    "name": "Florence",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 43.77925,
+    "lon": 11.24626,
+    "population": 367150,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Florence",
+      "Firenze"
+    ]
+  },
+  {
+    "city_id": "US:cleveland",
+    "geoname_id": 5150529,
+    "name": "Cleveland",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 41.4995,
+    "lon": -81.69541,
+    "population": 365379,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Cleveland",
+      "Greater Cleveland"
+    ]
+  },
+  {
+    "city_id": "US:new-orleans",
+    "geoname_id": 4335045,
+    "name": "New Orleans",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 29.95465,
+    "lon": -90.07507,
+    "population": 362701,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "New Orleans",
+      "Greater New Orleans"
+    ]
+  },
+  {
+    "city_id": "SE:malmo",
+    "geoname_id": 2692969,
+    "name": "Malmö",
+    "country_iso2": "SE",
+    "country_name": "Sweden",
+    "region": "Europe & Central Asia",
+    "lat": 55.60587,
+    "lon": 13.00073,
+    "population": 362133,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Malmö",
+      "Malmo"
+    ]
+  },
+  {
+    "city_id": "LS:maseru",
+    "geoname_id": 932505,
+    "name": "Maseru",
+    "country_iso2": "LS",
+    "country_name": "Lesotho",
+    "region": "Sub-Saharan Africa",
+    "lat": -29.31667,
+    "lon": 27.48333,
+    "population": 359753,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Maseru"
+    ]
+  },
+  {
+    "city_id": "US:honolulu",
+    "geoname_id": 5856195,
+    "name": "Honolulu",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 21.30694,
+    "lon": -157.85833,
+    "population": 350964,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Honolulu"
+    ]
+  },
+  {
+    "city_id": "GB:belfast",
+    "geoname_id": 2655984,
+    "name": "Belfast",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 54.59682,
+    "lon": -5.92541,
+    "population": 348005,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Belfast"
+    ]
+  },
+  {
+    "city_id": "ES:bilbao",
+    "geoname_id": 3128026,
+    "name": "Bilbao",
+    "country_iso2": "ES",
+    "country_name": "Spain",
+    "region": "Europe & Central Asia",
+    "lat": 43.26271,
+    "lon": -2.92528,
+    "population": 347342,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Bilbao"
+    ]
+  },
+  {
+    "city_id": "QA:doha",
+    "geoname_id": 290030,
+    "name": "Doha",
+    "country_iso2": "QA",
+    "country_name": "Qatar",
+    "region": "Middle East, North Africa, Afghanistan & Pakistan",
+    "lat": 25.28545,
+    "lon": 51.53096,
+    "population": 344939,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Doha"
+    ]
+  },
+  {
+    "city_id": "CR:san-jose-cr",
+    "geoname_id": 3621849,
+    "name": "San José (CR)",
+    "country_iso2": "CR",
+    "country_name": "Costa Rica",
+    "region": "Latin America & Caribbean",
+    "lat": 9.93388,
+    "lon": -84.08489,
+    "population": 335007,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "San José, Costa Rica",
+      "San Jose, Costa Rica"
+    ]
+  },
+  {
+    "city_id": "US:orlando",
+    "geoname_id": 4167147,
+    "name": "Orlando",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 28.53834,
+    "lon": -81.37924,
+    "population": 334854,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Orlando"
+    ]
+  },
+  {
+    "city_id": "FR:nantes",
+    "geoname_id": 2990969,
+    "name": "Nantes",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 47.21725,
+    "lon": -1.55336,
+    "population": 325070,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Nantes"
+    ]
+  },
+  {
+    "city_id": "GR:thessaloniki",
+    "geoname_id": 734077,
+    "name": "Thessaloniki",
+    "country_iso2": "GR",
+    "country_name": "Greece",
+    "region": "Europe & Central Asia",
+    "lat": 40.64072,
+    "lon": 22.93493,
+    "population": 317778,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Thessaloniki"
+    ]
+  },
+  {
+    "city_id": "US:cincinnati",
+    "geoname_id": 4508722,
+    "name": "Cincinnati",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 39.12711,
+    "lon": -84.51439,
+    "population": 311097,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Cincinnati"
+    ]
+  },
+  {
+    "city_id": "US:pittsburgh",
+    "geoname_id": 5206379,
+    "name": "Pittsburgh",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 40.44062,
+    "lon": -79.99589,
+    "population": 304391,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Pittsburgh",
+      "Greater Pittsburgh"
+    ]
+  },
+  {
+    "city_id": "AT:graz",
+    "geoname_id": 2778067,
+    "name": "Graz",
+    "country_iso2": "AT",
+    "country_name": "Austria",
+    "region": "Europe & Central Asia",
+    "lat": 47.06733,
+    "lon": 15.44197,
+    "population": 303270,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Graz"
+    ]
+  },
+  {
+    "city_id": "GB:newcastle-upon-tyne",
+    "geoname_id": 2641673,
+    "name": "Newcastle upon Tyne",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 54.97328,
+    "lon": -1.61396,
+    "population": 300125,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Newcastle upon Tyne",
+      "Newcastle-upon-Tyne"
+    ]
+  },
+  {
+    "city_id": "NO:bergen",
+    "geoname_id": 3161732,
+    "name": "Bergen",
+    "country_iso2": "NO",
+    "country_name": "Norway",
+    "region": "Europe & Central Asia",
+    "lat": 60.39299,
+    "lon": 5.32415,
+    "population": 294029,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Bergen"
+    ]
+  },
+  {
+    "city_id": "DK:aarhus",
+    "geoname_id": 2624652,
+    "name": "Aarhus",
+    "country_iso2": "DK",
+    "country_name": "Denmark",
+    "region": "Europe & Central Asia",
+    "lat": 56.15674,
+    "lon": 10.21076,
+    "population": 285273,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Aarhus"
+    ]
+  },
+  {
+    "city_id": "PG:port-moresby",
+    "geoname_id": 2088122,
+    "name": "Port Moresby",
+    "country_iso2": "PG",
+    "country_name": "Papua New Guinea",
+    "region": "East Asia & Pacific",
+    "lat": -9.47723,
+    "lon": 147.15089,
+    "population": 283733,
+    "is_capital": true,
+    "curated": false,
+    "aliases": [
+      "Port Moresby"
+    ]
+  },
+  {
+    "city_id": "CL:valparaiso",
+    "geoname_id": 3868626,
+    "name": "Valparaíso",
+    "country_iso2": "CL",
+    "country_name": "Chile",
+    "region": "Latin America & Caribbean",
+    "lat": -33.036,
+    "lon": -71.62963,
+    "population": 282448,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Valparaíso",
+      "Valparaiso"
+    ]
+  },
+  {
+    "city_id": "US:st-louis",
+    "geoname_id": 4407066,
+    "name": "St. Louis",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 38.62727,
+    "lon": -90.19789,
+    "population": 279695,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "St. Louis",
+      "Saint Louis"
+    ]
+  },
+  {
+    "city_id": "FR:strasbourg",
+    "geoname_id": 2973783,
+    "name": "Strasbourg",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 48.58392,
+    "lon": 7.74553,
+    "population": 274845,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Strasbourg"
+    ]
+  },
+  {
+    "city_id": "SI:ljubljana",
+    "geoname_id": 3196359,
+    "name": "Ljubljana",
+    "country_iso2": "SI",
+    "country_name": "Slovenia",
+    "region": "Europe & Central Asia",
+    "lat": 46.05108,
+    "lon": 14.50513,
+    "population": 272220,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Ljubljana"
+    ]
+  },
+  {
+    "city_id": "FR:bordeaux",
+    "geoname_id": 3031582,
+    "name": "Bordeaux",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 44.84124,
+    "lon": -0.58046,
+    "population": 265328,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Bordeaux"
+    ]
+  },
+  {
+    "city_id": "BE:ghent",
+    "geoname_id": 2797656,
+    "name": "Ghent",
+    "country_iso2": "BE",
+    "country_name": "Belgium",
+    "region": "Europe & Central Asia",
+    "lat": 51.05,
+    "lon": 3.71667,
+    "population": 265086,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Ghent",
+      "Gent"
+    ]
+  },
+  {
+    "city_id": "FI:tampere",
+    "geoname_id": 634963,
+    "name": "Tampere",
+    "country_iso2": "FI",
+    "country_name": "Finland",
+    "region": "Europe & Central Asia",
+    "lat": 61.49911,
+    "lon": 23.78712,
+    "population": 260646,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Tampere"
+    ]
+  },
+  {
+    "city_id": "PT:porto",
+    "geoname_id": 2735943,
+    "name": "Porto",
+    "country_iso2": "PT",
+    "country_name": "Portugal",
+    "region": "Europe & Central Asia",
+    "lat": 41.1485,
+    "lon": -8.61097,
+    "population": 252687,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Porto",
+      "Oporto"
+    ]
+  },
+  {
+    "city_id": "FR:montpellier",
+    "geoname_id": 2992166,
+    "name": "Montpellier",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 43.61093,
+    "lon": 3.87635,
+    "population": 248252,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Montpellier"
+    ]
+  },
+  {
+    "city_id": "NL:groningen",
+    "geoname_id": 2755251,
+    "name": "Groningen",
+    "country_iso2": "NL",
+    "country_name": "The Netherlands",
+    "region": "Europe & Central Asia",
+    "lat": 53.21917,
+    "lon": 6.56667,
+    "population": 244807,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Groningen"
+    ]
+  },
+  {
+    "city_id": "FR:lille",
+    "geoname_id": 2998324,
+    "name": "Lille",
+    "country_iso2": "FR",
+    "country_name": "France",
+    "region": "Europe & Central Asia",
+    "lat": 50.63391,
+    "lon": 3.05512,
+    "population": 238695,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Lille"
+    ]
+  },
+  {
+    "city_id": "NL:eindhoven",
+    "geoname_id": 2756253,
+    "name": "Eindhoven",
+    "country_iso2": "NL",
+    "country_name": "The Netherlands",
+    "region": "Europe & Central Asia",
+    "lat": 51.44083,
+    "lon": 5.47778,
+    "population": 235691,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Eindhoven"
+    ]
+  },
+  {
+    "city_id": "NO:trondheim",
+    "geoname_id": 3133880,
+    "name": "Trondheim",
+    "country_iso2": "NO",
+    "country_name": "Norway",
+    "region": "Europe & Central Asia",
+    "lat": 63.43049,
+    "lon": 10.39506,
+    "population": 216518,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Trondheim"
+    ]
+  },
+  {
+    "city_id": "US:salt-lake-city",
+    "geoname_id": 5780993,
+    "name": "Salt Lake City",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 40.76078,
+    "lon": -111.89105,
+    "population": 215548,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Salt Lake City"
+    ]
+  },
+  {
+    "city_id": "CH:geneva",
+    "geoname_id": 2660646,
+    "name": "Geneva",
+    "country_iso2": "CH",
+    "country_name": "Switzerland",
+    "region": "Europe & Central Asia",
+    "lat": 46.20222,
+    "lon": 6.14569,
+    "population": 201741,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Geneva",
+      "Genève"
+    ]
+  },
+  {
+    "city_id": "DE:rostock",
+    "geoname_id": 2844588,
+    "name": "Rostock",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 54.0887,
+    "lon": 12.14049,
+    "population": 198293,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Rostock"
+    ]
+  },
+  {
+    "city_id": "CH:basel",
+    "geoname_id": 2661604,
+    "name": "Basel",
+    "country_iso2": "CH",
+    "country_name": "Switzerland",
+    "region": "Europe & Central Asia",
+    "lat": 47.55839,
+    "lon": 7.57327,
+    "population": 177595,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Basel"
+    ]
+  },
+  {
+    "city_id": "SE:uppsala",
+    "geoname_id": 2666199,
+    "name": "Uppsala",
+    "country_iso2": "SE",
+    "country_name": "Sweden",
+    "region": "Europe & Central Asia",
+    "lat": 59.85882,
+    "lon": 17.63889,
+    "population": 177074,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Uppsala"
+    ]
+  },
+  {
+    "city_id": "GB:oxford",
+    "geoname_id": 2640729,
+    "name": "Oxford",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 51.75222,
+    "lon": -1.25596,
+    "population": 162100,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Oxford"
+    ]
+  },
+  {
+    "city_id": "AT:salzburg",
+    "geoname_id": 2766824,
+    "name": "Salzburg",
+    "country_iso2": "AT",
+    "country_name": "Austria",
+    "region": "Europe & Central Asia",
+    "lat": 47.79941,
+    "lon": 13.04399,
+    "population": 157834,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Salzburg"
+    ]
+  },
+  {
+    "city_id": "GB:cambridge",
+    "geoname_id": 2653941,
+    "name": "Cambridge",
+    "country_iso2": "GB",
+    "country_name": "United Kingdom",
+    "region": "Europe & Central Asia",
+    "lat": 52.2,
+    "lon": 0.11667,
+    "population": 145674,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Cambridge"
+    ]
+  },
+  {
+    "city_id": "DE:heidelberg",
+    "geoname_id": 2907911,
+    "name": "Heidelberg",
+    "country_iso2": "DE",
+    "country_name": "Germany",
+    "region": "Europe & Central Asia",
+    "lat": 49.40768,
+    "lon": 8.69079,
+    "population": 143345,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Heidelberg"
+    ]
+  },
+  {
+    "city_id": "CH:lausanne",
+    "geoname_id": 2659994,
+    "name": "Lausanne",
+    "country_iso2": "CH",
+    "country_name": "Switzerland",
+    "region": "Europe & Central Asia",
+    "lat": 46.516,
+    "lon": 6.63282,
+    "population": 139111,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Lausanne"
+    ]
+  },
+  {
+    "city_id": "CH:bern",
+    "geoname_id": 2661552,
+    "name": "Bern",
+    "country_iso2": "CH",
+    "country_name": "Switzerland",
+    "region": "Europe & Central Asia",
+    "lat": 46.94809,
+    "lon": 7.44744,
+    "population": 121631,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Bern",
+      "Berne"
+    ]
+  },
+  {
+    "city_id": "IS:reykjavik",
+    "geoname_id": 3413829,
+    "name": "Reykjavik",
+    "country_iso2": "IS",
+    "country_name": "Iceland",
+    "region": "Europe & Central Asia",
+    "lat": 64.13548,
+    "lon": -21.89541,
+    "population": 118918,
+    "is_capital": true,
+    "curated": true,
+    "aliases": [
+      "Reykjavik",
+      "Reykjavík"
+    ]
+  },
+  {
+    "city_id": "US:cambridge-ma",
+    "geoname_id": 4931972,
+    "name": "Cambridge (MA)",
+    "country_iso2": "US",
+    "country_name": "United States",
+    "region": "North America",
+    "lat": 42.3751,
+    "lon": -71.10561,
+    "population": 110402,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Cambridge, MA",
+      "Cambridge, Massachusetts"
+    ]
+  },
+  {
+    "city_id": "BE:leuven",
+    "geoname_id": 2792482,
+    "name": "Leuven",
+    "country_iso2": "BE",
+    "country_name": "Belgium",
+    "region": "Europe & Central Asia",
+    "lat": 50.87959,
+    "lon": 4.70093,
+    "population": 101032,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Leuven"
+    ]
+  },
+  {
+    "city_id": "NL:delft",
+    "geoname_id": 2757345,
+    "name": "Delft",
+    "country_iso2": "NL",
+    "country_name": "The Netherlands",
+    "region": "Europe & Central Asia",
+    "lat": 52.00667,
+    "lon": 4.35556,
+    "population": 95060,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Delft"
+    ]
+  },
+  {
+    "city_id": "IT:venice",
+    "geoname_id": 3164603,
+    "name": "Venice",
+    "country_iso2": "IT",
+    "country_name": "Italy",
+    "region": "Europe & Central Asia",
+    "lat": 45.43713,
+    "lon": 12.33265,
+    "population": 51298,
+    "is_capital": false,
+    "curated": true,
+    "aliases": [
+      "Venice",
+      "Venezia"
+    ]
+  }
+]
