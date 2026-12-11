@@ -9,7 +9,8 @@ import {
   normalizeNumericId,
   NUMERIC_TO_ISO3
 } from '../data/countryIso';
-import { COPY, PILLAR_COLORS, PLACE_DENOMINATOR_LABELS } from '../i18n/translations';
+import { COPY, PLACE_DENOMINATOR_LABELS } from '../i18n/translations';
+import { ATTENTION_SCALE, LOCAL_SHARE_SCALE, NO_DATA_FILL, pickStep } from '../styles/palette';
 import type {
   AtlasViewMode,
   CollabEdge,
@@ -74,29 +75,15 @@ function buildCurvedArc(x1: number, y1: number, x2: number, y2: number, lift = 0
 }
 
 function getChoroplethFill(place: StudiedPlace | undefined, denominator: PlaceDenominator): string {
-  if (!place) return 'var(--land)';
-  if (denominator === 'localShare') {
-    const pct = place.localSharePct;
-    if (pct < 24) return '#C85B42'; // parachute-heavy alert
-    if (pct < 42) return '#D9A96A'; // external majority
-    if (pct < 60) return '#9CB4C9'; // balanced / mixed
-    if (pct < 72) return '#5FA193'; // local majority
-    return '#1E7A69'; // strongly local-led
-  }
-
-  const ratio = getPlaceDenominatorMetric(place, denominator);
-  if (ratio < 0.22) return '#B93B1F'; // acute epistemic desert
-  if (ratio < 0.52) return '#D67C63'; // under-studied
-  if (ratio < 0.92) return '#DFC297'; // below parity
-  if (ratio < 1.65) return '#C5D8D1'; // near parity
-  if (ratio < 3.0) return '#5C9D8F'; // high attention
-  return '#176E5D'; // dense hotspot
+  if (!place) return NO_DATA_FILL;
+  if (denominator === 'localShare') return pickStep(LOCAL_SHARE_SCALE, place.localSharePct).fill;
+  return pickStep(ATTENTION_SCALE, getPlaceDenominatorMetric(place, denominator)).fill;
 }
 
 function formatCoords(lon: number, lat: number): string {
   const ns = lat >= 0 ? 'N' : 'S';
   const ew = lon >= 0 ? 'E' : 'W';
-  return `${Math.abs(lat).toFixed(2)}°${ns}  ${Math.abs(lon).toFixed(2)}°${ew}`;
+  return `${Math.abs(lat).toFixed(2)}° ${ns}   ${Math.abs(lon).toFixed(2)}° ${ew}`;
 }
 
 export const AtlasMap: React.FC<AtlasMapProps> = ({
@@ -320,10 +307,10 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
     const map = new Map<string, number>();
     for (const g of allGroups) {
       if (criterion === 'alpha') {
-        map.set(g.id, 5.8);
+        map.set(g.id, 3.6);
       } else {
         const norm = (Math.max(0, getGroupCriterionValue(g, criterion)) - minVal) / (maxVal - minVal);
-        map.set(g.id, 4.4 + norm * 5.6);
+        map.set(g.id, 2.4 + norm * 4.4);
       }
     }
     return map;
@@ -364,13 +351,13 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
 
   const activeCoordsLabel =
     mode === 'groups' && activeGroup
-      ? `${activeGroup.shortName}  ${formatCoords(activeGroup.lon, activeGroup.lat)}`
+      ? { name: activeGroup.shortName, coords: formatCoords(activeGroup.lon, activeGroup.lat) }
       : activePlace
-        ? `${locale === 'es' ? activePlace.nameEs : activePlace.name}  ${formatCoords(
-            activePlace.lon,
-            activePlace.lat
-          )}`
-        : '';
+        ? {
+            name: locale === 'es' ? activePlace.nameEs : activePlace.name,
+            coords: formatCoords(activePlace.lon, activePlace.lat)
+          }
+        : { name: '', coords: '' };
 
   const showTooltip = (
     e: React.MouseEvent,
@@ -409,16 +396,15 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
         role="img"
         aria-label={mode === 'groups' ? 'Global research groups map' : 'Epistemic attention choropleth map'}
       >
-        <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="var(--ocean)" />
+        <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="var(--ground)" />
 
         <g transform={`translate(${camera.tx.toFixed(2)}, ${camera.ty.toFixed(2)}) scale(${camera.k.toFixed(4)})`}>
           {/* Hydrographic graticule */}
           <path
             d={worldGeo.graticulePath}
             fill="none"
-            stroke="#CAD4D3"
-            strokeWidth={0.55 * invScale}
-            strokeDasharray="2 3"
+            stroke="var(--grid)"
+            strokeWidth={0.5 * invScale}
           />
 
           {/* Landmasses / Country Choropleth */}
@@ -435,8 +421,8 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                   key={country.numId + country.name}
                   d={country.d}
                   fill={fill}
-                  stroke={isSelectedCountry ? 'var(--ink)' : 'var(--ocean)'}
-                  strokeWidth={(isSelectedCountry ? 1.5 : 0.45) * invScale}
+                  stroke={isSelectedCountry ? 'var(--graphite)' : 'var(--coast)'}
+                  strokeWidth={(isSelectedCountry ? 1 : 0.4) * invScale}
                   data-interactive={place ? 'true' : undefined}
                   className={place && mode === 'places' ? 'map-country-interactive' : undefined}
                   onClick={() => {
@@ -468,9 +454,9 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
           <path
             d={worldGeo.bordersPath}
             fill="none"
-            stroke="#F6F8F4"
-            strokeOpacity="0.65"
-            strokeWidth={0.45 * invScale}
+            stroke={mode === 'places' ? 'var(--ground)' : 'var(--coast)'}
+            strokeOpacity={mode === 'places' ? 0.9 : 0.55}
+            strokeWidth={(mode === 'places' ? 0.6 : 0.35) * invScale}
             pointerEvents="none"
           />
 
@@ -493,10 +479,11 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                         key={`collab-${c.partnerId}`}
                         d={buildCurvedArc(origin[0], origin[1], dst[0], dst[1], 0.16)}
                         fill="none"
-                        stroke="var(--ink-muted)"
-                        strokeOpacity="0.5"
-                        strokeWidth={Math.min(2.2, 0.8 + c.sharedPapers * 0.04) * invScale}
-                        strokeDasharray={`${3 * invScale} ${3 * invScale}`}
+                        stroke="var(--slate)"
+                        strokeOpacity="0.8"
+                        strokeWidth={Math.min(1.4, 0.7 + c.sharedPapers * 0.03) * invScale}
+                        strokeLinecap="round"
+                        strokeDasharray={`${0.1 * invScale} ${3 * invScale}`}
                       />
                     );
                   })}
@@ -508,26 +495,18 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                     if (!place) return null;
                     const dst = worldGeo.projection([place.lon, place.lat]);
                     if (!dst) return null;
-                    const strokeColor = flow.isLocal ? 'var(--verdigris)' : 'var(--cobalt)';
-                    const width = Math.min(3.4, 1.05 + Math.sqrt(flow.papers) * 0.18) * invScale;
+                    const width = Math.min(1.7, 0.55 + Math.sqrt(flow.papers) * 0.09) * invScale;
                     return (
                       <g key={flow.id}>
                         <path
                           d={buildCurvedArc(origin[0], origin[1], dst[0], dst[1], 0.24)}
                           fill="none"
-                          stroke={strokeColor}
-                          strokeOpacity={flow.isLocal ? 0.85 : 0.72}
+                          stroke="var(--graphite)"
+                          strokeOpacity={flow.isLocal ? 0.9 : 0.7}
                           strokeWidth={width}
-                          strokeLinecap="round"
+                          strokeDasharray={flow.isLocal ? undefined : `${4 * invScale} ${2.5 * invScale}`}
                         />
-                        <circle
-                          cx={dst[0]}
-                          cy={dst[1]}
-                          r={3.2 * invScale}
-                          fill={strokeColor}
-                          stroke="var(--surface)"
-                          strokeWidth={0.9 * invScale}
-                        />
+                        <circle cx={dst[0]} cy={dst[1]} r={1.9 * invScale} fill="var(--graphite)" />
                       </g>
                     );
                   })}
@@ -545,7 +524,6 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                   if (!pt) return null;
                   const inFilter = filteredGroupIds.has(group.id);
                   const baseR = (groupRadiusMap.get(group.id) ?? 5.5) * invScale;
-                  const fill = PILLAR_COLORS[group.dominantPillar];
 
                   return (
                     <g
@@ -567,10 +545,10 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                         cx={pt[0]}
                         cy={pt[1]}
                         r={baseR}
-                        fill={fill}
-                        fillOpacity={inFilter ? 0.82 : 0.2}
-                        stroke="var(--surface)"
-                        strokeWidth={0.9 * invScale}
+                        fill="var(--graphite)"
+                        fillOpacity={inFilter ? 0.42 : 0.1}
+                        stroke="var(--ground)"
+                        strokeWidth={0.6 * invScale}
                       />
                     </g>
                   );
@@ -599,28 +577,25 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                     <circle
                       cx={pt[0]}
                       cy={pt[1]}
-                      r={baseR + 10 * invScale}
+                      r={baseR + 9 * invScale}
                       fill="none"
-                      stroke="var(--vermilion)"
-                      strokeWidth={1.35 * invScale}
+                      stroke="var(--uguisu)"
+                      strokeWidth={0.6 * invScale}
                       className={reducedMotion ? undefined : 'map-pulse-ring'}
                     />
                     <circle
                       cx={pt[0]}
                       cy={pt[1]}
-                      r={baseR + 4.2 * invScale}
-                      fill="var(--surface)"
-                      fillOpacity="0.9"
-                      stroke="var(--ink)"
-                      strokeWidth={1.25 * invScale}
+                      r={baseR + 3.5 * invScale}
+                      fill="var(--ground)"
+                      stroke="var(--graphite)"
+                      strokeWidth={0.75 * invScale}
                     />
                     <circle
                       cx={pt[0]}
                       cy={pt[1]}
-                      r={Math.max(4.8 * invScale, baseR * 1.12)}
-                      fill="var(--vermilion)"
-                      stroke="var(--surface)"
-                      strokeWidth={1.6 * invScale}
+                      r={Math.max(3 * invScale, baseR * 0.8)}
+                      fill="var(--uguisu)"
                     />
                   </g>
                 );
@@ -640,26 +615,25 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                   if (!originGroup) return null;
                   const src = worldGeo.projection([originGroup.lon, originGroup.lat]);
                   if (!src) return null;
-                  const strokeColor = flow.isLocal ? 'var(--verdigris)' : 'var(--cobalt)';
-                  const width = Math.min(3.5, 1.1 + Math.sqrt(flow.papers) * 0.2) * invScale;
+                  const width = Math.min(1.8, 0.6 + Math.sqrt(flow.papers) * 0.1) * invScale;
 
                   return (
                     <g key={`in-${flow.id}`}>
                       <path
                         d={buildCurvedArc(src[0], src[1], dst[0], dst[1], 0.25)}
                         fill="none"
-                        stroke={strokeColor}
-                        strokeOpacity={flow.isLocal ? 0.92 : 0.78}
+                        stroke="var(--graphite)"
+                        strokeOpacity={flow.isLocal ? 0.95 : 0.8}
                         strokeWidth={width}
-                        strokeLinecap="round"
+                        strokeDasharray={flow.isLocal ? undefined : `${4 * invScale} ${2.5 * invScale}`}
                       />
                       <circle
                         cx={src[0]}
                         cy={src[1]}
-                        r={3.2 * invScale}
-                        fill={strokeColor}
-                        stroke="var(--surface)"
-                        strokeWidth={0.9 * invScale}
+                        r={2.1 * invScale}
+                        fill="var(--graphite)"
+                        stroke="var(--ground)"
+                        strokeWidth={0.6 * invScale}
                       />
                     </g>
                   );
@@ -672,7 +646,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
           {mode === 'places' && activePlace && (() => {
             const pt = worldGeo.projection([activePlace.lon, activePlace.lat]);
             if (!pt) return null;
-            const r = (4.2 + Math.min(3.4, Math.sqrt(activePlace.papersStudied) * 0.12)) * invScale;
+            const r = (3.4 + Math.min(2.6, Math.sqrt(activePlace.papersStudied) * 0.1)) * invScale;
 
             return (
               <g
@@ -696,101 +670,90 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
                 <circle
                   cx={pt[0]}
                   cy={pt[1]}
-                  r={r + 8.5 * invScale}
+                  r={r + 8 * invScale}
                   fill="none"
-                  stroke="var(--ink)"
-                  strokeWidth={1.45 * invScale}
+                  stroke="var(--graphite)"
+                  strokeWidth={0.6 * invScale}
                   className={reducedMotion ? undefined : 'map-pulse-ring'}
                 />
                 <circle
                   cx={pt[0]}
                   cy={pt[1]}
-                  r={r + 3.2 * invScale}
-                  fill="var(--surface)"
-                  fillOpacity="0.88"
-                  stroke="var(--ink)"
-                  strokeWidth={1.15 * invScale}
+                  r={r + 2.6 * invScale}
+                  fill="var(--sheet)"
+                  stroke="var(--graphite)"
+                  strokeWidth={0.8 * invScale}
                 />
-                <circle
-                  cx={pt[0]}
-                  cy={pt[1]}
-                  r={r}
-                  fill="var(--ink)"
-                  stroke="var(--surface)"
-                  strokeWidth={1.5 * invScale}
-                />
+                <circle cx={pt[0]} cy={pt[1]} r={r * 0.55} fill="var(--graphite)" />
               </g>
             );
           })()}
         </g>
       </svg>
 
-      {/* Live coordinate plate readout (bottom-left corner) */}
+      {/* Coordinates of the selected item, set as a plate caption */}
       <div className="map-coord-plate" aria-live="polite">
-        <span className="mono-tabular">{activeCoordsLabel}</span>
+        <span className="map-coord-name">{activeCoordsLabel.name}</span>
+        <span className="num">{activeCoordsLabel.coords}</span>
       </div>
 
-      {/* Crisp Cartographic Legend (bottom-right corner) */}
       <div className="map-legend-plate">
         {mode === 'groups' ? (
           <>
             <span className="legend-item">
-              <span className="legend-line is-verdigris" />
+              <svg className="legend-line" viewBox="0 0 24 4" aria-hidden="true">
+                <line x1="0" y1="2" x2="24" y2="2" />
+              </svg>
               {t.localStudy}
             </span>
             <span className="legend-item">
-              <span className="legend-line is-cobalt" />
+              <svg className="legend-line" viewBox="0 0 24 4" aria-hidden="true">
+                <line x1="0" y1="2" x2="24" y2="2" strokeDasharray="4 2.5" />
+              </svg>
               {t.externalStudy}
             </span>
             <span className="legend-item">
-              <span className="legend-line is-dashed" />
+              <svg className="legend-line is-dotted" viewBox="0 0 24 4" aria-hidden="true">
+                <line x1="1" y1="2" x2="24" y2="2" strokeDasharray="0.1 3" />
+              </svg>
               {t.collabLinks}
             </span>
           </>
-        ) : denominator === 'localShare' ? (
-          <>
-            <span className="legend-denom-tag mono-tabular">
-              {PLACE_DENOMINATOR_LABELS.localShare[locale]}
-            </span>
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: '#C85B42' }} />
-              &lt;25%
-            </span>
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: '#D9A96A' }} />
-              25–42%
-            </span>
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: '#9CB4C9' }} />
-              42–60%
-            </span>
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: '#1E7A69' }} />
-              &gt;70%
-            </span>
-          </>
         ) : (
-          <>
-            <span className="legend-denom-tag mono-tabular">
-              {PLACE_DENOMINATOR_LABELS[denominator][locale]}
-            </span>
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: '#B93B1F' }} />
-              {t.epistemicDesert} (&lt;0.2×)
-            </span>
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: '#DFC297' }} />
-              0.5–0.9×
-            </span>
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: '#C5D8D1' }} />
-              {t.parity}
-            </span>
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: '#176E5D' }} />
-              {t.overRepresented} (&gt;3×)
-            </span>
-          </>
+          (() => {
+            const scale = denominator === 'localShare' ? LOCAL_SHARE_SCALE : ATTENTION_SCALE;
+            return (
+              <div className="legend-scale">
+                <span className="legend-title">{PLACE_DENOMINATOR_LABELS[denominator][locale]}</span>
+                <div className="legend-steps">
+                  {scale.map((step) => (
+                    <span key={step.fill + step.max} className="legend-step">
+                      <span className="legend-swatch" style={{ background: step.fill }} />
+                      <span className="legend-step-label num">
+                        {locale === 'es' ? step.labelEs : step.labelEn}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+                <div className="legend-ends">
+                  <span>
+                    {denominator === 'localShare'
+                      ? locale === 'es'
+                        ? 'Paracaídas'
+                        : 'Parachute'
+                      : t.epistemicDesert}
+                  </span>
+                  <span>
+                    {denominator === 'localShare'
+                      ? locale === 'es'
+                        ? 'Autoría local'
+                        : 'Local authorship'
+                      : t.overRepresented}
+                  </span>
+                </div>
+              </div>
+            );
+          })()
         )}
       </div>
 
@@ -803,7 +766,7 @@ export const AtlasMap: React.FC<AtlasMapProps> = ({
         >
           <div className="map-tooltip-title">{hoverInfo.title}</div>
           <div className="map-tooltip-sub">{hoverInfo.subtitle}</div>
-          <div className="map-tooltip-stat mono-tabular">{hoverInfo.stat}</div>
+          <div className="map-tooltip-stat num">{hoverInfo.stat}</div>
         </div>
       )}
     </div>

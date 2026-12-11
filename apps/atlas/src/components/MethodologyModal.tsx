@@ -145,12 +145,12 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
               <span className={`source-pill is-${data.source}`}>
                 {data.source === 'live' ? t.liveDataBadge : t.sampleDataBadge}
               </span>
-              <span className="mono-tabular modal-meta-text">
+              <span className="num modal-meta-text">
                 v{data.version} / {audit.windowLabel}
               </span>
             </div>
           </div>
-          <button type="button" className="btn-outline" onClick={onClose}>
+          <button type="button" className="btn-text drawer-close" onClick={onClose}>
             {t.close}
           </button>
         </header>
@@ -163,38 +163,35 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
             <dl className="audit-grid">
               <div className="audit-cell">
                 <dt>{t.precision}</dt>
-                <dd className="mono-tabular">{(audit.geoparsingPrecision * 100).toFixed(1)}%</dd>
+                <dd className="num">{(audit.geoparsingPrecision * 100).toFixed(1)}%</dd>
               </div>
               <div className="audit-cell">
                 <dt>{t.recall}</dt>
-                <dd className="mono-tabular">{(audit.geoparsingRecall * 100).toFixed(1)}%</dd>
+                <dd className="num">{(audit.geoparsingRecall * 100).toFixed(1)}%</dd>
               </div>
               <div className="audit-cell">
                 <dt>{t.f1Score}</dt>
-                <dd className="mono-tabular">{(audit.geoparsingF1 * 100).toFixed(1)}%</dd>
+                <dd className="num">{(audit.geoparsingF1 * 100).toFixed(1)}%</dd>
               </div>
               <div className="audit-cell">
                 <dt>{t.auditSample}</dt>
-                <dd className="mono-tabular">n = {audit.auditSampleSize}</dd>
+                <dd className="num">n = {audit.auditSampleSize}</dd>
               </div>
               <div className="audit-cell">
                 <dt>{t.rorCoverage}</dt>
-                <dd className="mono-tabular">{audit.rorCoveragePct.toFixed(1)}%</dd>
+                <dd className="num">{audit.rorCoveragePct.toFixed(1)}%</dd>
               </div>
               <div className="audit-cell">
                 <dt>{t.articles} / {t.preprints}</dt>
-                <dd className="mono-tabular">
+                <dd className="num">
                   {audit.corpusArticles.toLocaleString()} / {audit.corpusPreprints.toLocaleString()}
                 </dd>
               </div>
             </dl>
-            <div className="sources-row">
-              {audit.dataSources.map((src) => (
-                <span key={src} className="source-tag">
-                  {src}
-                </span>
-              ))}
-            </div>
+            <p className="sources-row">
+              {locale === 'es' ? 'Fuentes: ' : 'Sources: '}
+              {audit.dataSources.join(', ')}
+            </p>
           </section>
 
           <section className="modal-section">
@@ -205,47 +202,47 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
                   <a
                     href="./data/downloads/groups_profile.csv"
                     download="groups_profile.csv"
-                    className="btn-outline btn-download-link"
+                    className="download-link"
                   >
                     {t.downloadGroups}
                   </a>
                   <a
                     href="./data/downloads/places_attention.csv"
                     download="places_attention.csv"
-                    className="btn-outline btn-download-link"
+                    className="download-link"
                   >
                     {t.downloadPlaces}
                   </a>
                   <a
                     href="./data/downloads/od_flows.csv"
                     download="od_flows.csv"
-                    className="btn-outline btn-download-link"
+                    className="download-link"
                   >
                     {t.downloadFlows}
                   </a>
                   <a
                     href="./data/downloads/monthly_pulse.csv"
                     download="monthly_pulse.csv"
-                    className="btn-outline btn-download-link"
+                    className="download-link"
                   >
                     {locale === 'es' ? 'Pulso mensual (CSV)' : 'Monthly pulse (CSV)'}
                   </a>
-                  <button type="button" className="btn-outline" onClick={downloadPapersCsv}>
+                  <button type="button" className="download-link" onClick={downloadPapersCsv}>
                     {t.downloadPapers}
                   </button>
                 </>
               ) : (
                 <>
-                  <button type="button" className="btn-outline" onClick={downloadGroupsCsv}>
+                  <button type="button" className="download-link" onClick={downloadGroupsCsv}>
                     {t.downloadGroups}
                   </button>
-                  <button type="button" className="btn-outline" onClick={downloadPlacesCsv}>
+                  <button type="button" className="download-link" onClick={downloadPlacesCsv}>
                     {t.downloadPlaces}
                   </button>
-                  <button type="button" className="btn-outline" onClick={downloadFlowsCsv}>
+                  <button type="button" className="download-link" onClick={downloadFlowsCsv}>
                     {t.downloadFlows}
                   </button>
-                  <button type="button" className="btn-outline" onClick={downloadPapersCsv}>
+                  <button type="button" className="download-link" onClick={downloadPapersCsv}>
                     {t.downloadPapers}
                   </button>
                 </>

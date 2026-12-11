@@ -7,15 +7,16 @@ import type {
   ThematicPillarId
 } from '../types/atlas';
 
+// Pillars are told apart by name, not hue: eight graphite tones for the rare place a mark is needed.
 export const PILLAR_COLORS: Record<ThematicPillarId, string> = {
-  urban_mobility: '#1648A8',
-  spatial_economics: '#0D6E5C',
-  demography_migration: '#7A3E65',
-  complex_networks: '#3B4D7A',
-  geoai_sensing: '#B57A18',
-  urban_planning: '#4E6B47',
-  climate_resilience: '#1F7A72',
-  housing_inequality: '#B93B1F'
+  urban_mobility: '#2B2D2A',
+  spatial_economics: '#3E403C',
+  demography_migration: '#51534E',
+  complex_networks: '#5E605A',
+  geoai_sensing: '#6C6E68',
+  urban_planning: '#7B7D76',
+  climate_resilience: '#8A8B84',
+  housing_inequality: '#999A93'
 };
 
 export const PILLAR_LABELS: Record<ThematicPillarId, { es: string; en: string }> = {
@@ -208,7 +209,7 @@ export const COPY: Record<Locale, UiCopy> = {
     articles: 'Artículos',
     preprints: 'Preprints',
     activePis: 'Autores núcleo',
-    noCompositeNote: 'Criterios independientes con percentil de campo — sin puntuación agregada única.',
+    noCompositeNote: 'Siete criterios independientes, cada uno con su percentil en el campo. No se agregan en una puntuación única.',
     specializations: 'Especialización temática',
     studiedPlaces: 'Lugares más estudiados',
     studyingGroups: 'Grupos que estudian este lugar',
@@ -281,7 +282,7 @@ export const COPY: Record<Locale, UiCopy> = {
     articles: 'Articles',
     preprints: 'Preprints',
     activePis: 'Core authors',
-    noCompositeNote: 'Independent criteria with field percentiles — no single composite score.',
+    noCompositeNote: 'Seven independent criteria, each with its field percentile. They are never folded into one score.',
     specializations: 'Thematic specialization',
     studiedPlaces: 'Top studied places',
     studyingGroups: 'Groups studying this place',

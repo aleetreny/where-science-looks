@@ -211,7 +211,7 @@ export const App: React.FC = () => {
           label: locale === 'es' ? p.nameEs : p.name,
           sublabel: `${p.region} / ${p.papersStudied} docs`,
           badge: formatPlaceBadge(p, placeSort, denominator),
-          accentColor: isDesert ? 'var(--vermilion)' : 'var(--verdigris)',
+          accentColor: isDesert ? 'var(--uguisu)' : 'var(--ash)',
           alertFlag: isDesert
         };
       });
@@ -396,13 +396,8 @@ export const App: React.FC = () => {
       <aside className="left-column" aria-label={t.brandTitle}>
         <header className="left-header">
           <div className="brand-lockup">
-            <span className="brand-mark" aria-hidden="true">
-              <span className="brand-mark-dot" />
-            </span>
-            <div>
-              <h1 className="brand-title">{t.brandTitle}</h1>
-              <p className="brand-sub">{t.brandSubtitle}</p>
-            </div>
+            <h1 className="brand-title">{t.brandTitle}</h1>
+            <p className="brand-sub">{t.brandSubtitle}</p>
           </div>
 
           <div className="left-header-actions">
@@ -412,8 +407,8 @@ export const App: React.FC = () => {
               onClick={triggerSpin}
               title="Space"
             >
+              <span className="btn-spin-glyph" aria-hidden="true" />
               <span>{isSpinning ? t.spinning : t.spin}</span>
-              <kbd className="btn-kbd">␣</kbd>
             </button>
             <button
               type="button"
@@ -499,7 +494,7 @@ export const App: React.FC = () => {
           ) : (
             <div className="pulse-wheel-tag">
               <span>{t.monthActivity}</span>
-              <span className="mono-tabular">{data.pulse.latestMonth}</span>
+              <span className="num">{data.pulse.latestMonth}</span>
             </div>
           )}
 
@@ -552,7 +547,7 @@ export const App: React.FC = () => {
             onResetFilters={handleResetFilters}
           />
           {typeahead && (
-            <div className="typeahead-pill mono-tabular" aria-live="polite">
+            <div className="typeahead-pill num" aria-live="polite">
               {typeahead}
             </div>
           )}
@@ -560,14 +555,14 @@ export const App: React.FC = () => {
 
         {/* Compact Bottom Utility Strip */}
         <footer className="left-footer">
-          <span className="mono-tabular footer-counter">
+          <span className="num footer-counter">
             {wheelItems.length > 0 ? `${activeWheelIndex + 1} / ${wheelItems.length}` : '0 / 0'}
           </span>
 
           <div className="left-footer-right">
             <button
               type="button"
-              className="btn-link-subtle"
+              className="btn-link-subtle btn-methodology"
               onClick={() => setMethodOpen(true)}
             >
               {t.methodology}
@@ -607,8 +602,8 @@ export const App: React.FC = () => {
                   onClick={() => setViewMode(m)}
                   aria-pressed={viewMode === m}
                 >
+                  <sup className="mode-kbd">{idx + 1}</sup>
                   <span>{VIEW_LABELS[m][locale]}</span>
-                  <kbd className="mode-kbd">{idx + 1}</kbd>
                 </button>
               ))}
             </nav>

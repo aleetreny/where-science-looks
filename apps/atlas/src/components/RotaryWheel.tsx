@@ -374,7 +374,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       const shiftedDeg = deg - fracOffset * geom.stepDeg;
       const rad = (shiftedDeg * Math.PI) / 180;
       const major = Math.abs(deg) % 10 === 0;
-      const innerR = geom.radius - (major ? 14 : 7);
+      const innerR = geom.radius - (major ? 11 : 5);
       const outerR = geom.radius;
       ticks.push({
         x1: geom.cx + innerR * Math.cos(rad),
@@ -392,7 +392,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       <div className="wheel-empty" ref={containerRef}>
         <p>{emptyMessage}</p>
         {onResetFilters && (
-          <button type="button" className="btn-outline" onClick={onResetFilters}>
+          <button type="button" className="btn-text" onClick={onResetFilters}>
             {resetLabel}
           </button>
         )}
@@ -416,7 +416,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
       aria-label="Atlas rotary selector"
       tabIndex={0}
     >
-      {/* Hydrographic SVG Dial Plate */}
+      {/* Engraved dial: one rim, fine graduations, a datum hairline and a single accent point */}
       <svg
         className="rotary-svg"
         width={size.width}
@@ -424,28 +424,24 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
         viewBox={`0 0 ${size.width} ${size.height}`}
         aria-hidden="true"
       >
-        {/* Subtle secondary inner calibration arc */}
         <circle
           cx={geom.cx}
           cy={geom.cy}
-          r={geom.radius - 20}
+          r={geom.radius - 26}
           fill="none"
-          stroke="var(--rule)"
-          strokeWidth="1"
-          strokeDasharray="2 5"
+          stroke="var(--hairline)"
+          strokeWidth="0.6"
           opacity="0.7"
         />
-        {/* Primary outer brass/slate instrument rim */}
         <circle
           cx={geom.cx}
           cy={geom.cy}
           r={geom.radius}
-          fill="var(--ground)"
-          fillOpacity="0.45"
-          stroke="var(--rule-strong)"
-          strokeWidth="1.25"
+          fill="none"
+          stroke="var(--ash)"
+          strokeWidth="0.75"
+          opacity="0.75"
         />
-        {/* Moving degree ticks */}
         {rimTicks.map((t, i) => (
           <line
             key={i}
@@ -453,34 +449,30 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
             y1={t.y1}
             x2={t.x2}
             y2={t.y2}
-            stroke={t.major ? 'var(--ink-muted)' : 'var(--rule-strong)'}
-            strokeWidth={t.major ? 1.2 : 0.8}
-            opacity={t.major ? 0.65 : 0.45}
+            stroke={t.major ? 'var(--slate)' : 'var(--ash)'}
+            strokeWidth={t.major ? 0.8 : 0.5}
+            opacity={t.major ? 0.7 : 0.55}
           />
         ))}
-        {/* Crisp horizontal alignment hairline */}
         <line
-          x1={0}
+          x1={apexX + 8}
           y1={geom.cy}
           x2={size.width}
           y2={geom.cy}
-          stroke="var(--cobalt)"
-          strokeWidth="1"
-          opacity="0.32"
+          stroke="var(--hairline)"
+          strokeWidth="0.75"
         />
-        {/* Precision indicator ring + vermilion datum dot */}
-        <circle
-          cx={apexX}
-          cy={geom.cy}
-          r="9"
-          fill="var(--surface)"
-          stroke="var(--vermilion)"
-          strokeWidth="1.25"
+        <line
+          x1={0}
+          y1={geom.cy}
+          x2={apexX - 8}
+          y2={geom.cy}
+          stroke="var(--hairline)"
+          strokeWidth="0.75"
         />
-        <circle cx={apexX} cy={geom.cy} r="4" fill="var(--vermilion)" />
+        <circle cx={apexX} cy={geom.cy} r="2.75" fill="var(--uguisu)" />
       </svg>
 
-      {/* Radially angled tactile item pills */}
       <div className="rotary-pills-layer">
         {visibleSlots.map(({ slotKey, item, offsetFromCenter, integerOffset, isCentered }) => {
           const tr = computeArcSlot(offsetFromCenter, geom);
@@ -492,20 +484,15 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
               type="button"
               role="option"
               aria-selected={isCentered}
-              className={`wheel-pill ${isCentered ? 'is-active' : ''}`}
+              className={`wheel-pill ${isCentered ? 'is-active' : ''} ${item.alertFlag ? 'is-flagged' : ''}`}
               onClick={() => handlePillClick(integerOffset, item)}
               style={{
-                transform: `translate3d(${tr.x + 18}px, ${tr.y}px, 0) translateY(-50%) rotate(${tr.angleDeg.toFixed(
+                transform: `translate3d(${tr.x + 22}px, ${tr.y}px, 0) translateY(-50%) rotate(${tr.angleDeg.toFixed(
                   2
                 )}deg) scale(${tr.scale.toFixed(3)})`,
                 opacity: tr.opacity
               }}
             >
-              <span
-                className="wheel-pill-swatch"
-                style={{ backgroundColor: item.alertFlag ? 'var(--vermilion)' : item.accentColor }}
-                aria-hidden="true"
-              />
               <span className="wheel-pill-main">
                 <span className="wheel-pill-label">{item.label}</span>
                 {isCentered && <span className="wheel-pill-sub">{item.sublabel}</span>}
@@ -524,17 +511,11 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
           onClick={() => stepBy(-1)}
           aria-label="Previous"
         >
-          −
+          ‹
         </button>
-        <div className="mobile-current-pill">
-          <span
-            className="wheel-pill-swatch"
-            style={{
-              backgroundColor: items[selectedIndex]?.alertFlag
-                ? 'var(--vermilion)'
-                : items[selectedIndex]?.accentColor
-            }}
-          />
+        <div
+          className={`mobile-current-pill ${items[selectedIndex]?.alertFlag ? 'is-flagged' : ''}`}
+        >
           <div className="mobile-current-text">
             <strong>{items[selectedIndex]?.label}</strong>
             <span>{items[selectedIndex]?.sublabel}</span>
@@ -547,7 +528,7 @@ export const RotaryWheel: React.FC<RotaryWheelProps> = ({
           onClick={() => stepBy(1)}
           aria-label="Next"
         >
-          +
+          ›
         </button>
       </div>
     </div>

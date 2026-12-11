@@ -87,11 +87,11 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
             <h3 className="pulse-heading">{t.monthlyVolume}</h3>
             <div className="pulse-chart-legend">
               <span className="legend-item">
-                <span className="legend-swatch" style={{ background: 'var(--cobalt)' }} />
+                <span className="legend-swatch" style={{ background: 'var(--graphite)' }} />
                 {t.articles}
               </span>
               <span className="legend-item">
-                <span className="legend-swatch" style={{ background: 'var(--ochre)' }} />
+                <span className="legend-swatch" style={{ background: 'var(--ash)' }} />
                 {t.preprints}
               </span>
             </div>
@@ -115,17 +115,17 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                     y1={y}
                     x2={chartW - padR}
                     y2={y}
-                    stroke="var(--rule)"
-                    strokeWidth="0.8"
-                    strokeDasharray={frac === 0 ? undefined : '2 3'}
+                    stroke="var(--hairline)"
+                    strokeWidth="0.6"
+                    strokeOpacity={frac === 0 ? 1 : 0.6}
                   />
                   <text
                     x={padL - 5}
                     y={y + 3}
                     textAnchor="end"
-                    fontSize="9"
-                    fill="var(--ink-muted)"
-                    fontFamily="IBM Plex Mono, monospace"
+                    fontSize="9.5"
+                    fill="var(--ash)"
+                    fontFamily="var(--font-sans)"
                   >
                     {val}
                   </text>
@@ -135,7 +135,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
 
             {/* Stacked monthly bars */}
             {pulse.series.map((bucket, idx) => {
-              const barW = Math.max(14, colW * 0.56);
+              const barW = Math.max(10, colW * 0.34);
               const x = padL + idx * colW + (colW - barW) * 0.5;
               const artH = (bucket.articles / maxBucketTotal) * plotH;
               const preH = (bucket.preprints / maxBucketTotal) * plotH;
@@ -154,15 +154,20 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                     <title>
                       {`${locale === 'es' ? bucket.labelEs : bucket.labelEn}: ${bucket.articles} ${t.articles.toLowerCase()} + ${bucket.preprints} ${t.preprints.toLowerCase()}`}
                     </title>
-                    {isSelected && (
-                    <rect
-                      x={x - 3}
-                      y={padT - 2}
-                      width={barW + 6}
-                      height={plotH + 4}
-                      fill="var(--cobalt)"
-                      fillOpacity="0.09"
-                      stroke="var(--cobalt)"
+                  <rect
+                    x={padL + idx * colW}
+                    y={padT}
+                    width={colW}
+                    height={plotH + padB}
+                    fill="transparent"
+                  />
+                  {isSelected && (
+                    <line
+                      x1={x}
+                      x2={x + barW}
+                      y1={padT + plotH + 3.5}
+                      y2={padT + plotH + 3.5}
+                      stroke="var(--uguisu)"
                       strokeWidth="1"
                     />
                   )}
@@ -171,25 +176,25 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                     y={yArt}
                     width={barW}
                     height={artH}
-                    fill="var(--cobalt)"
-                    fillOpacity={selectedMonth === 'all' || isSelected ? 0.88 : 0.35}
+                    fill="var(--graphite)"
+                    fillOpacity={selectedMonth === 'all' || isSelected ? 0.78 : 0.22}
                   />
                   <rect
                     x={x}
                     y={yPre}
                     width={barW}
                     height={preH}
-                    fill="var(--ochre)"
-                    fillOpacity={selectedMonth === 'all' || isSelected ? 0.9 : 0.35}
+                    fill="var(--ash)"
+                    fillOpacity={selectedMonth === 'all' || isSelected ? 0.55 : 0.2}
                   />
                   <text
                     x={x + barW * 0.5}
                     y={chartH - 6}
                     textAnchor="middle"
-                    fontSize="9"
-                    fill={isSelected ? 'var(--cobalt)' : 'var(--ink-muted)'}
-                    fontWeight={isSelected ? 600 : 400}
-                    fontFamily="IBM Plex Mono, monospace"
+                    fontSize="9.5"
+                    fill={isSelected ? 'var(--graphite)' : 'var(--ash)'}
+                    fontWeight={isSelected ? 500 : 400}
+                    fontFamily="var(--font-sans)"
                   >
                     {locale === 'es' ? bucket.labelEs : bucket.labelEn}
                   </text>
@@ -217,10 +222,10 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                     onClick={() => onSelectGroup(g.id)}
                   >
                     <span className="pulse-row-name">{g.shortName}</span>
-                    <span className="pulse-row-meta mono-tabular">
+                    <span className="pulse-row-meta num">
                       {g.monthlyPapers}/m
                     </span>
-                    <span className="pulse-delta-badge mono-tabular">
+                    <span className="pulse-delta num">
                       {g.metrics.momentum3yPct >= 0 ? '+' : ''}
                       {Math.round(g.metrics.momentum3yPct)}%
                     </span>
@@ -244,11 +249,11 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                     <span className="pulse-row-name">
                       {locale === 'es' ? place.nameEs : place.name}
                     </span>
-                    <span className="pulse-row-meta mono-tabular">
+                    <span className="pulse-row-meta num">
                       {place.attentionPerPop.toFixed(2)}×
                     </span>
-                    <span className="pulse-place-local mono-tabular">
-                      {place.localSharePct.toFixed(0)}% loc
+                    <span className="pulse-delta num">
+                      {place.localSharePct.toFixed(0)}% {locale === 'es' ? 'local' : 'local'}
                     </span>
                   </button>
                 </li>
@@ -263,7 +268,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
         <div className="pulse-block-head">
           <h3 className="pulse-heading">
             {t.recentPapers}
-            <span className="pulse-count-pill mono-tabular">{filteredPapers.length}</span>
+            <span className="pulse-count num">{filteredPapers.length}</span>
           </h3>
           {selectedMonth !== 'all' && (
             <button
@@ -290,7 +295,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                 >
                   {paper.groupShortName}
                 </button>
-                <span className="paper-date mono-tabular">{paper.date}</span>
+                <span className="paper-date num">{paper.date}</span>
               </div>
 
               <h4 className="paper-title">{paper.title}</h4>
@@ -299,7 +304,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                 <span className="paper-venue">{paper.venue}</span>
                 <div className="paper-badges">
                   {paper.kind === 'article' && paper.fwci > 0 && (
-                    <span className="metric-chip mono-tabular">FWCI {paper.fwci.toFixed(2)}</span>
+                    <span className="metric-chip num">FWCI {paper.fwci.toFixed(2)}</span>
                   )}
                   {paper.isOpenAccess && <span className="metric-chip is-oa">OA</span>}
                   {paper.hasCode && <span className="metric-chip is-code">{t.openCode}</span>}
@@ -308,7 +313,7 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
                       href={`https://doi.org/${paper.doi}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="doi-link mono-tabular"
+                      className="doi-link num"
                     >
                       {t.openDoi}
                     </a>

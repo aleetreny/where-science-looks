@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { COPY, GROUP_CRITERIA_LABELS, PILLAR_COLORS, PILLAR_LABELS } from '../i18n/translations';
+import { COPY, GROUP_CRITERIA_LABELS, PILLAR_LABELS } from '../i18n/translations';
 import type {
   AtlasViewMode,
   GroupCriterionKey,
@@ -30,8 +30,37 @@ interface CriterionBarRow {
   percentile: number;
   barPct: number;
   highlight?: boolean;
-  tone?: 'cobalt' | 'verdigris' | 'vermilion' | 'ochre';
+  /** value sits on the deficit side (below parity, mostly external authorship) */
+  flag?: boolean;
 }
+
+/**
+ * One criterion as an engraved gauge: a hairline track, a fine filled rule
+ * up to the value, and a short tick standing on it.
+ */
+const GaugeRow: React.FC<{ bar: CriterionBarRow; showPercentile: boolean }> = ({
+  bar,
+  showPercentile
+}) => {
+  const pos = Math.min(100, Math.max(1.5, bar.barPct));
+  return (
+    <li
+      className={`gauge-row ${bar.highlight ? 'is-focused' : ''} ${bar.flag ? 'is-flagged' : ''}`}
+    >
+      <span className="gauge-label">{bar.label}</span>
+      <span className="gauge-track" aria-hidden="true">
+        <span className="gauge-fill" style={{ width: `${pos}%` }} />
+        <span className="gauge-tick" style={{ left: `${pos}%` }} />
+      </span>
+      <span className="gauge-value num">{bar.valueText}</span>
+      {showPercentile && (
+        <span className="gauge-pct num" title={`P${bar.percentile}`}>
+          {bar.percentile}
+        </span>
+      )}
+    </li>
+  );
+};
 
 export const DossierPanel: React.FC<DossierPanelProps> = ({
   mode,
@@ -91,7 +120,6 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
   }, [place, odFlows]);
 
   if (!showingPlace && group) {
-    const pillarColor = PILLAR_COLORS[group.dominantPillar];
     const pillarLabel = PILLAR_LABELS[group.dominantPillar][locale];
 
     const momSpan = Math.max(1, groupMax.maxMom - groupMax.minMom);
@@ -107,8 +135,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${group.metrics.fwci.toFixed(2)}×`,
         percentile: group.percentiles.fwci,
         barPct: Math.min(100, (group.metrics.fwci / groupMax.fwci) * 100),
-        highlight: activeCriterion === 'fwci',
-        tone: 'cobalt'
+        highlight: activeCriterion === 'fwci'
       },
       {
         key: 'top10',
@@ -116,8 +143,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${group.metrics.top10Pct.toFixed(1)}%`,
         percentile: group.percentiles.top10Pct,
         barPct: Math.min(100, (group.metrics.top10Pct / groupMax.top10) * 100),
-        highlight: activeCriterion === 'top10',
-        tone: 'cobalt'
+        highlight: activeCriterion === 'top10'
       },
       {
         key: 'momentum3y',
@@ -125,8 +151,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${group.metrics.momentum3yPct >= 0 ? '+' : ''}${group.metrics.momentum3yPct.toFixed(1)}%`,
         percentile: group.percentiles.momentum3yPct,
         barPct: momNormPct,
-        highlight: activeCriterion === 'momentum3y',
-        tone: group.metrics.momentum3yPct < 0 ? 'vermilion' : 'verdigris'
+        highlight: activeCriterion === 'momentum3y'
       },
       {
         key: 'openScience',
@@ -134,8 +159,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${group.metrics.openSciencePct.toFixed(1)}%`,
         percentile: group.percentiles.openSciencePct,
         barPct: Math.min(100, group.metrics.openSciencePct),
-        highlight: activeCriterion === 'openScience',
-        tone: 'verdigris'
+        highlight: activeCriterion === 'openScience'
       },
       {
         key: 'geoBreadth',
@@ -143,8 +167,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${group.metrics.geoBreadth.toFixed(1)}`,
         percentile: group.percentiles.geoBreadth,
         barPct: Math.min(100, (group.metrics.geoBreadth / groupMax.geoBreadth) * 100),
-        highlight: activeCriterion === 'geoBreadth',
-        tone: 'cobalt'
+        highlight: activeCriterion === 'geoBreadth'
       },
       {
         key: 'perAuthor',
@@ -152,8 +175,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${group.metrics.perAuthor.toFixed(2)}`,
         percentile: group.percentiles.perAuthor,
         barPct: Math.min(100, (group.metrics.perAuthor / groupMax.perAuthor) * 100),
-        highlight: activeCriterion === 'perAuthor',
-        tone: 'ochre'
+        highlight: activeCriterion === 'perAuthor'
       },
       {
         key: 'collabRate',
@@ -161,111 +183,87 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${group.metrics.collabRatePct.toFixed(1)}%`,
         percentile: group.percentiles.collabRatePct,
         barPct: Math.min(100, (group.metrics.collabRatePct / groupMax.collabRate) * 100),
-        highlight: activeCriterion === 'collabRate',
-        tone: 'cobalt'
+        highlight: activeCriterion === 'collabRate'
       }
     ];
 
     return (
       <section className="dossier-panel" aria-label={group.name}>
-        {/* Top identity strip */}
         <header className="dossier-header">
           <div className="dossier-identity">
-            <div className="dossier-title-row">
-              <span
-                className="dossier-pillar-dot"
-                style={{ backgroundColor: pillarColor }}
-                title={pillarLabel}
-              />
-              <h2 className="dossier-title">{group.name}</h2>
-              <span className={`attr-pill ${group.attribution === 'ROR' ? 'is-ror' : 'is-pi'}`}>
-                {group.attribution}
-              </span>
-            </div>
-            <div className="dossier-sub-row">
-              <span>{group.institution}</span>
-              <span className="dossier-sep" aria-hidden="true">/</span>
+            <p className="dossier-kicker">{group.institution}</p>
+            <h2 className="dossier-title">{group.name}</h2>
+            <p className="dossier-sub">
               <span>
                 {group.city}, {group.country}
               </span>
-              <span className="dossier-sep" aria-hidden="true">/</span>
-              <span className="dossier-pillar-name" style={{ color: pillarColor }}>
-                {pillarLabel}
+              <em className="dossier-pillar-name">{pillarLabel}</em>
+              <span
+                className="dossier-attr"
+                title={group.attribution === 'ROR' ? 'ROR' : group.attribution}
+              >
+                {group.attribution}
               </span>
-            </div>
+            </p>
           </div>
 
-          <div className="dossier-counts-actions">
-            <dl className="dossier-kpis">
-              <div className="kpi-cell">
-                <dt>{t.articles}</dt>
-                <dd className="mono-tabular">{group.articlesCount}</dd>
-              </div>
-              <div className="kpi-cell">
-                <dt>{t.preprints}</dt>
-                <dd className="mono-tabular">{group.preprintsCount}</dd>
-              </div>
-              <div className="kpi-cell">
-                <dt>{t.activePis}</dt>
-                <dd className="mono-tabular">{group.activePis}</dd>
-              </div>
-            </dl>
-            <button type="button" className="btn-primary-plate" onClick={onOpenDrawer}>
-              {t.fullDossier}
-            </button>
-          </div>
+          <dl className="dossier-kpis">
+            <div className="kpi-cell">
+              <dd className="num">{group.articlesCount}</dd>
+              <dt>{t.articles}</dt>
+            </div>
+            <div className="kpi-cell">
+              <dd className="num">{group.preprintsCount}</dd>
+              <dt>{t.preprints}</dt>
+            </div>
+            <div className="kpi-cell">
+              <dd className="num">{group.activePis}</dd>
+              <dt>{t.activePis}</dt>
+            </div>
+          </dl>
+
+          <button type="button" className="dossier-open" onClick={onOpenDrawer}>
+            {t.fullDossier}
+          </button>
         </header>
 
-        {/* Two-column body: 6-criterion horizontal bars + thematic chips & studied places */}
         <div className="dossier-body">
           <div className="dossier-metrics-col">
-            <div className="metric-bars-grid">
-              {bars.map((bar) => (
-                <div key={bar.key} className={`metric-bar-row ${bar.highlight ? 'is-focused' : ''}`}>
-                  <div className="metric-bar-head">
-                    <span className="metric-bar-label">{bar.label}</span>
-                    <span className="metric-bar-nums mono-tabular">
-                      <strong>{bar.valueText}</strong>
-                      <span className="pct-tag">P{bar.percentile}</span>
-                    </span>
-                  </div>
-                  <div className="metric-track">
-                    <div
-                      className={`metric-fill tone-${bar.tone ?? 'cobalt'}`}
-                      style={{ width: `${Math.max(4, bar.barPct)}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
+            <div className="gauge-head" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span className="gauge-pct">{locale === 'es' ? 'pct.' : 'pctl.'}</span>
             </div>
+            <ol className="gauge-list">
+              {bars.map((bar) => (
+                <GaugeRow key={bar.key} bar={bar} showPercentile />
+              ))}
+            </ol>
             <p className="dossier-footnote">{t.noCompositeNote}</p>
           </div>
 
           <div className="dossier-context-col">
             <div className="context-section">
-              <div className="context-heading">{t.specializations}</div>
-              <div className="theme-chips">
-                {group.themes.slice(0, 4).map((th) => (
-                  <span key={th.id} className="theme-chip">
-                    <span
-                      className="theme-chip-dot"
-                      style={{ backgroundColor: PILLAR_COLORS[th.pillar] }}
-                    />
-                    <span>{locale === 'es' ? th.labelEs : th.labelEn}</span>
-                    <span className="mono-tabular theme-chip-share">{th.sharePct}%</span>
-                    {th.rca >= 1.5 && (
-                      <span className="rca-tag mono-tabular" title={`RCA ${th.rca.toFixed(1)}`}>
-                        RCA {th.rca.toFixed(1)}
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
+              <h3 className="context-heading">{t.specializations}</h3>
+              <table className="theme-table">
+                <tbody>
+                  {group.themes.slice(0, 4).map((th) => (
+                    <tr key={th.id}>
+                      <th scope="row">{locale === 'es' ? th.labelEs : th.labelEn}</th>
+                      <td className="num">{th.sharePct}%</td>
+                      <td className="num theme-rca" title={`RCA ${th.rca.toFixed(1)}`}>
+                        {th.rca >= 1.5 ? `RCA ${th.rca.toFixed(1)}` : ''}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
 
             <div className="context-section">
-              <div className="context-heading">{t.studiedPlaces}</div>
-              <div className="studied-strip">
+              <h3 className="context-heading">{t.studiedPlaces}</h3>
+              <p className="inline-links">
                 {topGroupFlows.map((flow) => {
                   const targetPlace = placeMap.get(flow.placeId);
                   if (!targetPlace) return null;
@@ -273,15 +271,18 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
                     <button
                       key={flow.id}
                       type="button"
-                      className={`flow-chip ${flow.isLocal ? 'is-local' : 'is-external'}`}
+                      className={`flow-link ${flow.isLocal ? 'is-local' : 'is-external'}`}
                       onClick={() => onInspectPlace(targetPlace.id)}
+                      title={flow.isLocal ? t.localStudy : t.externalStudy}
                     >
-                      <span>{locale === 'es' ? targetPlace.nameEs : targetPlace.name}</span>
-                      <span className="mono-tabular">{flow.papers}</span>
+                      <span className="flow-link-name">
+                        {locale === 'es' ? targetPlace.nameEs : targetPlace.name}
+                      </span>
+                      <span className="num flow-link-count">{flow.papers}</span>
                     </button>
                   );
                 })}
-              </div>
+              </p>
             </div>
           </div>
         </div>
@@ -293,6 +294,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
   if (place) {
     const externalPct = Math.max(0, 100 - place.localSharePct);
     const isDesert = place.attentionPerPop < 0.35;
+    const numLocale = locale === 'es' ? 'es-ES' : 'en-GB';
 
     const placeBars: CriterionBarRow[] = [
       {
@@ -301,7 +303,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${place.attentionPerPop.toFixed(2)}×`,
         percentile: Math.min(99, Math.round((place.attentionPerPop / 6.5) * 100)),
         barPct: Math.min(100, (place.attentionPerPop / 5.5) * 100),
-        tone: place.attentionPerPop < 0.45 ? 'vermilion' : 'verdigris'
+        flag: place.attentionPerPop < 0.45
       },
       {
         key: 'gdp',
@@ -309,7 +311,7 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${place.attentionPerGdp.toFixed(2)}×`,
         percentile: Math.min(99, Math.round((place.attentionPerGdp / 3.5) * 100)),
         barPct: Math.min(100, (place.attentionPerGdp / 3.4) * 100),
-        tone: place.attentionPerGdp < 0.7 ? 'vermilion' : 'cobalt'
+        flag: place.attentionPerGdp < 0.7
       },
       {
         key: 'area',
@@ -317,15 +319,14 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${place.attentionPerArea.toFixed(2)}×`,
         percentile: Math.min(99, Math.round((place.attentionPerArea / 10) * 100)),
         barPct: Math.min(100, (place.attentionPerArea / 8) * 100),
-        tone: place.attentionPerArea < 0.45 ? 'vermilion' : 'cobalt'
+        flag: place.attentionPerArea < 0.45
       },
       {
         key: 'local',
         label: t.localAuthorship,
         valueText: `${place.localSharePct.toFixed(1)}%`,
         percentile: Math.round(place.localSharePct),
-        barPct: place.localSharePct,
-        tone: 'verdigris'
+        barPct: place.localSharePct
       },
       {
         key: 'external',
@@ -333,15 +334,14 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
         valueText: `${externalPct.toFixed(1)}%`,
         percentile: Math.round(externalPct),
         barPct: externalPct,
-        tone: externalPct > 65 ? 'vermilion' : 'ochre'
+        flag: externalPct > 65
       },
       {
         key: 'groups',
         label: t.groupsStudying,
         valueText: `${place.activeGroupsCount}`,
         percentile: Math.min(99, Math.round((place.activeGroupsCount / placeMaxGroups) * 100)),
-        barPct: Math.min(100, (place.activeGroupsCount / placeMaxGroups) * 100),
-        tone: 'cobalt'
+        barPct: Math.min(100, (place.activeGroupsCount / placeMaxGroups) * 100)
       }
     ];
 
@@ -349,81 +349,63 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
       <section className="dossier-panel" aria-label={place.name}>
         <header className="dossier-header">
           <div className="dossier-identity">
-            <div className="dossier-title-row">
-              <span
-                className="dossier-pillar-dot"
-                style={{ backgroundColor: isDesert ? 'var(--vermilion)' : 'var(--verdigris)' }}
-              />
-              <h2 className="dossier-title">{locale === 'es' ? place.nameEs : place.name}</h2>
-              <span className={`attr-pill ${isDesert ? 'is-alert' : 'is-ror'}`}>
-                {isDesert ? t.epistemicDesert : place.countryIso3}
+            <p className="dossier-kicker">{place.region}</p>
+            <h2 className="dossier-title">
+              {locale === 'es' ? place.nameEs : place.name}
+              {isDesert && <span className="dossier-flag">{t.epistemicDesert}</span>}
+            </h2>
+            <p className="dossier-sub">
+              <span className="num">
+                {place.populationM.toLocaleString(numLocale, { maximumFractionDigits: 1 })}{' '}
+                {locale === 'es' ? 'M hab.' : 'M people'}
               </span>
-            </div>
-            <div className="dossier-sub-row">
-              <span>{place.region}</span>
-              <span className="dossier-sep" aria-hidden="true">/</span>
-              <span className="mono-tabular">
-                {place.populationM.toFixed(1)}M {locale === 'es' ? 'hab.' : 'pop.'}
+              <span className="num">
+                {locale === 'es'
+                  ? `PIB ${place.gdpB.toLocaleString(numLocale, { maximumFractionDigits: 1 })} mil M US$`
+                  : `GDP US$ ${place.gdpB.toLocaleString(numLocale, { maximumFractionDigits: 1 })} bn`}
               </span>
-              <span className="dossier-sep" aria-hidden="true">/</span>
-              <span className="mono-tabular">
-                ${place.gdpB.toLocaleString()}B {locale === 'es' ? 'PIB' : 'GDP'}
-              </span>
-            </div>
+              <span className="dossier-attr">{place.countryIso3}</span>
+            </p>
           </div>
 
-          <div className="dossier-counts-actions">
-            <dl className="dossier-kpis">
-              <div className="kpi-cell">
-                <dt>{t.papersStudied}</dt>
-                <dd className="mono-tabular">{place.papersStudied}</dd>
-              </div>
-              <div className="kpi-cell">
-                <dt>{t.localStudy}</dt>
-                <dd className="mono-tabular text-verdigris">{place.localPapers}</dd>
-              </div>
-              <div className="kpi-cell">
-                <dt>{t.externalStudy}</dt>
-                <dd className="mono-tabular text-cobalt">{place.externalPapers}</dd>
-              </div>
-            </dl>
-            <button type="button" className="btn-primary-plate" onClick={onOpenDrawer}>
-              {t.fullDossier}
-            </button>
-          </div>
+          <dl className="dossier-kpis">
+            <div className="kpi-cell">
+              <dd className="num">{place.papersStudied}</dd>
+              <dt>{t.papersStudied}</dt>
+            </div>
+            <div className="kpi-cell">
+              <dd className="num">{place.localPapers}</dd>
+              <dt>{t.localStudy}</dt>
+            </div>
+            <div className="kpi-cell">
+              <dd className="num">{place.externalPapers}</dd>
+              <dt>{t.externalStudy}</dt>
+            </div>
+          </dl>
+
+          <button type="button" className="dossier-open" onClick={onOpenDrawer}>
+            {t.fullDossier}
+          </button>
         </header>
 
         <div className="dossier-body">
           <div className="dossier-metrics-col">
-            <div className="metric-bars-grid">
+            <ol className="gauge-list">
               {placeBars.map((bar) => (
-                <div key={bar.key} className="metric-bar-row">
-                  <div className="metric-bar-head">
-                    <span className="metric-bar-label">{bar.label}</span>
-                    <span className="metric-bar-nums mono-tabular">
-                      <strong>{bar.valueText}</strong>
-                    </span>
-                  </div>
-                  <div className="metric-track">
-                    <div
-                      className={`metric-fill tone-${bar.tone ?? 'cobalt'}`}
-                      style={{ width: `${Math.max(4, bar.barPct)}%` }}
-                    />
-                  </div>
-                </div>
+                <GaugeRow key={bar.key} bar={bar} showPercentile={false} />
               ))}
-            </div>
+            </ol>
             <p className="dossier-footnote">
               {locale === 'es'
-                ? 'Paridad = 1.00× (cuota de atención científica igual a cuota global del denominador).'
-                : 'Parity = 1.00× (share of scientific attention equals global share of the denominator).'}
+                ? 'Paridad = 1.00×: la cuota de atención científica iguala la cuota mundial del denominador.'
+                : 'Parity = 1.00×: the share of scientific attention equals the global share of the denominator.'}
             </p>
           </div>
 
           <div className="dossier-context-col">
             <div className="context-section">
-              <div className="context-heading">{t.studyingGroups}</div>
-              <div className="studied-strip">
+              <h3 className="context-heading">{t.studyingGroups}</h3>
+              <p className="inline-links">
                 {topPlaceFlows.map((flow) => {
                   const lab = groupMap.get(flow.groupId);
                   if (!lab) return null;
@@ -431,27 +413,24 @@ export const DossierPanel: React.FC<DossierPanelProps> = ({
                     <button
                       key={flow.id}
                       type="button"
-                      className={`flow-chip ${flow.isLocal ? 'is-local' : 'is-external'}`}
+                      className={`flow-link ${flow.isLocal ? 'is-local' : 'is-external'}`}
                       onClick={() => onSelectGroup(lab.id)}
+                      title={flow.isLocal ? t.localStudy : t.externalStudy}
                     >
-                      <span>{lab.shortName}</span>
-                      <span className="mono-tabular">{flow.papers}</span>
+                      <span className="flow-link-name">{lab.shortName}</span>
+                      <span className="num flow-link-count">{flow.papers}</span>
                     </button>
                   );
                 })}
-              </div>
+              </p>
             </div>
 
-            <div className="context-section">
-              <div className="context-heading">{t.specializations}</div>
-              <div className="theme-chips">
-                {place.topThemes.map((label) => (
-                  <span key={label} className="theme-chip">
-                    <span>{label}</span>
-                  </span>
-                ))}
+            {place.topThemes.length > 0 && (
+              <div className="context-section">
+                <h3 className="context-heading">{t.specializations}</h3>
+                <p className="plain-list">{place.topThemes.join(', ')}</p>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>

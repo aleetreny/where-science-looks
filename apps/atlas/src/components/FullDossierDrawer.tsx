@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { COPY, PILLAR_COLORS, PILLAR_LABELS } from '../i18n/translations';
+import { COPY, PILLAR_LABELS } from '../i18n/translations';
 import type {
   AtlasViewMode,
   CollabEdge,
@@ -82,17 +82,17 @@ const YearlySparkline: React.FC<{ data: YearlyPoint[]; locale: Locale }> = ({ da
               y1={y}
               x2={width - padR}
               y2={y}
-              stroke="var(--rule)"
-              strokeWidth="0.75"
-              strokeDasharray={frac === 0 ? undefined : '2 3'}
+              stroke="var(--hairline)"
+              strokeWidth="0.6"
+              strokeOpacity={frac === 0 ? 1 : 0.6}
             />
             <text
               x={padL - 5}
               y={y + 3}
               textAnchor="end"
-              fontSize="9"
-              fill="var(--ink-muted)"
-              fontFamily="IBM Plex Mono, monospace"
+              fontSize="9.5"
+              fill="var(--ash)"
+              fontFamily="var(--font-sans)"
             >
               {Math.round(maxTotal * frac)}
             </text>
@@ -100,31 +100,31 @@ const YearlySparkline: React.FC<{ data: YearlyPoint[]; locale: Locale }> = ({ da
         );
       })}
 
-      <path d={areaPath} fill="var(--cobalt)" fillOpacity="0.09" />
+      <path d={areaPath} fill="var(--graphite)" fillOpacity="0.05" />
       {hasPreprints && (
         <polyline
           fill="none"
-          stroke="var(--ochre)"
-          strokeWidth="1.5"
-          strokeDasharray="3 2"
+          stroke="var(--ash)"
+          strokeWidth="0.9"
+          strokeDasharray="3 2.5"
           points={totalPoints}
         />
       )}
-      <polyline fill="none" stroke="var(--cobalt)" strokeWidth="2" points={artPoints} />
+      <polyline fill="none" stroke="var(--graphite)" strokeWidth="1.1" points={artPoints} />
 
       {data.map((d, i) => {
         const x = padL + i * stepX;
         const yArt = padT + plotH - (d.articles / maxTotal) * plotH;
         return (
           <g key={d.year}>
-            <circle cx={x} cy={yArt} r="2.6" fill="var(--cobalt)" />
+            <circle cx={x} cy={yArt} r="1.9" fill="var(--ground)" stroke="var(--graphite)" strokeWidth="0.9" />
             <text
               x={x}
               y={height - 6}
               textAnchor="middle"
-              fontSize="9"
-              fill="var(--ink-muted)"
-              fontFamily="IBM Plex Mono, monospace"
+              fontSize="9.5"
+              fill="var(--ash)"
+              fontFamily="var(--font-sans)"
             >
               {d.year}
             </text>
@@ -227,7 +227,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                   : ''}
             </p>
           </div>
-          <button type="button" className="btn-outline" onClick={onClose}>
+          <button type="button" className="btn-text drawer-close" onClick={onClose}>
             {t.close}
           </button>
         </div>
@@ -245,12 +245,12 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                     <h3>{t.yearlyTrajectory}</h3>
                     <div className="pulse-chart-legend">
                       <span className="legend-item">
-                        <span className="legend-swatch" style={{ background: 'var(--cobalt)' }} />
+                        <span className="legend-swatch" style={{ background: 'var(--graphite)' }} />
                         {t.articles}
                       </span>
                       {group.yearly.some((y) => y.preprints > 0) && (
                         <span className="legend-item">
-                          <span className="legend-swatch" style={{ background: 'var(--ochre)' }} />
+                          <span className="legend-swatch" style={{ background: 'var(--ash)' }} />
                           {t.articles} + {t.preprints}
                         </span>
                       )}
@@ -262,7 +262,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
 
               <div className="drawer-section">
                 <h3>
-                  {t.studiedPlaces} ({groupFlows.length})
+                  {t.studiedPlaces} <span className="drawer-h-count num">{groupFlows.length}</span>
                 </h3>
                 <div className="drawer-chip-list">
                   {(showAllPlaces ? groupFlows : groupFlows.slice(0, 12)).map((flow) => {
@@ -272,21 +272,22 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                       <button
                         key={flow.id}
                         type="button"
-                        className={`flow-chip ${flow.isLocal ? 'is-local' : 'is-external'}`}
+                        className={`flow-link ${flow.isLocal ? 'is-local' : 'is-external'}`}
+                        title={flow.isLocal ? t.localStudy : t.externalStudy}
                         onClick={() => {
                           onInspectPlace(target.id);
                           onClose();
                         }}
                       >
-                        <span>{locale === 'es' ? target.nameEs : target.name}</span>
-                        <span className="mono-tabular">{flow.papers}</span>
+                        <span className="flow-link-name">{locale === 'es' ? target.nameEs : target.name}</span>
+                        <span className="num flow-link-count">{flow.papers}</span>
                       </button>
                     );
                   })}
                   {groupFlows.length > 12 && (
                     <button
                       type="button"
-                      className="btn-chip-expand mono-tabular"
+                      className="btn-chip-expand num"
                       onClick={() => setShowAllPlaces((v) => !v)}
                     >
                       {showAllPlaces
@@ -301,7 +302,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
 
               <div className="drawer-section">
                 <h3>
-                  {t.partnerLabs} ({groupPartners.length})
+                  {t.partnerLabs} <span className="drawer-h-count num">{groupPartners.length}</span>
                 </h3>
                 <div className="drawer-chip-list">
                   {(showAllPartners ? groupPartners : groupPartners.slice(0, 12)).map(
@@ -309,22 +310,18 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                       <button
                         key={partner.id}
                         type="button"
-                        className="partner-chip"
+                        className="flow-link is-partner"
                         onClick={() => onSelectGroup(partner.id)}
                       >
-                        <span
-                          className="theme-chip-dot"
-                          style={{ backgroundColor: PILLAR_COLORS[partner.dominantPillar] }}
-                        />
-                        <span>{partner.shortName}</span>
-                        <span className="mono-tabular">{sharedPapers}</span>
+                        <span className="flow-link-name">{partner.shortName}</span>
+                        <span className="num flow-link-count">{sharedPapers}</span>
                       </button>
                     )
                   )}
                   {groupPartners.length > 12 && (
                     <button
                       type="button"
-                      className="btn-chip-expand mono-tabular"
+                      className="btn-chip-expand num"
                       onClick={() => setShowAllPartners((v) => !v)}
                     >
                       {showAllPartners
@@ -339,21 +336,20 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
 
               <div className="drawer-section">
                 <h3>
-                  {t.specializations} ({PILLAR_LABELS[group.dominantPillar][locale]})
+                  {t.specializations}
+                  <em className="drawer-h-aside">{PILLAR_LABELS[group.dominantPillar][locale]}</em>
                 </h3>
-                <div className="theme-chips">
-                  {group.themes.map((th) => (
-                    <span key={th.id} className="theme-chip">
-                      <span
-                        className="theme-chip-dot"
-                        style={{ backgroundColor: PILLAR_COLORS[th.pillar] }}
-                      />
-                      <span>{locale === 'es' ? th.labelEs : th.labelEn}</span>
-                      <span className="mono-tabular theme-chip-share">{th.sharePct}%</span>
-                      <span className="rca-tag mono-tabular">RCA {th.rca.toFixed(1)}</span>
-                    </span>
-                  ))}
-                </div>
+                <table className="theme-table">
+                  <tbody>
+                    {group.themes.map((th) => (
+                      <tr key={th.id}>
+                        <th scope="row">{locale === 'es' ? th.labelEs : th.labelEn}</th>
+                        <td className="num">{th.sharePct}%</td>
+                        <td className="num theme-rca">RCA {th.rca.toFixed(1)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </>
           )}
@@ -363,15 +359,15 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
               <dl className="audit-grid drawer-place-kpis">
                 <div className="audit-cell">
                   <dt>{t.attentionVsPop}</dt>
-                  <dd className="mono-tabular">{place.attentionPerPop.toFixed(2)}×</dd>
+                  <dd className="num">{place.attentionPerPop.toFixed(2)}×</dd>
                 </div>
                 <div className="audit-cell">
                   <dt>{t.attentionVsGdp}</dt>
-                  <dd className="mono-tabular">{place.attentionPerGdp.toFixed(2)}×</dd>
+                  <dd className="num">{place.attentionPerGdp.toFixed(2)}×</dd>
                 </div>
                 <div className="audit-cell">
                   <dt>{t.localAuthorship}</dt>
-                  <dd className="mono-tabular">{place.localSharePct.toFixed(1)}%</dd>
+                  <dd className="num">{place.localSharePct.toFixed(1)}%</dd>
                 </div>
               </dl>
 
@@ -385,19 +381,13 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
               {place.topThemes.length > 0 && (
                 <div className="drawer-section">
                   <h3>{t.specializations}</h3>
-                  <div className="theme-chips">
-                    {place.topThemes.map((label) => (
-                      <span key={label} className="theme-chip">
-                        <span>{label}</span>
-                      </span>
-                    ))}
-                  </div>
+                  <p className="plain-list">{place.topThemes.join(', ')}</p>
                 </div>
               )}
 
               <div className="drawer-section">
                 <h3>
-                  {t.studyingGroups} ({placeFlows.length})
+                  {t.studyingGroups} <span className="drawer-h-count num">{placeFlows.length}</span>
                 </h3>
                 <div className="drawer-chip-list">
                   {(showAllPartners ? placeFlows : placeFlows.slice(0, 14)).map((flow) => {
@@ -407,21 +397,22 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                       <button
                         key={flow.id}
                         type="button"
-                        className={`flow-chip ${flow.isLocal ? 'is-local' : 'is-external'}`}
+                        className={`flow-link ${flow.isLocal ? 'is-local' : 'is-external'}`}
+                        title={flow.isLocal ? t.localStudy : t.externalStudy}
                         onClick={() => {
                           onSelectGroup(lab.id);
                           onClose();
                         }}
                       >
-                        <span>{lab.shortName}</span>
-                        <span className="mono-tabular">{flow.papers}</span>
+                        <span className="flow-link-name">{lab.shortName}</span>
+                        <span className="num flow-link-count">{flow.papers}</span>
                       </button>
                     );
                   })}
                   {placeFlows.length > 14 && (
                     <button
                       type="button"
-                      className="btn-chip-expand mono-tabular"
+                      className="btn-chip-expand num"
                       onClick={() => setShowAllPartners((v) => !v)}
                     >
                       {showAllPartners
@@ -439,7 +430,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
           {/* Recent papers section */}
           <div className="drawer-section">
             <h3>
-              {t.recentPapers} ({relevantPapers.length})
+              {t.recentPapers} <span className="drawer-h-count num">{relevantPapers.length}</span>
             </h3>
             {relevantPapers.length === 0 ? (
               <p className="drawer-muted">
@@ -460,14 +451,14 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                             : 'Journal'}
                       </span>
                       <span className="paper-authors">{paper.authorsLabel}</span>
-                      <span className="paper-date mono-tabular">{paper.date}</span>
+                      <span className="paper-date num">{paper.date}</span>
                     </div>
                     <h4 className="paper-title">{paper.title}</h4>
                     <div className="paper-row-foot">
                       <span className="paper-venue">{paper.venue}</span>
                       <div className="paper-badges">
                         {paper.kind === 'article' && paper.fwci > 0 && (
-                          <span className="metric-chip mono-tabular">
+                          <span className="metric-chip num">
                             FWCI {paper.fwci.toFixed(2)}
                           </span>
                         )}
@@ -480,7 +471,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                             href={`https://doi.org/${paper.doi}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="doi-link mono-tabular"
+                            className="doi-link num"
                           >
                             {t.openDoi}
                           </a>
