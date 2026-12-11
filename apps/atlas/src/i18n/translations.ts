@@ -112,7 +112,7 @@ export const VIEW_LABELS: Record<
 > = {
   groups: { es: 'Grupos', en: 'Groups', questionEs: 'quién investiga', questionEn: 'who leads' },
   places: { es: 'Lugares', en: 'Places', questionEs: 'qué se estudia', questionEn: 'what is studied' },
-  pulse: { es: 'Pulso', en: 'Pulse', questionEs: 'qué se publica', questionEn: 'what is new' }
+  pulse: { es: 'Publicaciones', en: 'Publications', questionEs: 'qué se publica', questionEn: 'what is published' }
 };
 
 export interface UiCopy {

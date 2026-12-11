@@ -385,7 +385,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
                     download="monthly_pulse.csv"
                     className="download-link"
                   >
-                    {locale === 'es' ? 'Pulso mensual (CSV)' : 'Monthly pulse (CSV)'}
+                    {locale === 'es' ? 'Publicaciones por mes (CSV)' : 'Monthly publications (CSV)'}
                   </a>
                   <button type="button" className="download-link" onClick={downloadPapersCsv}>
                     {t.downloadPapers}

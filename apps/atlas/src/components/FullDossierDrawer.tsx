@@ -524,7 +524,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                     onClose();
                   }}
                 >
-                  {es ? 'Ver en Pulso →' : 'See in Pulse →'}
+                  {es ? 'Ver sus publicaciones →' : 'See publications →'}
                 </button>
               )}
             </div>
