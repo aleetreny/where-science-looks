@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from 'vitest';
+import { fmtOrdinal, groupGeography, placeSynthesis, recentSinceLabel, regionLabel } from '../utils/narrative';
 import { parseAtlasPayload } from './parseAtlas';
 
 describe('parseAtlasPayload schema normalization', () => {
@@ -223,11 +224,11 @@ describe('parseAtlasPayload schema normalization', () => {
     const parsed = parseAtlasPayload(raw);
     expect(parsed).not.toBeNull();
     expect(parsed!.source).toBe('live');
-    expect(parsed!.groups.length).toBe(65);
+    expect(parsed!.groups.length).toBe(266);
     expect(parsed!.places.length).toBeGreaterThanOrEqual(150);
-    expect(parsed!.odFlows.length).toBeGreaterThan(1000);
-    expect(parsed!.collabEdges.length).toBeGreaterThan(500);
-    expect(parsed!.papers.length).toBeGreaterThan(200);
+    expect(parsed!.odFlows.length).toBeGreaterThan(5000);
+    expect(parsed!.collabEdges.length).toBeGreaterThan(4000);
+    expect(parsed!.papers.length).toBeGreaterThan(1000);
     const groupIds = new Set(parsed!.groups.map((g) => g.id));
     for (const g of parsed!.groups) {
       expect(Number.isFinite(g.lat) && Number.isFinite(g.lon)).toBe(true);
@@ -236,6 +237,9 @@ describe('parseAtlasPayload schema normalization', () => {
       expect(Math.abs(g.metrics.momentum3yPct)).toBeLessThan(200);
       expect(g.metrics.openSciencePct).toBeGreaterThanOrEqual(0);
       expect(g.metrics.openSciencePct).toBeLessThanOrEqual(100);
+      expect(g.metrics.collabRatePct).toBeGreaterThanOrEqual(0);
+      expect(g.metrics.collabRatePct).toBeLessThanOrEqual(100);
+      expect(g.domesticSharePct).toBeDefined();
     }
     for (const e of parsed!.collabEdges) {
       expect(groupIds.has(e.sourceGroupId)).toBe(true);
@@ -243,12 +247,20 @@ describe('parseAtlasPayload schema normalization', () => {
     }
     // Demography & Migration must be its own distinct pillar (not collapsed into complex_networks)
     const demoGroups = parsed!.groups.filter((g) => g.dominantPillar === 'demography_migration');
-    expect(demoGroups.length).toBeGreaterThanOrEqual(5);
+    expect(demoGroups.length).toBeGreaterThanOrEqual(15);
+
+    // Middle East & North Africa region must be represented
+    expect(parsed!.groups.some((g) => g.region === 'Middle East & North Africa')).toBe(true);
 
     // Active groups count per place must reflect full odFlows, not truncated top_groups (5)
     const china = parsed!.places.find((p) => p.countryIso3 === 'CHN');
     expect(china).toBeDefined();
-    expect(china!.activeGroupsCount).toBeGreaterThan(20);
+    expect(china!.activeGroupsCount).toBeGreaterThan(50);
+
+    // Yearly sparkline should preserve true preprints from publication_history
+    const ined = parsed!.groups.find((g) => g.id === 'ined-paris');
+    expect(ined).toBeDefined();
+    expect(ined!.yearly.some((y) => y.preprints > 0)).toBe(true);
 
     // No duplicate (groupId, normalizedTitle) entries in extracted papers
     const seenKeys = new Set<string>();
@@ -257,5 +269,106 @@ describe('parseAtlasPayload schema normalization', () => {
       expect(seenKeys.has(k)).toBe(false);
       seenKeys.add(k);
     }
+  });
+
+  it('guards against rate 100x corruption, preserves co-authored papers per group, and aligns domestic/weighted narratives', () => {
+    const payload = {
+      meta: { schema_version: '2.1.0', recent_90d_cutoff: '2026-09-15' },
+      groups: [
+        {
+          group_id: 'g-one',
+          name: 'Group One',
+          short_name: 'Group One',
+          country_code: 'MX',
+          region: 'Latin America',
+          lat: 19.4,
+          lon: -99.1,
+          metrics: {
+            fwci_median: 1.5,
+            top10_share: 0.8,
+            momentum_3y: 5.0,
+            open_science_rate: 72.0,
+            geo_breadth_countries: 2.0,
+            efficiency_per_author: 1.2,
+            collab_centrality: 0.56,
+            domestic_study_share: 100.0
+          },
+          top_papers: [{ id: 'W-SHARED', title: 'Shared flagship study', year: 2025, kind: 'article', fwci: 4.0 }]
+        },
+        {
+          group_id: 'g-two',
+          name: 'Group Two',
+          short_name: 'Group Two',
+          country_code: 'AE',
+          region: 'Middle East & North Africa',
+          lat: 24.5,
+          lon: 54.4,
+          metrics: {
+            fwci_median: 2.1,
+            top10_share: 14.0,
+            momentum_3y: 12.0,
+            open_science_rate: 80.0,
+            geo_breadth_countries: 4.0,
+            efficiency_per_author: 2.4,
+            collab_centrality: 0.96,
+            domestic_study_share: 42.0
+          },
+          top_papers: [{ id: 'W-SHARED', title: 'Shared flagship study', year: 2025, kind: 'article', fwci: 4.0 }]
+        }
+      ],
+      places: {
+        countries: [
+          {
+            iso2: 'MX',
+            iso3: 'MEX',
+            name: 'Mexico',
+            region: 'Latin America & Caribbean',
+            lat: 23.6,
+            lon: -102.5,
+            population: 130_000_000,
+            gdp_usd: 1_800_000_000_000,
+            area_km2: 1_944_000,
+            paper_count: 355,
+            weighted_papers: 275.6,
+            local_papers: 100,
+            local_authorship_share: 28.2,
+            attention_ratio_pop: 0.78,
+            expected_pop: 352.5
+          }
+        ],
+        cities: []
+      },
+      od_flows: {
+        group_to_country: [
+          { origin_group_id: 'g-one', target_country: 'MX', count: 20, is_domestic: true },
+          { origin_group_id: 'g-one', target_country: 'US', count: 7, is_domestic: false }
+        ]
+      }
+    };
+
+    const parsed = parseAtlasPayload(payload);
+    expect(parsed).not.toBeNull();
+    // Sub-1% rates MUST NOT be multiplied by 100!
+    expect(parsed!.groups[0].metrics.collabRatePct).toBe(0.6);
+    expect(parsed!.groups[0].metrics.top10Pct).toBe(0.8);
+    expect(parsed!.groups[1].metrics.collabRatePct).toBe(1.0);
+    // Both collaborating groups keep their shared flagship paper!
+    expect(parsed!.papers.filter((p) => p.groupId === 'g-one')).toHaveLength(1);
+    expect(parsed!.papers.filter((p) => p.groupId === 'g-two')).toHaveLength(1);
+    // Backend domestic_study_share takes precedence over OD mention sums
+    const geo = groupGeography('g-one', parsed!.odFlows, parsed!.groups[0].domesticSharePct);
+    expect(geo.domesticSharePct).toBe(100);
+    // Weighted papers aligns expected vs observed narrative (276 vs ~353, not 355 vs ~353)
+    const synthEn = placeSynthesis(parsed!.places[0], 'population', 'en');
+    expect(synthEn).toContain('276 weighted works against ~353 expected');
+    // EN vs ES ordinals, MENA Spanish label, dynamic cutoff label
+    expect(fmtOrdinal(1, 'en')).toBe('1st');
+    expect(fmtOrdinal(2, 'en')).toBe('2nd');
+    expect(fmtOrdinal(3, 'en')).toBe('3rd');
+    expect(fmtOrdinal(11, 'en')).toBe('11th');
+    expect(fmtOrdinal(3, 'es')).toBe('3.º');
+    expect(regionLabel('Middle East & North Africa', 'es')).toBe('Oriente Medio y Norte de África');
+    expect(recentSinceLabel('en', parsed!.audit.recentSinceIso)).toBe('since 15 Sep 2026');
+    expect(recentSinceLabel('es', parsed!.audit.recentSinceIso)).toBe('desde el 15 sep. 2026');
   });
 });

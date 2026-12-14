@@ -19,9 +19,15 @@ interface GlossaryEntry {
   meaning: string;
 }
 
-function buildGlossary(locale: Locale, atlasMedianFwci: number, groupCount: number): GlossaryEntry[] {
+function buildGlossary(
+  locale: Locale,
+  atlasMedianFwci: number,
+  groupCount: number,
+  recentSinceIso?: string
+): GlossaryEntry[] {
   const es = locale === 'es';
   const med = fmtRatio(atlasMedianFwci, locale);
+  const recentLbl = recentSinceLabel(locale, recentSinceIso);
   return es
     ? [
         {
@@ -70,9 +76,9 @@ function buildGlossary(locale: Locale, atlasMedianFwci: number, groupCount: numb
           meaning: 'De los trabajos sobre un país, qué parte la firman grupos con sede en ese mismo país. Cuando casi todo se escribe desde fuera se habla de «ciencia paracaídas».'
         },
         {
-          term: `Trabajos ${recentSinceLabel(locale)}`,
+          term: `Trabajos ${recentLbl}`,
           example: '45',
-          meaning: 'Trabajos del grupo publicados desde el 1 de septiembre de 2026, la ventana más reciente del corpus.'
+          meaning: `Trabajos del grupo publicados ${recentLbl}, la ventana móvil de los últimos 90 días del corpus.`
         }
       ]
     : [
@@ -122,9 +128,9 @@ function buildGlossary(locale: Locale, atlasMedianFwci: number, groupCount: numb
           meaning: 'Of the works on a country, the share written by groups based in that same country. When nearly all of it comes from abroad it is called “parachute science”.'
         },
         {
-          term: `Works ${recentSinceLabel(locale)}`,
+          term: `Works ${recentLbl}`,
           example: '45',
-          meaning: 'Works by the group published since 1 September 2026, the most recent window in the corpus.'
+          meaning: `Works by the group published ${recentLbl}, the rolling 90-day most recent window in the corpus.`
         }
       ];
 }
@@ -155,7 +161,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({
   const t = COPY[locale];
   const es = locale === 'es';
   const { audit } = data;
-  const glossary = buildGlossary(locale, atlasMedianFwci, data.groups.length);
+  const glossary = buildGlossary(locale, atlasMedianFwci, data.groups.length, audit.recentSinceIso);
   const generated = audit.generatedAt ? audit.generatedAt.slice(0, 10) : '';
 
   const downloadGroupsCsv = () => {

@@ -44,6 +44,7 @@ interface FullDossierDrawerProps {
   papers: PaperRecord[];
   collabCountById: Map<string, number>;
   activeCriterion: GroupCriterionKey;
+  recentSinceIso?: string;
   onClose: () => void;
   onSelectGroup: (id: string) => void;
   onInspectPlace: (id: string) => void;
@@ -174,6 +175,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
   papers,
   collabCountById,
   activeCriterion,
+  recentSinceIso,
   onClose,
   onSelectGroup,
   onInspectPlace,
@@ -194,7 +196,10 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
   const groupMap = useMemo(() => new Map(allGroups.map((g) => [g.id, g])), [allGroups]);
   const placeMap = useMemo(() => new Map(allPlaces.map((p) => [p.id, p])), [allPlaces]);
 
-  const geo = useMemo(() => (group ? groupGeography(group.id, odFlows) : null), [group, odFlows]);
+  const geo = useMemo(
+    () => (group ? groupGeography(group.id, odFlows, group.domesticSharePct) : null),
+    [group, odFlows]
+  );
 
   const groupPartners = useMemo(() => {
     if (!group) return [];
@@ -217,7 +222,15 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
 
   const relevantPapers = useMemo(() => {
     if (!showingPlace && group) return papers.filter((p) => p.groupId === group.id);
-    if (showingPlace && place) return papers.filter((p) => p.studiedPlaceIds.includes(place.id));
+    if (showingPlace && place) {
+      const seen = new Set<string>();
+      return papers.filter((p) => {
+        if (!p.studiedPlaceIds.includes(place.id)) return false;
+        if (seen.has(p.id)) return false;
+        seen.add(p.id);
+        return true;
+      });
+    }
     return [];
   }, [showingPlace, group, place, papers]);
 
@@ -327,7 +340,7 @@ export const FullDossierDrawer: React.FC<FullDossierDrawerProps> = ({
                 </div>
                 <div className="figure-cell">
                   <dd className="num">{fmtNum(group.monthlyPapers, locale)}</dd>
-                  <dt>{recentSinceLabel(locale)}</dt>
+                  <dt>{recentSinceLabel(locale, recentSinceIso)}</dt>
                 </div>
               </dl>
 

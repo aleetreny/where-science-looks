@@ -14,11 +14,11 @@ The atlas has three views, all driven by one rotary dial on the left.
 
 | View | Question it answers |
 |---|---|
-| **Groups** | Which countries does each of 65 research groups study, and who does it write with? |
+| **Groups** | Which countries does each of 266 research groups study, and who does it write with? |
 | **Places** | Which countries get more or less research attention than their population, economy or area would suggest, and is that research written from inside or from abroad? |
 | **Publications** | How much does each group, or the research on each country, publish month by month and year by year, and how has that changed? |
 
-Every figure comes from 45,683 works (42,051 peer-reviewed articles and 3,632 preprints) published from 2018 to 2026 and indexed in [OpenAlex](https://openalex.org/).
+Every figure comes from 75,222 canonical works (69,215 peer-reviewed articles and 6,007 standalone preprints) published from 2018 to 2026 and indexed in [OpenAlex](https://openalex.org/).
 
 <p>
   <img src="docs/groups.png" alt="The Groups view: countries a research group studies" width="49%">
@@ -27,8 +27,8 @@ Every figure comes from 45,683 works (42,051 peer-reviewed articles and 3,632 pr
 
 ## How it is built
 
-- **Groups.** 65 verified groups. 13 independent institutes are matched by their [ROR](https://ror.org/) identifier. 52 university labs are matched by affiliation patterns scoped to their parent university and by 353 verified principal investigators.
-- **Places.** Study locations are read from each paper's title and abstract, never from author affiliations. A manual audit of 100 papers puts precision at 96.5 %. Attention is compared with World Bank population, GDP and land area.
+- **Groups.** 266 verified groups across 7 world regions. 42 independent institutes are matched by their [ROR](https://ror.org/) identifier. 224 university labs are matched by affiliation patterns scoped to their parent university and by 1,507 verified principal investigators (1,506 institution-verified).
+- **Places.** Study locations are read from each paper's title and abstract, never from author affiliations. A stratified 100-paper audit puts the precision upper bound at 94.1 %. Attention is compared with World Bank population, GDP and land area.
 - **Metrics.** Groups are compared on seven separate criteria, never one combined score: field-weighted citation impact, share in the most-cited 10 %, recent growth, open access, geographic spread, output per author and collaboration.
 - **Updates.** A [GitHub Actions workflow](.github/workflows/deploy-pages.yml) refreshes the data on the 2nd of every month and redeploys the site.
 

@@ -56,7 +56,10 @@ export const FocalPlate: React.FC<FocalPlateProps> = ({
   const groupMap = useMemo(() => new Map(allGroups.map((g) => [g.id, g])), [allGroups]);
   const placeMap = useMemo(() => new Map(allPlaces.map((p) => [p.id, p])), [allPlaces]);
 
-  const geo = useMemo(() => (group ? groupGeography(group.id, odFlows) : null), [group, odFlows]);
+  const geo = useMemo(
+    () => (group ? groupGeography(group.id, odFlows, group.domesticSharePct) : null),
+    [group, odFlows]
+  );
 
   const placeFlows = useMemo(() => {
     if (!place) return [];

@@ -339,7 +339,7 @@ CURATED_CITY_SPECS: list[dict[str, Any]] = [
     {"name": "Honolulu", "country": "US", "match_geoname": "Honolulu", "aliases": ["Honolulu"]},
     {"name": "Cambridge (MA)", "country": "US", "match_geoname": "Cambridge", "aliases": ["Cambridge, MA", "Cambridge, Massachusetts"]},
     # Canada
-    {"name": "Toronto", "country": "CA", "match_geoname": "Toronto", "aliases": ["Toronto", "Greater Toronto Area", "Greater Toronto", "GTA"]},
+    {"name": "Toronto", "country": "CA", "match_geoname": "Toronto", "aliases": ["Toronto", "Greater Toronto Area", "Greater Toronto"]},
     {"name": "Montreal", "country": "CA", "match_geoname": "Montreal", "aliases": ["Montreal", "Montréal", "Greater Montreal"]},
     {"name": "Vancouver", "country": "CA", "match_geoname": "Vancouver", "aliases": ["Vancouver", "Metro Vancouver", "Greater Vancouver"]},
     {"name": "Ottawa", "country": "CA", "match_geoname": "Ottawa", "aliases": ["Ottawa", "Ottawa-Gatineau"]},
@@ -466,7 +466,7 @@ CURATED_CITY_SPECS: list[dict[str, Any]] = [
     {"name": "Beijing", "country": "CN", "match_geoname": "Beijing", "aliases": ["Beijing", "Peking"]},
     {"name": "Shanghai", "country": "CN", "match_geoname": "Shanghai", "aliases": ["Shanghai"]},
     {"name": "Shenzhen", "country": "CN", "match_geoname": "Shenzhen", "aliases": ["Shenzhen"]},
-    {"name": "Guangzhou", "country": "CN", "match_geoname": "Guangzhou", "aliases": ["Guangzhou", "Canton"]},
+    {"name": "Guangzhou", "country": "CN", "match_geoname": "Guangzhou", "aliases": ["Guangzhou"]},
     {"name": "Chengdu", "country": "CN", "match_geoname": "Chengdu", "aliases": ["Chengdu"]},
     {"name": "Wuhan", "country": "CN", "match_geoname": "Wuhan", "aliases": ["Wuhan"]},
     {"name": "Nanjing", "country": "CN", "match_geoname": "Nanjing", "aliases": ["Nanjing"]},
@@ -512,7 +512,7 @@ CURATED_CITY_SPECS: list[dict[str, Any]] = [
     {"name": "Yangon", "country": "MM", "match_geoname": "Yangon", "aliases": ["Yangon", "Rangoon"]},
     # South Asia
     {"name": "Mumbai", "country": "IN", "match_geoname": "Mumbai", "aliases": ["Mumbai", "Bombay", "Greater Mumbai"]},
-    {"name": "Delhi", "country": "IN", "match_geoname": "Delhi", "aliases": ["Delhi", "New Delhi", "Delhi NCR", "National Capital Region"]},
+    {"name": "Delhi", "country": "IN", "match_geoname": "Delhi", "aliases": ["Delhi", "New Delhi", "Delhi NCR", "National Capital Region of India"]},
     {"name": "Bengaluru", "country": "IN", "match_geoname": "Bengaluru", "aliases": ["Bengaluru", "Bangalore"]},
     {"name": "Hyderabad", "country": "IN", "match_geoname": "Hyderabad", "aliases": ["Hyderabad"]},
     {"name": "Chennai", "country": "IN", "match_geoname": "Chennai", "aliases": ["Chennai", "Madras"]},
@@ -913,6 +913,9 @@ def build_disambiguation_rules() -> dict[str, Any]:
             # Common non-geo idioms/nouns
             "Guinea pig",
             "guinea pigs",
+            "Guinea savannah",
+            "Guinea savanna",
+            "Vermont Oxford Network",
             "Indian Ocean",
             "Persian Gulf",
             "English Channel",
@@ -1363,6 +1366,8 @@ def build_countries_table(
             fb = city_fallback_coords.get(iso2)
             if fb:
                 lat, lon = fb
+            elif iso2 == "JG":
+                lat, lon = 49.3723, -2.3644
             else:
                 lat, lon = 0.0, 0.0
         lat = round(float(lat), 4)

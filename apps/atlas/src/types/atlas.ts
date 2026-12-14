@@ -87,6 +87,8 @@ export interface ResearchGroup {
   activePis: number;
   monthlyPapers: number;
   monthlyDeltaPct: number;
+  /** Backend share (0–100) of geo-tagged papers by this group that study its own country */
+  domesticSharePct?: number;
   dominantPillar: ThematicPillarId;
   metrics: GroupMetrics;
   percentiles: GroupPercentiles;
@@ -110,6 +112,8 @@ export interface StudiedPlace {
   gdpB: number; // USD billions
   areaKm2: number; // thousands km2
   papersStudied: number;
+  /** Fractionalized paper count (1/k per paper studying k countries), aligned with expectedPop/Gdp/Area */
+  weightedPapers?: number;
   localPapers: number;
   externalPapers: number;
   localSharePct: number; // 0-100
@@ -180,6 +184,7 @@ export interface MonthlyPulseData {
 export interface AuditMetadata {
   generatedAt: string;
   windowLabel: string;
+  recentSinceIso?: string;
   corpusArticles: number;
   corpusPreprints: number;
   geoparsingPrecision: number; // 0-1

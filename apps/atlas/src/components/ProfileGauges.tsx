@@ -7,7 +7,7 @@ import type {
   ResearchGroup,
   StudiedPlace
 } from '../types/atlas';
-import { fmtNum, fmtPct, fmtRatio, fmtSigned, rankAmong } from '../utils/narrative';
+import { fmtNum, fmtOrdinal, fmtPct, fmtRatio, fmtSigned, rankAmong } from '../utils/narrative';
 
 interface GaugeSpec {
   key: string;
@@ -24,7 +24,7 @@ interface GaugeSpec {
   flag?: boolean;
 }
 
-const GaugeRow: React.FC<{ bar: GaugeSpec; showRank: boolean }> = ({ bar, showRank }) => {
+const GaugeRow: React.FC<{ bar: GaugeSpec; showRank: boolean; locale: Locale }> = ({ bar, showRank, locale }) => {
   const pos = Math.min(100, Math.max(1.5, bar.barPct));
   return (
     <li
@@ -38,7 +38,7 @@ const GaugeRow: React.FC<{ bar: GaugeSpec; showRank: boolean }> = ({ bar, showRa
         <span className="gauge-tick" style={{ transform: `translateX(${pos}%)` }} />
       </span>
       <span className="gauge-value num">{bar.valueText}</span>
-      {showRank && <span className="gauge-pct num">{bar.rank !== undefined ? `${bar.rank}.º` : ''}</span>}
+      {showRank && <span className="gauge-pct num">{bar.rank !== undefined ? fmtOrdinal(bar.rank, locale) : ''}</span>}
     </li>
   );
 };
@@ -160,7 +160,7 @@ export const GroupGauges: React.FC<GroupGaugesProps> = ({
       </div>
       <ol className="gauge-list">
         {bars.map((bar) => (
-          <GaugeRow key={bar.key} bar={bar} showRank />
+          <GaugeRow key={bar.key} bar={bar} showRank locale={locale} />
         ))}
       </ol>
       <p className="gauge-footnote">
@@ -188,6 +188,10 @@ export const PlaceGauges: React.FC<PlaceGaugesProps> = ({ place, denominator, lo
   const es = locale === 'es';
   const hasPapers = place.papersStudied > 0;
 
+  const obsWeighted = place.weightedPapers ?? place.papersStudied;
+  const hasWeighted = place.weightedPapers !== undefined && Math.abs(place.weightedPapers - place.papersStudied) >= 0.5;
+  const obsFmt = obsWeighted < 10 && hasWeighted ? fmtNum(obsWeighted, locale, 1) : fmtNum(Math.round(obsWeighted), locale);
+
   const ratioRow = (
     key: 'population' | 'gdp' | 'area',
     label: string,
@@ -199,8 +203,8 @@ export const PlaceGauges: React.FC<PlaceGaugesProps> = ({ place, denominator, lo
     hint:
       expected !== undefined
         ? es
-          ? `Le corresponderían ~${fmtNum(expected, locale, expected < 10 ? 1 : 0)} trabajos; tiene ${fmtNum(place.papersStudied, locale)}.`
-          : `It would get ~${fmtNum(expected, locale, expected < 10 ? 1 : 0)} works; it has ${fmtNum(place.papersStudied, locale)}.`
+          ? `Le corresponderían ~${fmtNum(expected, locale, expected < 10 ? 1 : 0)} trabajos; suma ${obsFmt}${hasWeighted ? ' trabajos equivalentes' : ''} (${fmtNum(place.papersStudied, locale)} menciones).`
+          : `It would get ~${fmtNum(expected, locale, expected < 10 ? 1 : 0)} works; it has ${obsFmt}${hasWeighted ? ' weighted works' : ''} (${fmtNum(place.papersStudied, locale)} total mentions).`
         : undefined,
     valueText: hasPapers ? fmtRatio(ratio, locale) : '—',
     barPct: hasPapers ? logPos(ratio) : 0,
@@ -231,7 +235,7 @@ export const PlaceGauges: React.FC<PlaceGaugesProps> = ({ place, denominator, lo
     <>
       <ol className="gauge-list">
         {bars.map((bar) => (
-          <GaugeRow key={bar.key} bar={bar} showRank={false} />
+          <GaugeRow key={bar.key} bar={bar} showRank={false} locale={locale} />
         ))}
       </ol>
       <p className="gauge-footnote">

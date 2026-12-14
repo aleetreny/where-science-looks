@@ -48,8 +48,8 @@ BOILERPLATE_PATTERNS = [
     re.compile(r"\bPublished by [A-Z][A-Za-z0-9\s,&\.\-]{2,80}\.?.*$"),
     re.compile(r"\bThis (?:work|research|study) was (?:supported|funded) by\b.*$", re.IGNORECASE),
     re.compile(r"\bsponsored by the [A-Z][A-Za-z0-9\s,&\(\)\-]{2,120}", re.IGNORECASE),
-    # Strip pasted author-affiliation headers preceding literal 'ABSTRACT' (including 'ABSTRACTText')
-    re.compile(r"^.{0,900}?(?:University|Institute|Department|School|College|@).{0,500}?\bABSTRACT(?=\b|[A-Z])"),
+    # Strip pasted author-affiliation headers preceding literal 'ABSTRACT' (including glued 'email@orgABSTRACTThe')
+    re.compile(r"^.{0,900}?(?:University|Institute|Department|School|College|@).{0,500}?(?:^|[\s.;:a-z0-9])ABSTRACT(?=\b|[A-Z])"),
     # Strip pasted affiliation blocks with leading letter markers (e.g. "b Department of Economics, ..., UK.")
     re.compile(
         r"(?:^|\.\s*|\b[a-f]\s+)(?:Department|School|Faculty|Institute|Center|Centre|College|Laboratory)\s+"
@@ -204,7 +204,6 @@ class GeoParser:
         self.countries_by_iso2 = {c["iso2"]: c for c in self.countries}
         self.cities_by_id = {c["city_id"]: c for c in self.cities}
 
-        self.strict_case_set = set(self.rules.get("strict_case_tokens", []))
         self.context_required_set = set(self.rules.get("context_required_tokens", []))
         self.never_standalone_set = set(self.rules.get("never_standalone", []))
         self.homonyms: dict[str, dict[str, Any]] = self.rules.get("homonym_disambiguation", {})
@@ -308,8 +307,8 @@ class GeoParser:
                 alias = alias.strip()
                 if not alias or len(alias) < 2:
                     continue
-                # Skip ultra-short ambiguous country names like "Man" or "US" standalone (keep U.S./USA/US cities)
-                if alias in {"US", "UK"} and alias not in {"UK"}:
+                # Skip standalone "US" (keep U.S./USA/US cities); "UK" is kept with strict-case context rules
+                if alias == "US":
                     continue
                 self._register_alias(
                     GazetteerEntry(
@@ -342,9 +341,7 @@ class GeoParser:
         # Careful word boundaries for tokens ending in "." (e.g., "U.S.", "U.S.A.", "Washington, D.C.")
         parts: list[str] = []
         for a in sorted_aliases:
-            esc = re.escape(a)
-            right_bound = r"(?!\w)" if a.endswith(".") else r"(?!\w)"
-            parts.append(esc + right_bound)
+            parts.append(re.escape(a) + r"(?!\w)")
         self.master_re = re.compile(r"(?<!\w)(?:" + "|".join(parts) + r")")
 
     def _has_any_cue(self, text: str, cues: list[str]) -> bool:
@@ -421,8 +418,11 @@ class GeoParser:
         tight_right = raw_text[end : min(len(raw_text), end + 28)]
         tight_window = f"{tight_left} {tight_right}"
 
-        # Reject surname/citation pattern like "Jordan (2021)" or "Jordan et al." or "A. Jordan"
-        if re.search(r"^\s*(?:et\s+al\.|\(\d{4}\)|and\s+[A-Z][a-z]+\s*\(\d{4}\))", tight_right):
+        # Reject surname/citation pattern like "Jordan (2021)", "Jordan et al.",
+        # "Ford, Kempson and England 1996", or "A. Jordan" (without blocking "India 2011" / "London 2012")
+        if re.search(r"^\s*(?:et\s+al\.|\(\d{4}\)|and\s+[A-Z][a-z]+\s*\(?\d{4}\)?)", tight_right):
+            return False
+        if re.search(r"\band\s+$", tight_left) and re.search(r"^\s*,?\s*(?:19|20)\d{2}\b", tight_right):
             return False
         if re.search(r"\b[A-Z]\.\s*$", tight_left):
             return False

@@ -232,11 +232,16 @@ export const MonthlyPulse: React.FC<MonthlyPulseProps> = ({
   const scopedPlace = scope.kind === 'place' ? placeMap.get(scope.placeId) : undefined;
 
   const filteredPapers = useMemo(() => {
+    const seenIds = scope.kind === 'group' ? null : new Set<string>();
     return papers.filter((p) => {
       if (selectedMonth !== 'all' && !p.date.startsWith(selectedMonth)) return false;
       if (paperTypeFilter !== 'all' && p.kind !== paperTypeFilter) return false;
       if (scope.kind === 'group' && p.groupId !== selectedGroupId) return false;
       if (scope.kind === 'place' && !p.studiedPlaceIds.includes(scope.placeId)) return false;
+      if (seenIds) {
+        if (seenIds.has(p.id)) return false;
+        seenIds.add(p.id);
+      }
       return true;
     });
   }, [papers, selectedMonth, paperTypeFilter, scope, selectedGroupId]);

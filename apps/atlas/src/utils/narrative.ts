@@ -62,6 +62,7 @@ const REGION_ES: Record<string, string> = {
   'East Asia & Pacific': 'Asia oriental y Pacífico',
   'Europe & Central Asia': 'Europa y Asia central',
   'Latin America & Caribbean': 'América Latina y Caribe',
+  'Middle East & North Africa': 'Oriente Medio y Norte de África',
   'Middle East, North Africa, Afghanistan & Pakistan':
     'Oriente Medio, Norte de África, Afganistán y Pakistán',
   'South Asia': 'Asia meridional',
@@ -104,17 +105,43 @@ export interface GroupGeography {
   countriesCount: number;
 }
 
-export function groupGeography(groupId: string, odFlows: OdFlow[]): GroupGeography {
+export function fmtOrdinal(rank: number, locale: Locale): string {
+  if (locale === 'es') return `${rank}.º`;
+  const mod100 = rank % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${rank}th`;
+  switch (rank % 10) {
+    case 1:
+      return `${rank}st`;
+    case 2:
+      return `${rank}nd`;
+    case 3:
+      return `${rank}rd`;
+    default:
+      return `${rank}th`;
+  }
+}
+
+export function groupGeography(
+  groupId: string,
+  odFlows: OdFlow[],
+  backendDomesticSharePct?: number
+): GroupGeography {
   const flows = odFlows
     .filter((f) => f.groupId === groupId)
     .sort((a, b) => b.papers - a.papers);
   const totalGeoPapers = flows.reduce((acc, f) => acc + f.papers, 0);
   const domesticPapers = flows.filter((f) => f.isLocal).reduce((acc, f) => acc + f.papers, 0);
+  const domesticSharePct =
+    backendDomesticSharePct !== undefined && Number.isFinite(backendDomesticSharePct)
+      ? backendDomesticSharePct
+      : totalGeoPapers > 0
+        ? (domesticPapers / totalGeoPapers) * 100
+        : 0;
   return {
     flows,
     totalGeoPapers,
     domesticPapers,
-    domesticSharePct: totalGeoPapers > 0 ? (domesticPapers / totalGeoPapers) * 100 : 0,
+    domesticSharePct,
     countriesCount: flows.length
   };
 }
@@ -204,13 +231,24 @@ function attentionFor(place: StudiedPlace, d: Exclude<PlaceDenominator, 'localSh
   return { ratio: place.attentionPerPop, expected: place.expectedPop };
 }
 
-/** "le corresponderían ~112; tiene 2" style counterfactual clause. */
-function expectedClause(papers: number, expected: number | undefined, locale: Locale): string {
+/** "le corresponderían ~112; tiene 2" style counterfactual clause (uses fractional weighted papers aligned with expected). */
+function expectedClause(
+  observedWeighted: number,
+  expected: number | undefined,
+  locale: Locale,
+  isWeighted: boolean
+): string {
   if (expected === undefined || expected <= 0) return '';
   const exp = expected < 10 ? fmtNum(expected, locale, 1) : fmtNum(expected, locale);
+  const obs = observedWeighted < 10 && isWeighted ? fmtNum(observedWeighted, locale, 1) : fmtNum(Math.round(observedWeighted), locale);
+  if (isWeighted) {
+    return locale === 'es'
+      ? `: ${obs} trabajos equivalentes frente a ~${exp} esperados`
+      : `: ${obs} weighted works against ~${exp} expected`;
+  }
   return locale === 'es'
-    ? `: ${fmtNum(papers, locale)} trabajos frente a ~${exp} esperados`
-    : `: ${fmtNum(papers, locale)} works against ~${exp} expected`;
+    ? `: ${obs} trabajos frente a ~${exp} esperados`
+    : `: ${obs} works against ~${exp} expected`;
 }
 
 /**
@@ -234,7 +272,9 @@ export function placeSynthesis(
   const d = denominator === 'localShare' ? 'population' : denominator;
   const { ratio, expected } = attentionFor(place, d);
   const phrase = DENOM_PHRASE[d][locale];
-  const counter = expectedClause(place.papersStudied, expected, locale);
+  const hasWeighted = place.weightedPapers !== undefined && Math.abs(place.weightedPapers - place.papersStudied) >= 0.5;
+  const obsForExpected = place.weightedPapers ?? place.papersStudied;
+  const counter = expectedClause(obsForExpected, expected, locale, hasWeighted);
 
   let attention: string;
   if (ratio < 0.95) {
@@ -287,11 +327,23 @@ export function attentionShort(ratio: number, locale: Locale): string {
   return locale === 'es' ? 'en paridad' : 'at parity';
 }
 
-/** The pipeline counts a group's "recent" works from this date (atlas_pipeline/04, recent_90d_count). */
+/** The pipeline counts a group's "recent" works from this rolling 90-day cutoff (atlas_pipeline/04). */
 export const RECENT_SINCE_ISO = '2026-09-01';
 
-export function recentSinceLabel(locale: Locale): string {
-  return locale === 'es' ? 'desde el 1 sep. 2026' : 'since 1 Sep 2026';
+const SHORT_MONTHS_ES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'];
+const SHORT_MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function recentSinceLabel(locale: Locale, cutoffIso: string = RECENT_SINCE_ISO): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(cutoffIso || RECENT_SINCE_ISO);
+  if (!m) {
+    return locale === 'es' ? 'desde el 1 sep. 2026' : 'since 1 Sep 2026';
+  }
+  const yr = m[1];
+  const mo = Math.max(0, Math.min(11, Number(m[2]) - 1));
+  const day = Number(m[3]);
+  return locale === 'es'
+    ? `desde el ${day} ${SHORT_MONTHS_ES[mo]} ${yr}`
+    : `since ${day} ${SHORT_MONTHS_EN[mo]} ${yr}`;
 }
 
 /** Spanish country name from ISO3 when the place record is absent; English fallback. */
@@ -483,6 +535,13 @@ export function placeOneLiner(
     gdp: { es: 'por su economía', en: 'for its economy' },
     area: { es: 'por su tamaño', en: 'for its size' }
   }[denominator][locale];
+  const obsForExpected = place.weightedPapers ?? place.papersStudied;
+  const hasWeighted = place.weightedPapers !== undefined && Math.abs(place.weightedPapers - place.papersStudied) >= 0.5;
+  const obsLabel = hasWeighted
+    ? obsForExpected < 10
+      ? fmtNum(obsForExpected, locale, 1)
+      : fmtNum(Math.round(obsForExpected), locale)
+    : papers;
   const exp =
     expected !== undefined && expected > 0
       ? expected < 10
@@ -491,8 +550,8 @@ export function placeOneLiner(
       : null;
   const vs = exp
     ? es
-      ? ` (${papers} trabajos frente a ~${exp})`
-      : ` (${papers} works against ~${exp})`
+      ? ` (${obsLabel}${hasWeighted ? ' eq.' : ''} trabajos frente a ~${exp})`
+      : ` (${obsLabel}${hasWeighted ? ' weighted' : ''} works against ~${exp})`
     : '';
 
   if (ratio < 0.95) {

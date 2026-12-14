@@ -30,12 +30,19 @@ import math
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from scipy.stats import rankdata
+
+from atlas_pipeline import (
+    classify_work_kind as shared_classify_work_kind,
+    compile_group_matchers,
+    match_authorship_to_group,
+    strip_openalex_prefix,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -202,6 +209,37 @@ THEME_TAXONOMY_RULES: list[tuple[str, tuple[str, ...]]] = [
     ),
 ]
 
+
+def _compile_theme_regex(keywords: tuple[str, ...]) -> re.Pattern[str]:
+    """Compile word-boundary-safe regex for theme keywords.
+
+    Prefix stems (e.g. 'demograph', 'commut', 'cartograph', 'disparit', 'bike-shar', 'ride-sourc')
+    anchor at word start (`\\b<stem>`); complete words and short ambiguous tokens ('gis', 'rent',
+    'aging', 'physics', 'cycling', 'lidar', 'metro', 'transit', 'trade', 'wage', 'crime', 'slum')
+    anchor on both word boundaries so 'gis' never matches 'logistics' and 'rent' never matches 'parental'.
+    """
+    prefix_stems = {"demograph", "commut", "cartograph", "disparit", "bike-shar", "ride-sourc"}
+    parts: list[str] = []
+    for kw in keywords:
+        esc = re.escape(kw)
+        if kw in prefix_stems:
+            parts.append(rf"\b{esc}")
+        elif kw == "rent":
+            parts.append(r"\brent(?:s|al|als|ing)?\b")
+        elif kw == "transport":
+            parts.append(r"\btransport\w*\b")
+        elif kw in {"flood", "wildfire", "earthquake", "hurricane", "cyclone", "disaster", "hazard", "drought", "slum", "wage", "mortgage", "pedestrian", "bicycle", "railway", "subway", "epidemic", "pandemic", "immigrant", "refugee", "diaspora"}:
+            parts.append(rf"\b{esc}s?\b")
+        else:
+            parts.append(rf"\b{esc}\b")
+    return re.compile("|".join(parts), re.IGNORECASE)
+
+
+COMPILED_THEME_RULES: list[tuple[str, re.Pattern[str]]] = [
+    (theme_id, _compile_theme_regex(keywords))
+    for theme_id, keywords in THEME_TAXONOMY_RULES
+]
+
 CRITERIA_METADATA: list[dict[str, Any]] = [
     {
         "id": "fwci_median",
@@ -353,47 +391,8 @@ FWCI_MAX_MATURE_YEAR = 2025  # Exclude immature 2026 citation year from FWCI & P
 
 
 def classify_work_kind(work: dict[str, Any]) -> str:
-    """Return 'preprint', 'article', or 'other'.
-
-    Harmonized with Step 2 (`02_download_corpus.py`):
-      - Explicit `type == 'preprint'` -> 'preprint'
-      - Verified journal source (`source.type == 'journal'`) -> 'article' (even if OpenAlex
-        retained a legacy SSRN/arXiv DOI)
-      - Repository deposits (`source.type == 'repository'`, e.g. HAL, KNAW, Zenodo, Figshare,
-        arXiv, SocArXiv, OSF, RePEc — excluding peer-reviewed DOAJ/DROPS) -> 'preprint'
-      - Preprint-server DOIs when source is not a journal -> 'preprint'
-      - Remaining `article` / `review` -> 'article'
-    """
-    wtype = (work.get("type") or "").lower().strip()
-    doi = (work.get("doi") or "").lower()
-    pl = work.get("primary_location") or {}
-    source = pl.get("source") or {}
-    source_name = (source.get("display_name") or "").strip()
-    source_name_l = source_name.lower()
-    source_type = (source.get("type") or "").lower()
-
-    if wtype == "preprint":
-        return "preprint"
-    if source_type == "journal":
-        return "article"
-    if source_type == "repository":
-        # DOAJ (journal directory) and DROPS (Dagstuhl peer-reviewed conference proceedings)
-        # are peer-reviewed venues; institutional/preprint repositories are unrefereed deposits.
-        if "doaj" in source_name_l or "drops" in source_name_l:
-            return "article"
-        return "preprint"
-    if (
-        "10.48550/arxiv" in doi
-        or "10.31235/osf.io" in doi
-        or "10.2139/ssrn" in doi
-        or "10.1101/" in doi
-    ):
-        return "preprint"
-    if PREPRINT_HOSTS_RE.search(source_name):
-        return "preprint"
-    if wtype in {"article", "review"}:
-        return "article"
-    return "other"
+    """Delegate to the canonical shared classifier in atlas_pipeline/__init__.py."""
+    return shared_classify_work_kind(work)
 
 
 def extract_work_groups(
@@ -498,8 +497,8 @@ def classify_theme(work: dict[str, Any]) -> tuple[str, str, bool]:
     ).lower()
 
     if pt_text:
-        for theme_id, keywords in THEME_TAXONOMY_RULES:
-            if any(kw in pt_text for kw in keywords):
+        for theme_id, rx in COMPILED_THEME_RULES:
+            if rx.search(pt_text):
                 return theme_id, "primary_topic", has_pt
 
     # Check all OpenAlex topics (top 3 topics)
@@ -519,15 +518,15 @@ def classify_theme(work: dict[str, Any]) -> tuple[str, str, bool]:
         )
     ).lower()
     if topics_text:
-        for theme_id, keywords in THEME_TAXONOMY_RULES:
-            if any(kw in topics_text for kw in keywords):
+        for theme_id, rx in COMPILED_THEME_RULES:
+            if rx.search(topics_text):
                 return theme_id, "secondary_topics", has_pt
 
     # Fallback: title text
     title_l = (work.get("title") or "").lower()
     if title_l:
-        for theme_id, keywords in THEME_TAXONOMY_RULES:
-            if any(kw in title_l for kw in keywords):
+        for theme_id, rx in COMPILED_THEME_RULES:
+            if rx.search(title_l):
                 return theme_id, "title_fallback", has_pt
 
     # Broad field fallback
@@ -591,52 +590,28 @@ def extract_author_countries(work: dict[str, Any]) -> set[str]:
 
 def compute_fractional_group_credit(
     work: dict[str, Any],
-    group_id: str,
-    group_spec: dict[str, Any],
+    group_matcher: dict[str, Any],
     n_matched_groups: int,
 ) -> tuple[float, set[str]]:
-    """Compute Leiden-style fractional credit for group_id on work and return matched author IDs."""
+    """Compute Leiden-style fractional credit for a group on work using the exact Step-2 matcher."""
     authorships = work.get("authorships") or []
     n_authors = len(authorships)
     if n_authors == 0:
         return 1.0 / max(1, n_matched_groups), set()
 
-    pi_ids = {a.get("author_id") for a in group_spec.get("verified_authors") or [] if a.get("author_id")}
-    standalone_inst = group_spec.get("openalex_inst_id")
-    parent_inst = group_spec.get("parent_inst_id")
-    strong_pats = [p.lower() for p in (group_spec.get("strong_patterns") or []) if p]
-    parent_pats = [p.lower() for p in (group_spec.get("parent_scoped_patterns") or []) if p]
-
     matched_author_indices = 0
     matched_aids: set[str] = set()
 
     for au in authorships:
-        aid = ((au.get("author") or {}).get("id") or "").rsplit("/", 1)[-1]
+        aid = strip_openalex_prefix((au.get("author") or {}).get("id"))
         inst_ids = {
-            (inst.get("id") or "").rsplit("/", 1)[-1]
+            strip_openalex_prefix(inst.get("id"))
             for inst in (au.get("institutions") or [])
             if inst.get("id")
         }
-        aff_str = " | ".join(s.lower() for s in (au.get("raw_affiliation_strings") or []) if s)
-
-        is_univ = group_spec.get("entity_type") != "standalone_institute" and bool(parent_inst)
-        inst_name_norm = normalize_title(group_spec.get("institution_name"))
-        has_parent = (
-            (bool(parent_inst) and parent_inst in inst_ids)
-            or (bool(standalone_inst) and standalone_inst in inst_ids)
-            or (bool(aff_str) and bool(inst_name_norm) and inst_name_norm in normalize_title(aff_str))
-        )
-        hit = False
-        if aid and aid in pi_ids and (has_parent or len(inst_ids) == 0):
-            hit = True
-        elif standalone_inst and standalone_inst in inst_ids:
-            hit = True
-        elif ((not is_univ) or (parent_inst in inst_ids)) and any(p in aff_str for p in strong_pats):
-            hit = True
-        elif parent_inst and parent_inst in inst_ids and any(p in aff_str for p in parent_pats):
-            hit = True
-
-        if hit:
+        raw_joined = " | ".join(s for s in (au.get("raw_affiliation_strings") or []) if s)
+        methods = match_authorship_to_group(aid, inst_ids, raw_joined, group_matcher, relevant=True)
+        if methods:
             matched_author_indices += 1
             if aid:
                 matched_aids.add(aid)
@@ -783,6 +758,7 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     registry_groups: list[dict[str, Any]] = registry.get("groups", [])
     groups_by_id = {g["group_id"]: g for g in registry_groups}
+    matchers_by_id = {m["group_id"]: m for m in compile_group_matchers(registry_groups)}
 
     countries_ref: list[dict[str, Any]] = json.loads(
         (geo_ref_dir / "countries.json").read_text(encoding="utf-8")
@@ -861,11 +837,13 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     max_pub_date = max(pub_dates) if pub_dates else "2026-12-01"
     min_pub_date = min(pub_dates) if pub_dates else "2018-01-01"
 
-    # Compute exact year exposure for 2024-2026 window
+    today_utc_dt = datetime.now(UTC).replace(tzinfo=None)
+    # Compute exact year exposure for 2024-2026 window (clamped to today so future issue dates never overstate exposure)
     try:
-        max_dt = datetime.strptime(max_pub_date[:10], "%Y-%m-%d")
+        max_dt = min(datetime.strptime(max_pub_date[:10], "%Y-%m-%d"), today_utc_dt)
         recent_years = max(0.25, (max_dt - datetime(2024, 1, 1)).days / 365.25)
     except ValueError:
+        max_dt = today_utc_dt
         recent_years = 2.5
     prior_years = 3.0  # 2021-01-01 to 2023-12-31
 
@@ -914,6 +892,7 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     group_attr_method_counts: dict[str, Counter[str]] = defaultdict(Counter)
     edge_shared: Counter[tuple[str, str]] = Counter()
     edge_themes: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
+    intergroup_work_ids_by_group: dict[str, set[str]] = defaultdict(set)
 
     # Places & OD accumulators
     country_paper_count: Counter[str] = Counter()
@@ -964,8 +943,10 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
             for meth in w["_group_methods"].get(gid, []):
                 group_attr_method_counts[gid][meth] += 1
 
-        # Inter-group collaboration edges
+        # Inter-group collaboration edges & distinct multi-group work IDs
         if len(gids) >= 2:
+            for gid in gids:
+                intergroup_work_ids_by_group[gid].add(w["id"])
             for i in range(len(gids)):
                 for j in range(i + 1, len(gids)):
                     pair = (gids[i], gids[j]) if gids[i] < gids[j] else (gids[j], gids[i])
@@ -1054,14 +1035,17 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     active_group_ids = [g["group_id"] for g in registry_groups if len(group_works.get(g["group_id"], [])) > 0]
     n_active_groups = max(1, len(active_group_ids))
 
-    # Precompute collaboration partners per group
+    # Precompute collaboration partners per group (and distinct multi-group papers!)
     partners_by_group: dict[str, set[str]] = defaultdict(set)
-    intergroup_papers_by_group: Counter[str] = Counter()
-    for (g1, g2), cnt in edge_shared.items():
+    for (g1, g2) in edge_shared:
         partners_by_group[g1].add(g2)
         partners_by_group[g2].add(g1)
-        intergroup_papers_by_group[g1] += cnt
-        intergroup_papers_by_group[g2] += cnt
+    intergroup_papers_by_group: dict[str, int] = {
+        gid: len(wids) for gid, wids in intergroup_work_ids_by_group.items()
+    }
+
+    # Dynamic 90-day cutoff relative to effective max_dt (clamped to today, fixing hardcoded "2026-09-01")
+    recent_90d_cutoff = (max_dt - timedelta(days=90)).strftime("%Y-%m-%d")
 
     eb_k = 6.0  # Empirical Bayes shrinkage prior strength (annualized papers)
     group_profiles: list[dict[str, Any]] = []
@@ -1150,9 +1134,10 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         frac_works = 0.0
         frac_fwci_sum = 0.0
         matched_author_ids: set[str] = set()
+        g_matcher = matchers_by_id[gid]
         for w in gworks:
             n_g = max(1, len([x for x in w["_group_ids"] if x in groups_by_id]))
-            frac, aids = compute_fractional_group_credit(w, gid, g, n_g)
+            frac, aids = compute_fractional_group_credit(w, g_matcher, n_g)
             frac_works += frac
             matched_author_ids.update(aids)
             yr = w.get("publication_year")
@@ -1256,7 +1241,7 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         )[:6]
         recent_papers_group = [_paper_meta(w) for w in recent_gworks]
         recent_90d_count = sum(
-            1 for w in gworks if str(w.get("publication_date") or "") >= "2026-09-01"
+            1 for w in gworks if str(w.get("publication_date") or "") >= recent_90d_cutoff
         )
 
         yearly_counts = Counter(
@@ -1765,6 +1750,7 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         "schema_version": "2.1.0",
         "domain": "Spatial Data Science, Urban Science, Demography & Human Mobility",
         "date_range": {"min": min_pub_date, "max": max_pub_date},
+        "recent_90d_cutoff": recent_90d_cutoff,
         "fwci_maturity_window": f"2018-{FWCI_MAX_MATURE_YEAR}",
         "momentum_windows": {
             "prior": "2021-2023",
@@ -1819,9 +1805,11 @@ def run_metrics_and_export(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     audit_block = {
         "generated_at": now_iso,
         "window_label": f"{min_pub_date[:4]}–{max_pub_date[:4]}",
+        "recent_90d_cutoff": recent_90d_cutoff,
         "corpus_articles": dedup_stats["published_articles"],
         "corpus_preprints": dedup_stats["standalone_preprints"],
         "geoparsing_precision": geo_precision_ub,
+        "abstract_geo_tagging_rate": geo_recall_proxy,
         "geoparsing_recall": geo_recall_proxy,
         "geoparsing_f1": geo_f1_proxy,
         "audit_sample_size": n_sample,

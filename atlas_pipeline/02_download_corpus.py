@@ -1,6 +1,14 @@
 """Step 2: Download real OpenAlex corpus (Stream A + Stream B), match groups locally,
 link preprint<->journal duplicates, and generate atlas_pipeline/DOWNLOAD_REPORT.md.
 
+Supports:
+  - Full download (default): downloads Stream A + B1 + B2 + B3 + B4 from scratch.
+  - `--incremental`: reuses locally cached Stream A, Stream B4, and still-valid cached
+    Stream B standalone/PI works while purging removed/wrong PI noise and downloading
+    ONLY newly added standalone institutes and new/fixed verified PIs.
+  - `--rematch-only`: reloads existing `works_raw.jsonl.gz`, applies relevance + matching
+    + deduplication locally, and regenerates `DOWNLOAD_REPORT.md` (0 API calls).
+
 Outputs:
   data/atlas/works_raw.jsonl.gz
   atlas_pipeline/DOWNLOAD_REPORT.md
@@ -10,10 +18,8 @@ from __future__ import annotations
 
 import gzip
 import json
-import re
 import sys
 import time
-import unicodedata
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,46 +28,21 @@ from typing import Any
 from atlas_pipeline import (
     CORE_TOPIC_IDS,
     RELEVANT_SUBFIELD_NAMES,
-    RELEVANT_TITLE_KEYWORDS,
+    SPATIAL_TITLE_RE,
+    STRICT_SPATIAL_SUBFIELDS,
     OpenAlexBudgetExhausted,
     OpenAlexClient,
+    classify_work_kind,
+    compile_group_matchers,
     ensure_data_dir,
+    extract_author_surnames,
+    extract_work_arxiv_id,
+    match_authorship_to_group,
+    normalize_title_text,
     strip_openalex_prefix,
 )
 
 CORE_TOPIC_SET = set(CORE_TOPIC_IDS)
-
-# Broad subfield filter for multidisciplinary PIs & institutes
-STRICT_SPATIAL_SUBFIELDS = {
-    "Urban Studies",
-    "Geography, Planning and Development",
-    "Transportation",
-    "Demography",
-    "Economics and Econometrics",
-    "Development",
-    "Nature and Landscape Conservation",
-    "Architecture",
-    "Global and Planetary Change",
-    "Building and Construction",
-}
-
-
-def norm_title(title: str | None) -> str:
-    if not title:
-        return ""
-    s = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii")
-    s = re.sub(r"<[^>]+>", " ", s)
-    s = re.sub(r"[^a-z0-9\s]", " ", s.lower())
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def first_author_surname(work: dict[str, Any]) -> str:
-    authorships = work.get("authorships") or []
-    if not authorships:
-        return ""
-    name = (authorships[0].get("author") or {}).get("display_name") or ""
-    tokens = norm_title(name).split()
-    return tokens[-1] if tokens else ""
 
 
 def is_spatially_relevant(work: dict[str, Any], core_source_ids: set[str]) -> bool:
@@ -72,7 +53,7 @@ def is_spatially_relevant(work: dict[str, Any], core_source_ids: set[str]) -> bo
     if sid and sid in core_source_ids:
         return True
 
-    # Check topics
+    # Check OpenAlex core topics and strict spatial/urban/mobility/demography subfields
     for t in [work.get("primary_topic")] + list(work.get("topics") or []):
         if not t:
             continue
@@ -83,9 +64,9 @@ def is_spatially_relevant(work: dict[str, Any], core_source_ids: set[str]) -> bo
         if subf in STRICT_SPATIAL_SUBFIELDS:
             return True
 
-    # Check title keywords for multidisciplinary journals (Nature, Science, PNAS, arXiv, EPJ, etc.)
-    title_l = (work.get("title") or "").lower()
-    if any(kw in title_l for kw in RELEVANT_TITLE_KEYWORDS):
+    # Check word-boundary spatial title keywords for multidisciplinary journals & economics/climate/health venues
+    title = work.get("title") or ""
+    if title and SPATIAL_TITLE_RE.search(title):
         pt_subf = ((work.get("primary_topic") or {}).get("subfield") or {}).get("display_name")
         if not pt_subf or pt_subf in RELEVANT_SUBFIELD_NAMES:
             return True
@@ -93,61 +74,16 @@ def is_spatially_relevant(work: dict[str, Any], core_source_ids: set[str]) -> bo
     return False
 
 
-def compile_group_matchers(groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    compiled = []
-    for g in groups:
-        strong_res = [
-            re.compile(re.escape(p), re.IGNORECASE)
-            for p in g.get("strong_patterns", [])
-            if p
-        ]
-        # Word-boundary regex for short acronyms/department names scoped to parent institution
-        scoped_res = []
-        for p in g.get("parent_scoped_patterns", []):
-            if not p:
-                continue
-            if len(p) <= 6 and p.isalpha():
-                scoped_res.append(re.compile(rf"\b{re.escape(p)}\b"))  # case-sensitive for short acronyms!
-            else:
-                scoped_res.append(re.compile(re.escape(p), re.IGNORECASE))
-
-        inst_name_words = norm_title(g.get("institution_name", ""))
-        pi_ids = {a["author_id"] for a in g.get("verified_authors", []) if a.get("author_id")}
-        inst_verified_pi_ids = {
-            a["author_id"]
-            for a in g.get("verified_authors", [])
-            if a.get("author_id") and a.get("verified_via_inst")
-        }
-
-        compiled.append(
-            {
-                "group": g,
-                "group_id": g["group_id"],
-                "entity_type": g["entity_type"],
-                "standalone_filter_mode": g.get("standalone_filter_mode"),
-                "openalex_inst_id": g.get("openalex_inst_id"),
-                "parent_inst_id": g.get("parent_inst_id"),
-                "parent_inst_name_norm": inst_name_words,
-                "strong_res": strong_res,
-                "scoped_res": scoped_res,
-                "pi_ids": pi_ids,
-                "inst_verified_pi_ids": inst_verified_pi_ids,
-            }
-        )
-    return compiled
-
-
 def match_work_to_groups(
     work: dict[str, Any],
     matchers: list[dict[str, Any]],
     relevant: bool,
 ) -> list[dict[str, Any]]:
-    """Match a single work locally to all registered research groups."""
+    """Match a single work locally to all registered research groups using shared matcher."""
     authorships = work.get("authorships") or []
     if not authorships:
         return []
 
-    # Pre-extract per-authorship structures for speed
     parsed_auth = []
     for a in authorships:
         aid = strip_openalex_prefix((a.get("author") or {}).get("id"))
@@ -163,62 +99,8 @@ def match_work_to_groups(
     matched: list[dict[str, Any]] = []
     for m in matchers:
         methods: set[str] = set()
-        oa_inst = m["openalex_inst_id"]
-        parent_inst = m["parent_inst_id"]
-        is_dedicated = m["entity_type"] == "standalone_institute" and m["standalone_filter_mode"] == "all_works"
-
         for aid, inst_ids, raw_joined in parsed_auth:
-            # 1. Standalone institute ROR/OpenAlex ID match
-            if oa_inst and oa_inst in inst_ids:
-                if is_dedicated or relevant:
-                    methods.add("standalone_inst")
-
-            # 2. Strong affiliation pattern match — strictly scoped to parent institution for university_labs
-            #    when OpenAlex provides institution IDs (prevents cross-university collisions like "Transport Planning").
-            if raw_joined and (is_dedicated or relevant):
-                is_univ = m["entity_type"] != "standalone_institute" and bool(parent_inst)
-                parent_ok = (
-                    (not is_univ)
-                    or (parent_inst in inst_ids)
-                    or (
-                        len(inst_ids) == 0
-                        and bool(m["parent_inst_name_norm"])
-                        and m["parent_inst_name_norm"] in norm_title(raw_joined)
-                    )
-                )
-                if parent_ok:
-                    for rx in m["strong_res"]:
-                        if rx.search(raw_joined):
-                            methods.add("affiliation_strong")
-                            break
-
-            # 3. Parent-scoped affiliation pattern match
-            if raw_joined and parent_inst and (parent_inst in inst_ids):
-                for rx in m["scoped_res"]:
-                    if rx.search(raw_joined):
-                        if is_dedicated or relevant:
-                            methods.add("affiliation_parent_scoped")
-                        break
-
-            # 4. Verified PI author match — strictly scoped to parent/standalone institution
-            #    (or unattributed preprints with len(inst_ids) == 0) so mobile PIs never leak
-            #    prior/external-university papers into an atlas group.
-            if aid and aid in m["pi_ids"]:
-                has_parent = (
-                    (bool(parent_inst) and parent_inst in inst_ids)
-                    or (bool(oa_inst) and oa_inst in inst_ids)
-                    or (
-                        bool(raw_joined)
-                        and bool(m["parent_inst_name_norm"])
-                        and m["parent_inst_name_norm"] in norm_title(raw_joined)
-                    )
-                )
-                no_inst_listed = len(inst_ids) == 0
-                if has_parent and (is_dedicated or relevant):
-                    methods.add("verified_pi")
-                elif no_inst_listed and relevant:
-                    methods.add("verified_pi")
-
+            methods.update(match_authorship_to_group(aid, inst_ids, raw_joined, m, relevant=relevant))
         if methods:
             matched.append(
                 {
@@ -234,66 +116,96 @@ def chunked(items: list[str], size: int) -> list[list[str]]:
 
 
 def link_preprints_and_journals(works_by_id: dict[str, dict[str, Any]]) -> dict[str, int]:
-    """Link preprint<->journal duplicates using normalized title + first author surname."""
-    # Group works by normalized title
-    by_norm_title: dict[str, list[str]] = defaultdict(list)
+    """Link preprint<->journal duplicates using arXiv ID + normalized title + overlapping author surnames.
+
+    Aligned identically with Step 4 (`04_metrics_and_export.py`) so report counts never diverge.
+    """
+    articles_by_title: dict[str, list[str]] = defaultdict(list)
+    articles_by_arxiv: dict[str, str] = {}
+    preprint_ids: list[str] = []
+
     for wid, w in works_by_id.items():
-        nt = norm_title(w.get("title"))
-        if len(nt) >= 18:  # skip ultra-short generic titles like "editorial" / "erratum"
-            by_norm_title[nt].append(wid)
-
-    linked_pairs = 0
-    superseded_preprints = 0
-
-    for _wid, w in works_by_id.items():
-        pl_source = (w.get("primary_location") or {}).get("source") or {}
-        src_type = (pl_source.get("type") or "").lower()
-        src_name = (pl_source.get("display_name") or "").lower()
-        is_peer_reviewed_repo = ("doaj" in src_name) or ("drops" in src_name)
-        w["is_preprint"] = (w.get("type") == "preprint") or (
-            src_type == "repository" and not is_peer_reviewed_repo
-        )
+        kind = classify_work_kind(w)
+        w["is_preprint"] = kind == "preprint"
         w["linked_journal_work_id"] = None
         w["linked_preprint_work_ids"] = []
         w["canonical_dedup_keep"] = True
 
-    for nt, wids in by_norm_title.items():
-        if len(wids) < 2:
-            continue
-        # Sub-cluster by first author surname (or allow exact long title >= 6 words when author list missing)
-        word_count = len(nt.split())
-        subclusters: dict[str, list[str]] = defaultdict(list)
-        for wid in wids:
-            fa = first_author_surname(works_by_id[wid])
-            key = fa if fa else ("__long__" if word_count >= 6 else wid)
-            subclusters[key].append(wid)
+        if kind == "article":
+            nt = normalize_title_text(w.get("title"))
+            if len(nt) >= 18:
+                articles_by_title[nt].append(wid)
+            ax = extract_work_arxiv_id(w)
+            if ax and ax not in articles_by_arxiv:
+                articles_by_arxiv[ax] = wid
+        elif kind == "preprint":
+            preprint_ids.append(wid)
 
-        for _, cluster_wids in subclusters.items():
-            if len(cluster_wids) < 2:
-                continue
-            preprints = [wid for wid in cluster_wids if works_by_id[wid]["is_preprint"]]
-            published = [wid for wid in cluster_wids if not works_by_id[wid]["is_preprint"]]
-            if not preprints or not published:
-                continue
-            # Pick best published version (highest cited_by_count, then earliest with DOI)
-            published.sort(
-                key=lambda wid: (
-                    bool(works_by_id[wid].get("doi")),
-                    int(works_by_id[wid].get("cited_by_count") or 0),
+    # Sort candidate articles per title so highest-citation / DOI-bearing record is canonical
+    for nt, wids in articles_by_title.items():
+        if len(wids) > 1:
+            wids.sort(
+                key=lambda x: (
+                    bool(works_by_id[x].get("doi")),
+                    int(works_by_id[x].get("cited_by_count") or 0),
                 ),
                 reverse=True,
             )
-            best_pub = published[0]
-            works_by_id[best_pub]["linked_preprint_work_ids"] = sorted(preprints)
-            for pid in preprints:
-                works_by_id[pid]["linked_journal_work_id"] = best_pub
-                works_by_id[pid]["canonical_dedup_keep"] = False
-                linked_pairs += 1
-                superseded_preprints += 1
+
+    linked_pairs = 0
+    superseded_preprints = 0
+    for pid in preprint_ids:
+        pw = works_by_id[pid]
+        matched_aid: str | None = None
+        pax = extract_work_arxiv_id(pw)
+        if pax and pax in articles_by_arxiv:
+            matched_aid = articles_by_arxiv[pax]
+        else:
+            nt = normalize_title_text(pw.get("title"))
+            if len(nt) >= 18 and nt in articles_by_title:
+                p_surnames = extract_author_surnames(pw)
+                for cand_id in articles_by_title[nt]:
+                    c_surnames = extract_author_surnames(works_by_id[cand_id])
+                    if (not p_surnames or not c_surnames) or (p_surnames & c_surnames):
+                        matched_aid = cand_id
+                        break
+
+        if matched_aid is not None:
+            pw["linked_journal_work_id"] = matched_aid
+            pw["canonical_dedup_keep"] = False
+            works_by_id[matched_aid]["linked_preprint_work_ids"].append(pid)
+            linked_pairs += 1
+            superseded_preprints += 1
+
+    # Also mark rare duplicate records sharing exact same DOI (preferring articles over preprints)
+    seen_dois: set[str] = set()
+    dup_doi_count = 0
+    ordered_ids = sorted(
+        works_by_id.keys(),
+        key=lambda x: (
+            works_by_id[x]["is_preprint"],
+            -int(works_by_id[x].get("cited_by_count") or 0),
+        ),
+    )
+    for wid in ordered_ids:
+        w = works_by_id[wid]
+        if not w["canonical_dedup_keep"]:
+            continue
+        doi = (w.get("doi") or "").strip().lower()
+        if doi and doi in seen_dois:
+            w["canonical_dedup_keep"] = False
+            dup_doi_count += 1
+        elif doi:
+            seen_dois.add(doi)
+
+    for w in works_by_id.values():
+        if w["linked_preprint_work_ids"]:
+            w["linked_preprint_work_ids"] = sorted(set(w["linked_preprint_work_ids"]))
 
     return {
         "linked_preprint_journal_pairs": linked_pairs,
         "superseded_preprints": superseded_preprints,
+        "deduplicated_same_doi": dup_doi_count,
     }
 
 
@@ -307,6 +219,7 @@ def write_download_report(
     elapsed_sec: float,
 ) -> None:
     works = list(works_by_id.values())
+    n_groups = len(registry["groups"])
     n_total = len(works)
     n_articles = sum(1 for w in works if not w["is_preprint"])
     n_preprints = sum(1 for w in works if w["is_preprint"])
@@ -337,9 +250,14 @@ def write_download_report(
                 group_method_counts[gid][meth] += 1
 
     # Discover top UNREGISTERED emerging institutions in Stream A
-    registered_parent_ids = {g["parent_inst_id"] for g in registry["groups"] if g.get("parent_inst_id")}
-    registered_standalone_ids = {g["openalex_inst_id"] for g in registry["groups"] if g.get("openalex_inst_id")}
-    all_reg_insts = registered_parent_ids | registered_standalone_ids
+    all_reg_insts: set[str] = set()
+    for g in registry["groups"]:
+        if g.get("parent_inst_id"):
+            all_reg_insts.add(g["parent_inst_id"])
+        if g.get("openalex_inst_id"):
+            all_reg_insts.add(g["openalex_inst_id"])
+        for eid in g.get("extra_inst_ids") or []:
+            all_reg_insts.add(eid)
 
     unreg_inst_works: Counter[str] = Counter()
     unreg_inst_recent: Counter[str] = Counter()
@@ -392,8 +310,9 @@ def write_download_report(
     lines.append("|---|---:|")
     lines.append(f"| Total unique works (`works_raw.jsonl.gz`) | **{n_total:,}** |")
     lines.append(f"| Journal articles & reviews | {n_articles:,} ({100*n_articles/max(n_total,1):.1f}%) |")
-    lines.append(f"| Preprints (arXiv, SocArXiv, OSF, SSRN, etc.) | {n_preprints:,} ({100*n_preprints/max(n_total,1):.1f}%) |")
+    lines.append(f"| Preprints & repository deposits | {n_preprints:,} ({100*n_preprints/max(n_total,1):.1f}%) |")
     lines.append(f"| Linked preprint ↔ published journal pairs | {dedup_stats['linked_preprint_journal_pairs']:,} |")
+    lines.append(f"| Deduplicated exact-DOI duplicates | {dedup_stats.get('deduplicated_same_doi', 0):,} |")
     lines.append(f"| Canonical deduplicated works (`canonical_dedup_keep=True`) | **{n_canonical:,}** |")
     lines.append(f"| Abstract coverage (`abstract_inverted_index` present) | {n_with_abstract:,} ({100*n_with_abstract/max(n_total,1):.1f}%) |")
     lines.append(f"| FWCI coverage (`fwci` non-null) | {n_with_fwci:,} ({100*n_with_fwci/max(n_total,1):.1f}%) |")
@@ -407,7 +326,7 @@ def write_download_report(
     lines.append("|---|---|---:|")
     lines.append(f"| `stream_a_core_journals` | 100% complete harvest of all 25 core journals (2018–2026, zero sampling) | {stream_counts.get('stream_a_core_journals', 0):,} |")
     lines.append(f"| `stream_b_standalone` | Standalone institutes in registry (2018–2026, articles + preprints) | {stream_counts.get('stream_b_standalone', 0):,} |")
-    lines.append(f"| `stream_b_pi_backfill` | Verified flagship PIs across all 65 groups (2018–2026, articles + preprints, relevance-filtered) | {stream_counts.get('stream_b_pi_backfill', 0):,} |")
+    lines.append(f"| `stream_b_pi_backfill` | Verified flagship PIs across all {n_groups} groups (2018–2026, articles + preprints, relevance-filtered) | {stream_counts.get('stream_b_pi_backfill', 0):,} |")
     lines.append(f"| `stream_b_preprints` | Recent 2024–2026 preprints across 7 core spatial/urban/mobility/demography topics | {stream_counts.get('stream_b_preprints', 0):,} |")
     lines.append("")
 
@@ -465,7 +384,10 @@ def write_download_report(
     # Section 4: Top unregistered emerging institutions
     lines.append("## 4. Top 30 Unregistered Institutions Discovered Automatically in Core Journals (Stream A)")
     lines.append("")
-    lines.append("Institutions publishing the highest volume of papers across our 25 core spatial/urban/mobility/demography journals (2018–2026) that are not yet registered in the 65-group catalog:")
+    lines.append(
+        f"Institutions publishing the highest volume of papers across our 25 core spatial/urban/mobility/demography "
+        f"journals (2018–2026) that are not yet registered in the {n_groups}-group catalog:"
+    )
     lines.append("")
     lines.append("| Rank | OpenAlex Inst ID | Institution | Country | Core Journal Works (2018–26) | Recent (2023–26) |")
     lines.append("|---:|---|---|---|---:|---:|")
@@ -483,15 +405,48 @@ def main() -> None:
     t0 = time.monotonic()
     data_dir = ensure_data_dir()
     registry_path = data_dir / "registry_verified.json"
+    out_gz = data_dir / "works_raw.jsonl.gz"
     if not registry_path.exists():
         raise FileNotFoundError(f"Registry not found at {registry_path}. Run 01_build_registry.py first.")
 
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    n_groups = len(registry["groups"])
     core_source_ids = {j["source_id"] for j in registry["core_journals"]}
 
-    if "--rematch-only" in sys.argv:
-        out_gz = data_dir / "works_raw.jsonl.gz"
-        print(f"[Rematch-only] Reloading {out_gz} and re-running strict parent-scoped group attribution...", flush=True)
+    dedicated_insts = sorted(
+        {
+            g["openalex_inst_id"]
+            for g in registry["groups"]
+            if g["entity_type"] == "standalone_institute"
+            and g.get("standalone_filter_mode") == "all_works"
+            and g.get("openalex_inst_id")
+        }
+    )
+    dedicated_inst_set = set(dedicated_insts)
+    topic_insts = sorted(
+        {
+            g["openalex_inst_id"]
+            for g in registry["groups"]
+            if g["entity_type"] == "standalone_institute"
+            and g.get("standalone_filter_mode") == "topic_filtered"
+            and g.get("openalex_inst_id")
+        }
+    )
+    all_pi_ids = sorted(
+        {
+            a["author_id"]
+            for g in registry["groups"]
+            for a in g.get("verified_authors", [])
+            if a.get("author_id")
+        }
+    )
+    all_pi_set = set(all_pi_ids)
+
+    rematch_only = "--rematch-only" in sys.argv
+    incremental = "--incremental" in sys.argv
+
+    if rematch_only:
+        print(f"[Rematch-only] Reloading {out_gz} and re-running group attribution across {n_groups} groups...", flush=True)
         works_by_id: dict[str, dict[str, Any]] = {}
         stream_counts: dict[str, int] = defaultdict(int)
         with gzip.open(out_gz, "rt", encoding="utf-8") as fh:
@@ -533,14 +488,15 @@ def main() -> None:
         print(f"[Rematch-only] Done in {time.monotonic() - t0:.1f}s.", flush=True)
         return
 
-    client = OpenAlexClient(min_interval=0.18)
+    client = OpenAlexClient(min_interval=0.14)
     print(
-        f"Starting OpenAlex corpus download (api_key={'SET' if client.api_key else 'NONE'})...",
+        f"Starting OpenAlex corpus download (mode={'INCREMENTAL' if incremental else 'FULL'}, "
+        f"groups={n_groups}, api_key={'SET' if client.api_key else 'NONE'})...",
         flush=True,
     )
 
-    works_by_id: dict[str, dict[str, Any]] = {}
-    stream_counts: dict[str, int] = defaultdict(int)
+    works_by_id = {}
+    stream_counts = defaultdict(int)
 
     def ingest_work(raw_work: dict[str, Any], stream_tag: str, require_relevance: bool = False) -> None:
         wid = strip_openalex_prefix(raw_work.get("id"))
@@ -558,111 +514,259 @@ def main() -> None:
             if stream_tag not in existing["streams"]:
                 existing["streams"].append(stream_tag)
 
+    already_cached_b1: set[str] = set()
+    already_cached_b2: set[str] = set()
+    already_cached_pis: set[str] = set()
+
+    if incremental and out_gz.exists():
+        print(f"\n[Incremental] Loading cached corpus from {out_gz}...", flush=True)
+        # Identify previously downloaded standalone institutes & valid PIs from cached works
+        cached_standalone_hits: Counter[str] = Counter()
+        cached_pi_hits: Counter[str] = Counter()
+        purged_noise = 0
+        kept_cached = 0
+        with gzip.open(out_gz, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                w = json.loads(line)
+                wid = w.get("work_id") or strip_openalex_prefix(w.get("id"))
+                if not wid:
+                    continue
+                streams = list(w.get("streams") or [])
+                in_a = "stream_a_core_journals" in streams
+                in_b4 = "stream_b_preprints" in streams
+                in_b_st = "stream_b_standalone" in streams
+                in_b_pi = "stream_b_pi_backfill" in streams
+
+                # Extract author & institution IDs present on this cached work
+                work_insts = {
+                    strip_openalex_prefix(inst.get("id"))
+                    for a in (w.get("authorships") or [])
+                    for inst in (a.get("institutions") or [])
+                    if inst.get("id")
+                }
+                work_aids = {
+                    strip_openalex_prefix((a.get("author") or {}).get("id"))
+                    for a in (w.get("authorships") or [])
+                    if (a.get("author") or {}).get("id")
+                }
+
+                # Track which standalone insts and PIs were ALREADY downloaded in prior runs
+                if in_b_st:
+                    for iid in work_insts:
+                        if iid:
+                            cached_standalone_hits[iid] += 1
+                if in_b_pi:
+                    for aid in work_aids:
+                        if aid and aid in all_pi_set:
+                            cached_pi_hits[aid] += 1
+
+                # Apply strict relevance & purge works that ONLY came from removed/wrong PIs
+                rel = is_spatially_relevant(w, core_source_ids)
+                is_ded_hit = bool(work_insts & dedicated_inst_set)
+                keep = False
+                new_streams: list[str] = []
+                if in_a:
+                    keep = True
+                    new_streams.append("stream_a_core_journals")
+                if in_b4:
+                    keep = True
+                    new_streams.append("stream_b_preprints")
+                if in_b_st and (is_ded_hit or rel):
+                    keep = True
+                    new_streams.append("stream_b_standalone")
+                if in_b_pi and rel and bool(work_aids & all_pi_set):
+                    keep = True
+                    new_streams.append("stream_b_pi_backfill")
+
+                if keep:
+                    w["work_id"] = wid
+                    w["streams"] = new_streams
+                    works_by_id[wid] = w
+                    for st in new_streams:
+                        stream_counts[st] += 1
+                    kept_cached += 1
+                else:
+                    purged_noise += 1
+
+        # An institute/PI is considered already fetched if it had >= 5 works in its cached stream
+        # (protects against co-authored stray works from an unfetched new institute/PI!)
+        # For complete precision, inspect an explicit manifest file if present, else use prior 65-group set.
+        manifest_path = data_dir / "download_manifest.json"
+        if manifest_path.exists():
+            man = json.loads(manifest_path.read_text(encoding="utf-8"))
+            already_cached_b1 = set(man.get("fetched_b1_insts") or [])
+            already_cached_b2 = set(man.get("fetched_b2_insts") or [])
+            already_cached_pis = set(man.get("fetched_pi_ids") or [])
+        else:
+            # Known exact original 13 standalone insts from the 65-group initial harvest
+            already_cached_b1 = {"I4210118987", "I4210154073", "I4210162796", "I4210150076", "I4387153571"}
+            already_cached_b2 = {
+                "I4210134157", "I4210128584", "I125680101", "I134161618",
+                "I4210152333", "I4210120751", "I1317774081", "I1308548392",
+            }
+            # Only treat a PI as already fetched if it appeared in cached stream_b_pi_backfill >= 3 times
+            # AND was in the original 65-group registry (checked via backup or high-confidence threshold >= 8
+            # OR explicit check against cached non-Stream-A backfill count).
+            # Actually, check non-Stream-A stream_b_pi_backfill works per PI!
+            pi_backfill_only: Counter[str] = Counter()
+            for w in works_by_id.values():
+                if "stream_b_pi_backfill" in w["streams"] and "stream_a_core_journals" not in w["streams"]:
+                    for a in (w.get("authorships") or []):
+                        aid = strip_openalex_prefix((a.get("author") or {}).get("id"))
+                        if aid and aid in all_pi_set:
+                            pi_backfill_only[aid] += 1
+            # Any PI with >= 5 non-Stream-A backfill works was unambiguously in the original B3 download
+            already_cached_pis = {aid for aid, cnt in pi_backfill_only.items() if cnt >= 5}
+
+        print(
+            f"  => Kept {kept_cached:,} cached works, purged {purged_noise:,} off-topic/wrong-PI works.",
+            flush=True,
+        )
+        print(
+            f"  => Skipping already-cached: Stream A, Stream B4, {len(already_cached_b1)} B1 insts, "
+            f"{len(already_cached_b2)} B2 insts, {len(already_cached_pis)} B3 PIs.",
+            flush=True,
+        )
+
     # ------------------------------------------------------------------
     # STREAM A: 100% Complete Harvest of 25 Core Journals (2018-2026)
     # ------------------------------------------------------------------
-    print("\n[Stream A] Downloading all 2018-2026 articles/reviews from 25 core journals...", flush=True)
-    source_id_list = [j["source_id"] for j in registry["core_journals"]]
-    for b_idx, batch in enumerate(chunked(source_id_list, 13), 1):
-        filt = f"primary_location.source.id:{'|'.join(batch)},publication_year:2018-2026,type:article|review"
-        n_batch = 0
-        for w in client.iter_works(filt, per_page=200):
-            ingest_work(w, "stream_a_core_journals", require_relevance=False)
-            n_batch += 1
-            if n_batch % 4000 == 0:
-                print(
-                    f"  [Stream A batch {b_idx}] {n_batch:,} fetched (unique={len(works_by_id):,}, credits={client.credits_used})",
-                    flush=True,
-                )
+    if not incremental or stream_counts.get("stream_a_core_journals", 0) < 25000:
+        print("\n[Stream A] Downloading all 2018-2026 articles/reviews from 25 core journals...", flush=True)
+        source_id_list = [j["source_id"] for j in registry["core_journals"]]
+        for b_idx, batch in enumerate(chunked(source_id_list, 13), 1):
+            filt = f"primary_location.source.id:{'|'.join(batch)},publication_year:2018-2026,type:article|review"
+            n_batch = 0
+            for w in client.iter_works(filt, per_page=200):
+                ingest_work(w, "stream_a_core_journals", require_relevance=False)
+                n_batch += 1
+                if n_batch % 4000 == 0:
+                    print(
+                        f"  [Stream A batch {b_idx}] {n_batch:,} fetched (unique={len(works_by_id):,}, credits={client.credits_used})",
+                        flush=True,
+                    )
+            print(
+                f"  [Stream A batch {b_idx}] DONE: {n_batch:,} works (unique={len(works_by_id):,}, credits={client.credits_used})",
+                flush=True,
+            )
+
+    fetched_b1 = set(already_cached_b1)
+    fetched_b2 = set(already_cached_b2)
+    fetched_pis = set(already_cached_pis)
+    budget_hit = False
+
+    try:
+        # ------------------------------------------------------------------
+        # STREAM B1: Dedicated Standalone Institutes (CHUNKED in batches of 20)
+        # ------------------------------------------------------------------
+        b1_to_fetch = [i for i in dedicated_insts if i not in already_cached_b1]
         print(
-            f"  [Stream A batch {b_idx}] DONE: {n_batch:,} works (unique={len(works_by_id):,}, credits={client.credits_used})",
+            f"\n[Stream B1] Downloading dedicated standalone institutes ({len(b1_to_fetch)} to fetch / {len(dedicated_insts)} total, chunked=6)...",
             flush=True,
         )
+        for b_idx, batch in enumerate(chunked(b1_to_fetch, 6), 1):
+            filt = f"authorships.institutions.id:{'|'.join(batch)},publication_year:2018-2026,type:article|review|preprint"
+            n_b1 = 0
+            for w in client.iter_works(filt, per_page=200):
+                ingest_work(w, "stream_b_standalone", require_relevance=False)
+                n_b1 += 1
+            fetched_b1.update(batch)
+            print(
+                f"  [Stream B1 batch {b_idx}] DONE: {n_b1:,} works "
+                f"(unique={len(works_by_id):,}, credits={client.credits_used}, rem={client.credits_remaining})",
+                flush=True,
+            )
 
-    # ------------------------------------------------------------------
-    # STREAM B1: Dedicated Standalone Institutes (2018-2026, articles + preprints)
-    # ------------------------------------------------------------------
-    dedicated_insts = [
-        g["openalex_inst_id"]
-        for g in registry["groups"]
-        if g["entity_type"] == "standalone_institute"
-        and g.get("standalone_filter_mode") == "all_works"
-        and g.get("openalex_inst_id")
-    ]
-    print(f"\n[Stream B1] Downloading dedicated standalone institutes ({len(dedicated_insts)} insts, 2018-2026)...", flush=True)
-    if dedicated_insts:
-        filt = f"authorships.institutions.id:{'|'.join(dedicated_insts)},publication_year:2018-2026,type:article|review|preprint"
-        n_b1 = 0
-        for w in client.iter_works(filt, per_page=200):
-            ingest_work(w, "stream_b_standalone", require_relevance=False)
-            n_b1 += 1
-        print(f"  [Stream B1] DONE: {n_b1:,} works (unique={len(works_by_id):,}, credits={client.credits_used})", flush=True)
-
-    # ------------------------------------------------------------------
-    # STREAM B2: Multidisciplinary Standalone Institutes (core topics, 2018-2026)
-    # ------------------------------------------------------------------
-    topic_insts = [
-        g["openalex_inst_id"]
-        for g in registry["groups"]
-        if g["entity_type"] == "standalone_institute"
-        and g.get("standalone_filter_mode") == "topic_filtered"
-        and g.get("openalex_inst_id")
-    ]
-    print(f"\n[Stream B2] Downloading topic-filtered standalone institutes ({len(topic_insts)} insts, 2018-2026)...", flush=True)
-    if topic_insts:
-        filt = (
-            f"authorships.institutions.id:{'|'.join(topic_insts)},"
-            f"primary_topic.id:{'|'.join(CORE_TOPIC_IDS)},"
-            f"publication_year:2018-2026,type:article|review|preprint"
+        # ------------------------------------------------------------------
+        # STREAM B2: Multidisciplinary Standalone Institutes (CHUNKED in batches of 20)
+        # ------------------------------------------------------------------
+        b2_to_fetch = [i for i in topic_insts if i not in already_cached_b2]
+        print(
+            f"\n[Stream B2] Downloading topic-filtered standalone institutes ({len(b2_to_fetch)} to fetch / {len(topic_insts)} total, chunked=8)...",
+            flush=True,
         )
-        n_b2 = 0
-        for w in client.iter_works(filt, per_page=200):
-            ingest_work(w, "stream_b_standalone", require_relevance=True)
-            n_b2 += 1
-        print(f"  [Stream B2] DONE: {n_b2:,} works (unique={len(works_by_id):,}, credits={client.credits_used})", flush=True)
+        for b_idx, batch in enumerate(chunked(b2_to_fetch, 8), 1):
+            filt = (
+                f"authorships.institutions.id:{'|'.join(batch)},"
+                f"primary_topic.id:{'|'.join(CORE_TOPIC_IDS)},"
+                f"publication_year:2018-2026,type:article|review|preprint"
+            )
+            n_b2 = 0
+            for w in client.iter_works(filt, per_page=200):
+                ingest_work(w, "stream_b_standalone", require_relevance=True)
+                n_b2 += 1
+            fetched_b2.update(batch)
+            print(
+                f"  [Stream B2 batch {b_idx}] DONE: {n_b2:,} works "
+                f"(unique={len(works_by_id):,}, credits={client.credits_used}, rem={client.credits_remaining})",
+                flush=True,
+            )
 
-    # ------------------------------------------------------------------
-    # STREAM B3: Verified Flagship PIs across ALL 65 groups (2018-2026, articles + preprints)
-    # ------------------------------------------------------------------
-    all_pi_ids = sorted(
-        {
-            a["author_id"]
-            for g in registry["groups"]
-            for a in g.get("verified_authors", [])
-            if a.get("author_id")
-        }
+        # ------------------------------------------------------------------
+        # STREAM B3: Verified Flagship PIs across ALL registered groups (batches of 25)
+        # ------------------------------------------------------------------
+        pis_to_fetch = [pid for pid in all_pi_ids if pid not in already_cached_pis]
+        print(
+            f"\n[Stream B3] Downloading verified flagship PIs ({len(pis_to_fetch)} to fetch / {len(all_pi_ids)} unique PIs in batches of 25)...",
+            flush=True,
+        )
+        pi_batches = chunked(pis_to_fetch, 25)
+        for idx, batch in enumerate(pi_batches, 1):
+            filt = f"authorships.author.id:{'|'.join(batch)},publication_year:2018-2026,type:article|review|preprint"
+            n_raw = 0
+            before_cnt = stream_counts["stream_b_pi_backfill"]
+            for w in client.iter_works(filt, per_page=200):
+                n_raw += 1
+                ingest_work(w, "stream_b_pi_backfill", require_relevance=True)
+            fetched_pis.update(batch)
+            kept = stream_counts["stream_b_pi_backfill"] - before_cnt
+            print(
+                f"  [Stream B3 batch {idx:02d}/{len(pi_batches)}] scanned={n_raw:5d} kept={kept:5d} "
+                f"(unique={len(works_by_id):,}, credits={client.credits_used}, rem={client.credits_remaining})",
+                flush=True,
+            )
+
+        # ------------------------------------------------------------------
+        # STREAM B4: Recent 2024-2026 Preprints across 7 Core Spatial Topics
+        # ------------------------------------------------------------------
+        if not incremental or stream_counts.get("stream_b_preprints", 0) < 1000:
+            print("\n[Stream B4] Downloading 2024-2026 preprints in 7 core topics...", flush=True)
+            filt_pp = f"type:preprint,publication_year:2024-2026,primary_topic.id:{'|'.join(CORE_TOPIC_IDS)}"
+            n_pp = 0
+            for w in client.iter_works(filt_pp, per_page=200, max_works=12000, sort="publication_date:desc"):
+                ingest_work(w, "stream_b_preprints", require_relevance=False)
+                n_pp += 1
+            print(
+                f"  [Stream B4] DONE: {n_pp:,} preprints (unique={len(works_by_id):,}, credits={client.credits_used})",
+                flush=True,
+            )
+    except OpenAlexBudgetExhausted as exc:
+        budget_hit = True
+        print(f"\n[WARNING] {exc} — saving progress and manifest cleanly!", flush=True)
+
+    # Save manifest of what has been completely fetched so incremental re-runs resume seamlessly
+    manifest_path = data_dir / "download_manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "updated_at": datetime.now(UTC).isoformat(),
+                "fetched_b1_insts": sorted(fetched_b1),
+                "fetched_b2_insts": sorted(fetched_b2),
+                "fetched_pi_ids": sorted(fetched_pis),
+                "budget_exhausted": budget_hit,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
     )
-    print(f"\n[Stream B3] Downloading verified flagship PIs ({len(all_pi_ids)} unique PIs in batches of 25, 2018-2026)...", flush=True)
-    pi_batches = chunked(all_pi_ids, 25)
-    for idx, batch in enumerate(pi_batches, 1):
-        filt = f"authorships.author.id:{'|'.join(batch)},publication_year:2018-2026,type:article|review|preprint"
-        n_raw = 0
-        before_cnt = stream_counts["stream_b_pi_backfill"]
-        for w in client.iter_works(filt, per_page=200):
-            n_raw += 1
-            ingest_work(w, "stream_b_pi_backfill", require_relevance=True)
-        kept = stream_counts["stream_b_pi_backfill"] - before_cnt
-        print(
-            f"  [Stream B3 batch {idx:02d}/{len(pi_batches)}] scanned={n_raw:5d} kept={kept:5d} "
-            f"(unique={len(works_by_id):,}, credits={client.credits_used})",
-            flush=True,
-        )
-
-    # ------------------------------------------------------------------
-    # STREAM B4: Recent 2024-2026 Preprints across 7 Core Spatial/Urban/Mobility/Demography Topics
-    # ------------------------------------------------------------------
-    print("\n[Stream B4] Downloading 2024-2026 preprints in 7 core topics...", flush=True)
-    filt_pp = f"type:preprint,publication_year:2024-2026,primary_topic.id:{'|'.join(CORE_TOPIC_IDS)}"
-    n_pp = 0
-    for w in client.iter_works(filt_pp, per_page=200, max_works=12000, sort="publication_date:desc"):
-        ingest_work(w, "stream_b_preprints", require_relevance=False)
-        n_pp += 1
-    print(f"  [Stream B4] DONE: {n_pp:,} preprints (unique={len(works_by_id):,}, credits={client.credits_used})", flush=True)
 
     # ------------------------------------------------------------------
     # Local Group Matching & Preprint <-> Journal Deduplication
     # ------------------------------------------------------------------
-    print("\n[Post-processing] Matching works locally to 65 registered groups...", flush=True)
+    print(f"\n[Post-processing] Matching works locally to {n_groups} registered groups...", flush=True)
     matchers = compile_group_matchers(registry["groups"])
     n_matched_works = 0
     for _wid, w in works_by_id.items():
@@ -678,14 +782,14 @@ def main() -> None:
     print(f"  => {dedup_stats}", flush=True)
 
     # Save works_raw.jsonl.gz
-    out_gz = data_dir / "works_raw.jsonl.gz"
-    print(f"\nWriting {len(works_by_id):,} deduplicated works to {out_gz}...", flush=True)
+    print(f"[Post-processing] Writing {out_gz}...", flush=True)
     with gzip.open(out_gz, "wt", encoding="utf-8") as fh:
         for wid in sorted(works_by_id.keys()):
             fh.write(json.dumps(works_by_id[wid], ensure_ascii=False) + "\n")
 
-    elapsed = time.monotonic() - t0
+    # Generate markdown report
     report_path = Path(__file__).resolve().parent / "DOWNLOAD_REPORT.md"
+    elapsed = time.monotonic() - t0
     write_download_report(
         report_path=report_path,
         registry=registry,
@@ -695,17 +799,15 @@ def main() -> None:
         client=client,
         elapsed_sec=elapsed,
     )
-    print(f"Wrote report to {report_path}. Total elapsed: {elapsed:.1f}s.", flush=True)
+    print(
+        f"\nCOMPLETE in {elapsed:.1f}s! Works={len(works_by_id):,}, "
+        f"OA calls={client.request_count:,}, OA credits={client.credits_used:,} "
+        f"(remaining={client.credits_remaining}). Report -> {report_path}",
+        flush=True,
+    )
+    if budget_hit:
+        sys.exit(2)
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except OpenAlexBudgetExhausted as exc:
-        print(f"\n[BLOCKED] {exc}", file=sys.stderr, flush=True)
-        print(
-            "Set OPENALEX_API_KEY in environment or .env (free key at https://openalex.org/settings/api gives $1/day = 10,000 credits) and re-run.",
-            file=sys.stderr,
-            flush=True,
-        )
-        sys.exit(2)
+    main()

@@ -77,8 +77,7 @@
     "is_capital": false,
     "curated": true,
     "aliases": [
-      "Guangzhou",
-      "Canton"
+      "Guangzhou"
     ]
   },
   {
@@ -334,7 +333,7 @@
       "Delhi",
       "New Delhi",
       "Delhi NCR",
-      "National Capital Region"
+      "National Capital Region of India"
     ]
   },
   {
@@ -1552,8 +1551,7 @@
     "aliases": [
       "Toronto",
       "Greater Toronto Area",
-      "Greater Toronto",
-      "GTA"
+      "Greater Toronto"
     ]
   },
   {

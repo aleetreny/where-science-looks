@@ -95,9 +95,9 @@ function formatMonthLabel(ym: string, locale: 'es' | 'en'): string {
 
 function normalizeRatePct(val: unknown, fallback: number): number {
   const n = num(val, fallback);
-  // Pipeline exports rates either as 0..100 or 0..1; normalize cleanly to 0..100
-  if (n > 0 && n <= 1.0) return Number((n * 100).toFixed(1));
-  return Number(n.toFixed(1));
+  // Backend pipeline exports all percentage rates explicitly in 0..100 percentage points
+  // (never multiply <= 1.0 by 100, which corrupts small nonzero percentages like 0.56% -> 56.0% when N > 100 groups!).
+  return Number(Math.max(0, Math.min(100, n)).toFixed(1));
 }
 
 function buildThemesFromPipeline(
@@ -237,6 +237,10 @@ function normalizeGroup(
   const defaultSummaryEs = `${name}${institution && institution !== name ? ` (${institution})` : ''} en ${city || country}. Reúne ${articlesCount.toLocaleString('es-ES')} artículos revisados por pares${preprintsCount > 0 ? ` y ${preprintsCount.toLocaleString('es-ES')} preprints` : ''}${countriesStudied > 0 ? `, con evidencia empírica en ${countriesStudied} países` : ''}${collabPartners > 0 ? ` y coautorías con ${collabPartners} grupos del atlas` : ''}.`;
   const defaultSummaryEn = `${name}${institution && institution !== name ? ` (${institution})` : ''} in ${city || country}. Indexes ${articlesCount.toLocaleString('en-US')} peer-reviewed articles${preprintsCount > 0 ? ` and ${preprintsCount.toLocaleString('en-US')} preprints` : ''}${countriesStudied > 0 ? `, studying ${countriesStudied} countries` : ''}${collabPartners > 0 ? ` with co-authorships across ${collabPartners} atlas groups` : ''}.`;
 
+  const domesticSharePct = optionalNum(
+    metricsRaw.domesticSharePct ?? metricsRaw.domestic_study_share
+  );
+
   return {
     id,
     name,
@@ -255,6 +259,7 @@ function normalizeGroup(
     activePis,
     monthlyPapers,
     monthlyDeltaPct,
+    domesticSharePct,
     dominantPillar: pickPillar(
       raw.dominantPillar ?? raw.dominant_pillar ?? raw.primary_theme ?? raw.pillar
     ),
@@ -366,6 +371,7 @@ function normalizePlace(raw: RawObj, idx: number, defaultKind: 'country' | 'city
     gdpB,
     areaKm2,
     papersStudied,
+    weightedPapers: optionalNum(raw.weightedPapers ?? raw.weighted_papers),
     localPapers,
     externalPapers,
     localSharePct: Number(localSharePct.toFixed(1)),
@@ -523,10 +529,11 @@ export function parseAtlasPayload(raw: unknown): AtlasData | null {
     });
   } else {
     // Extract from pipeline v2 groups[].recent_papers + groups[].top_papers
-    const seenPaperIds = new Set<string>();
+    // Scope seenPaperIds PER GROUP so co-authored flagship papers are never stripped from 2nd+ collaborating groups
     const dedupByGroupTitle = new Map<string, PaperRecord>();
     rawGroups.forEach((g, gIdx) => {
       const grp = groups[gIdx];
+      const seenPaperIds = new Set<string>();
       const combined = [
         ...(Array.isArray(g.recent_papers) ? (g.recent_papers as RawObj[]) : []),
         ...(Array.isArray(g.top_papers) ? (g.top_papers as RawObj[]) : [])
@@ -673,6 +680,17 @@ export function parseAtlasPayload(raw: unknown): AtlasData | null {
       groups: mapEntries(histRaw.groups),
       places: mapEntries(histRaw.countries)
     };
+    // Backfill true articles vs preprints yearly breakdown on each group from publication_history
+    for (const grp of groups) {
+      const histG = history.groups[grp.id];
+      if (histG && histG.yearly.length > 0) {
+        grp.yearly = histG.yearly.map((y) => ({
+          year: y.year,
+          articles: Math.max(0, Math.round(y.works - y.preprints)),
+          preprints: Math.max(0, Math.round(y.preprints))
+        }));
+      }
+    }
   }
 
   // Audit metadata: support `audit` or v2 `meta`
@@ -683,6 +701,11 @@ export function parseAtlasPayload(raw: unknown): AtlasData | null {
 
   const rorCount = groups.filter((g) => g.attribution === 'ROR').length;
   const computedRorPct = Number(((rorCount / Math.max(1, groups.length)) * 100).toFixed(1));
+
+  const recentSinceIso = str(
+    auditRaw.recentSinceIso ?? auditRaw.recent_90d_cutoff ?? metaRaw.recent_90d_cutoff,
+    ''
+  );
 
   const audit: AuditMetadata = {
     generatedAt: str(
@@ -695,6 +718,7 @@ export function parseAtlasPayload(raw: unknown): AtlasData | null {
         ? `${String(dateRangeRaw.min).slice(0, 4)}–${String(dateRangeRaw.max).slice(0, 4)}`
         : '2018–2026'
     ),
+    recentSinceIso: recentSinceIso || undefined,
     corpusArticles: Math.round(
       num(
         auditRaw.corpusArticles ??
@@ -713,7 +737,10 @@ export function parseAtlasPayload(raw: unknown): AtlasData | null {
       )
     ),
     geoparsingPrecision: num(auditRaw.geoparsingPrecision ?? auditRaw.geoparsing_precision, 0.941),
-    geoparsingRecall: num(auditRaw.geoparsingRecall ?? auditRaw.geoparsing_recall, 0.85),
+    geoparsingRecall: num(
+      auditRaw.abstract_geo_tagging_rate ?? auditRaw.geoparsingRecall ?? auditRaw.geoparsing_recall,
+      0.85
+    ),
     geoparsingF1: num(auditRaw.geoparsingF1 ?? auditRaw.geoparsing_f1, 0.893),
     auditSampleSize: Math.round(num(auditRaw.auditSampleSize ?? auditRaw.audit_sample_size, 100)),
     rorCoveragePct: num(auditRaw.rorCoveragePct ?? auditRaw.ror_coverage_pct, computedRorPct),

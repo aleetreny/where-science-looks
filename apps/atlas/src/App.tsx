@@ -354,8 +354,8 @@ export const App: React.FC = () => {
         sublabel: `${g.city}`,
         badge: fmtNum(g.monthlyPapers, locale),
         badgeTitle: es
-          ? `${g.monthlyPapers} trabajos publicados ${recentSinceLabel(locale)}`
-          : `${g.monthlyPapers} works published ${recentSinceLabel(locale)}`,
+          ? `${g.monthlyPapers} trabajos publicados ${recentSinceLabel(locale, data.audit.recentSinceIso)}`
+          : `${g.monthlyPapers} works published ${recentSinceLabel(locale, data.audit.recentSinceIso)}`,
         rank: String(idx + 1),
         accentColor: PILLAR_COLORS[g.dominantPillar]
       }));
@@ -617,8 +617,8 @@ export const App: React.FC = () => {
       : viewMode === 'groups'
         ? GROUP_CRITERIA_LABELS[criterion][locale]
         : es
-          ? `Trabajos ${recentSinceLabel(locale)}`
-          : `Works ${recentSinceLabel(locale)}`;
+          ? `Trabajos ${recentSinceLabel(locale, data.audit.recentSinceIso)}`
+          : `Works ${recentSinceLabel(locale, data.audit.recentSinceIso)}`;
 
   const searchPlaceholder =
     viewMode === 'places'
@@ -1000,6 +1000,7 @@ export const App: React.FC = () => {
         papers={data.papers}
         collabCountById={collabCountById}
         activeCriterion={criterion}
+        recentSinceIso={data.audit.recentSinceIso}
         atlasMedianFwci={atlasMedianFwci}
         onClose={() => setDrawerOpen(false)}
         onSelectGroup={openGroup}
